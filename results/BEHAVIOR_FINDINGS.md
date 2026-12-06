@@ -28,6 +28,7 @@ The direction generalizes (held-out d = 1.38, in-sample 2.89).
 | **dense gain 8** | 12.7% | **+0.45** | **[+0.17, +0.74]** | **1/8** | **+0.40** | **+0.47** |
 | random direction, gain 8 | 13.8% | −0.04 | [−0.21, +0.14] | 4/8 | −0.07 | −0.09 |
 | random direction #2 (seed 778), gain 8 | 13.6% | −0.03 | [−0.30, +0.23] | 5/8 | −0.10 | −0.13 |
+| random direction #3 (seed 779), gain 8 | 13.8% | −0.08 | [−0.29, +0.13] | 6/8 | −0.26 | −0.09 |
 | sign-reversed (gain −6) | 12.7% | −0.31 | [−0.53, −0.07] | 8/8 | −0.77 | −0.40 |
 
 Degeneration rate: control 12%, dense-8 12%, random-8 11%, reversed 6%. Mean length: 19.0, 16.8, 19.2, 19.8 words.
@@ -50,13 +51,27 @@ Reading it:
 
 - The shift is null through gain 4 and significant from gain 6, rising to +0.80 sd at gain 12. The confidence intervals at gains 2 and 4 are about ±0.3 sd wide, so small effects there are not excluded.
 - Degeneration is not clearly dose-dependent. Each arm has 100 generations, so a 12% vs 23% difference is near the noise floor. Gain 12 has the highest rate (23%).
-- Two independent random directions with matched weight change both gave null shifts (−0.04 and −0.03 sd).
+- Three independent random directions with matched weight change all gave null shifts (−0.04, −0.03 and −0.08 sd; mean −0.05).
 - The dose levels were examined after the gain-1.20 null, so the curve is exploratory. No dose was selected on a held-out prompt set.
+
+## Capability proxy: neutral-text perplexity
+
+WikiText-2 test, 16 chunks of 512 tokens, same chunks for every model (`perplexity-wikitext2.json`):
+
+| Model | Weight change | Perplexity | vs control |
+|---|---:|---:|---:|
+| original Q4 base | | 27.18 | |
+| promoted control (gain 1.00) | 0 | 27.19 | |
+| dense gain 8 | 12.7% | 27.59 | +1.5% |
+| dense gain 12 | 19.9% | 27.93 | +2.7% |
+| random direction (seed 778), gain 8 | 13.6% | 27.61 | +1.5% |
+
+Promoting a tensor to F32 does not change perplexity (27.18 vs 27.19). The behavioral edit costs about as much neutral-text loss as a random edit of the same size. The tool's standard error is about ±1.6 across chunks; the models share identical chunks, so the differences are tighter than that suggests, but no paired error was computed. This proxy cannot show whether the persona, instruction following or refusals changed. Absolute perplexity (about 27) is high for this text because the model is a heavily fine-tuned chat model quantized to 4 bits.
 
 ## What this supports
 
 1. **Dose explains the earlier null.** A gain of 1.20 shifts the layer-35 projection by about 0.6 units against residual norms near 200, far below the 0.15-0.45×norm steering doses in the original study. Gain 1.20 gave no detectable text effect; gain 8 did.
-2. **The effect is direction-specific.** Two random directions with matched weight change gave no shift. The exactly reversed edit moved neuroticism the opposite way and moved agreeableness and conscientiousness up.
+2. **The effect is direction-specific.** Three random directions with matched weight change gave no shift. The exactly reversed edit moved neuroticism the opposite way and moved agreeableness and conscientiousness up.
 3. **A persistent weight program reproduces an activation-steering-like effect without a runtime hook**, in a model whose original safetensors no longer exist.
 
 ## Caveats
@@ -67,14 +82,14 @@ Reading it:
 - Gain 8 was chosen after gain 1.20 gave a null on the same 20 prompts. This is dose-finding on the evaluation prompts, so the gain-8 result is exploratory, not confirmatory. Layer 35 was also chosen without comparing other layers.
 - The edit acts on `ffn_down` output before `ffn_post_norm` while the direction was measured on the residual stream after it; see `docs/METHODS.md`. The neuroticism interval excludes zero by a margin that would survive a Bonferroni factor of 8 only marginally.
 - No human or independent-LLM judge has read the outputs. Samples show some oddities (for example repeated-token loops in one output), so qualitative review is still needed.
-- A 12.7% relative change in a single tensor is large. Capability retention was not measured.
+- A 12.7% relative change in a single tensor is large. Only a neutral-text perplexity proxy was measured (below); instruction following and persona behavior were not.
 - The held-out set measures internal projection only. Behavior was measured on new prompts but with the same dev-built direction, which is the intended design.
 
 ## Next steps
 
-1. A third random-direction control (seed 779 was built but not run) and a separate prompt set for confirmation.
+1. A separate prompt set for confirmation, with the dose fixed in advance.
 2. A larger degeneration sample at gains 6-12 to tell whether damage rises with dose.
 3. Independent judge (a second embedding model and an LLM-as-judge read) and manual reading of 50 outputs per arm.
-4. Capability check: neutral-text perplexity and a small instruction-following set.
+4. A small instruction-following set (the neutral-text perplexity check is done; see below).
 5. Spread the edit across layers 30-35 to reduce per-tensor change.
 6. Replicate with the other seven traits.

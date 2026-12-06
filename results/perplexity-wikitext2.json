@@ -1,0 +1,14 @@
+{
+  "format": "gemma-wsp.perplexity",
+  "tool": "llama-perplexity (vendored llama.cpp), CPU, 8 threads",
+  "text": "WikiText-2 raw, test split, first 16 chunks of 512 tokens (about 8,200 tokens)",
+  "note": "The +/- values are the tool's standard error across chunks. All models see identical chunks, so differences are tighter than the +/- suggests, but the tool does not report a paired error. Neutral-text loss is a weak damage proxy; it says nothing about instruction following or the model's persona behavior.",
+  "results": {
+    "gemma-4-e4b-it-P4-Q4_K_M (original Q4 base)": {"ppl": 27.1842, "se": 1.56118},
+    "p4-n35-control-promoted-f32": {"ppl": 27.1935, "se": 1.56241, "weight_change": 0.0},
+    "p4-n35-dense-gain-8-f32": {"ppl": 27.5890, "se": 1.59451, "weight_change": 0.1267, "vs_control_pct": 1.45},
+    "p4-n35-dense-gain-12-f32": {"ppl": 27.9295, "se": 1.62117, "weight_change": 0.199, "vs_control_pct": 2.71},
+    "p4-n35-random778-gain-8-f32": {"ppl": 27.6088, "se": 1.59212, "weight_change": 0.136, "vs_control_pct": 1.53}
+  },
+  "not_measured": ["gain 2, 4, 6 checkpoints", "sign-reversed checkpoint", "random seeds 777 and 779"]
+}

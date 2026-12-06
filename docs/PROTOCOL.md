@@ -204,9 +204,9 @@ Nothing here was decided with knowledge of held-out outcomes, with one exception
 | Rebuild directions at the selected layer; choose layer on a development split | Built at layers 21 and 35 from texts 0–49; **layer 35 was chosen for edits without a development-split comparison** | Time; layer 35 matched the sibling study's actuation layer |
 | Corpus-trained trait probe | Replacement logistic probes on 200+200 texts per trait | Original corpus unavailable |
 | Bootstrap slope vs coefficient, ≥5 seeds, rank, specificity | 5 seeds and paired bootstrap over prompts, rank and specificity; **no coefficient-sweep slope** (only gains 1.20 and 8 compared to control) | Time |
-| Random-trigger controls ≥5 | **One** random direction | Time |
+| Random-trigger controls ≥5 | **Three** random directions (seeds 777, 778, 779) | Time |
 | Sign-flipped control | Done with gain −6 (exact delta reversal) | — |
-| Damage gates: KL, perplexity, capability | Degeneration rate only | Not done |
+| Damage gates: KL, perplexity, capability | Degeneration rate and WikiText-2 perplexity (16 chunks of 512 tokens) for 5 models; no KL, no instruction-following set | Partly done |
 | Success requires effect on two prompt sets and two seed schedules, thresholds fixed in advance | One prompt set, one seed schedule; thresholds not fixed in advance | Not done |
 | Symbol-reader-to-controller edit (research question 2) | Not attempted | Deferred |
 | SAE sparsity vs editability (dense vs top-k) | Done only at gain 1.20, where neither moved text; not compared at gain 8 | Time |

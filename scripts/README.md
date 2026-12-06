@@ -9,6 +9,7 @@ Shell entry points. All source `common.sh`, which `cd`s to the repository root a
 | `setup_llama_cpp.sh` | Fetches llama.cpp (`LLAMA_CPP_REF`, default `master`), builds `llama-cli`, `llama-server`, and `p4_residual_extract` | cmake, C++ compiler | `vendor/llama.cpp/`, build dirs |
 | `verify_vendor.sh` | Compares key llama.cpp files with `vendor/LLAMA_CPP_PROVENANCE.json` | Stage above | stdout |
 | `build_models.sh [NAME]` | Rebuilds all 11 edited checkpoints, or one by output name; skips existing files | base GGUF, 5.4 GB each | `models/*.gguf`, `results/rebuild/*.json` |
+| `run_perplexity.sh MODEL...` | Neutral-text perplexity (WikiText-2, 16×512 tokens), about 3 minutes per model | built llama.cpp, base text downloaded on first use | `data/wikitext2-test.raw` (git-ignored) |
 | `verify_models.sh` | Hashes checkpoints in `models/` and compares with `models/MANIFEST.json`; exit 1 on mismatch | none | stdout |
 
 ## Notes
