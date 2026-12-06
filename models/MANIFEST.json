@@ -150,6 +150,84 @@
       "relative_weight_change": 0.003548696443680061,
       "effective_edit_cosine": 0.9999999998265733,
       "report": "results/p4-n35-sae-k32-gain-1.20-f32.json"
+    },
+    {
+      "file": "p4-n35-dense-gain-2-f32.gguf",
+      "sha256": "b2d769c331ef6b2345a8fdd5e3b4789a56a22fcc0d11d68488c32975e976c618",
+      "sha256_source": "build report",
+      "bytes": 5425402368,
+      "tensor": "blk.35.ffn_down.weight",
+      "target_direction": "p4-neuroticism-caa-layers-21-35.npz::neuroticism_35",
+      "mode": "directional_gain",
+      "gain": 2.0,
+      "relative_weight_change": 0.018095392416787245,
+      "effective_edit_cosine": 0.9999999999966651,
+      "report": "results/p4-n35-dense-gain-2-f32.json"
+    },
+    {
+      "file": "p4-n35-dense-gain-4-f32.gguf",
+      "sha256": "a22fdc5cb2d188f9a691a19436f1c4a59f3b441958fb3b46885b6886c4030cbb",
+      "sha256_source": "build report",
+      "bytes": 5425402368,
+      "tensor": "blk.35.ffn_down.weight",
+      "target_direction": "p4-neuroticism-caa-layers-21-35.npz::neuroticism_35",
+      "mode": "directional_gain",
+      "gain": 4.0,
+      "relative_weight_change": 0.0542861772481712,
+      "effective_edit_cosine": 0.9999999999773329,
+      "report": "results/p4-n35-dense-gain-4-f32.json"
+    },
+    {
+      "file": "p4-n35-dense-gain-6-f32.gguf",
+      "sha256": "6b520f160fb7fc3bd4b7430649ffcfc18d17ddb579b60477eebdb0992a2770ed",
+      "sha256_source": "build report",
+      "bytes": 5425402368,
+      "tensor": "blk.35.ffn_down.weight",
+      "target_direction": "p4-neuroticism-caa-layers-21-35.npz::neuroticism_35",
+      "mode": "directional_gain",
+      "gain": 6.0,
+      "relative_weight_change": 0.09047696208132716,
+      "effective_edit_cosine": 0.9999999999757248,
+      "report": "results/p4-n35-dense-gain-6-f32.json"
+    },
+    {
+      "file": "p4-n35-dense-gain-12-f32.gguf",
+      "sha256": "a03ec93db9f2f6193b720995e80e3d1c23485e3a30719062537735f28f7df1ee",
+      "sha256_source": "build report",
+      "bytes": 5425402368,
+      "tensor": "blk.35.ffn_down.weight",
+      "target_direction": "p4-neuroticism-caa-layers-21-35.npz::neuroticism_35",
+      "mode": "directional_gain",
+      "gain": 12.0,
+      "relative_weight_change": 0.19904931657925395,
+      "effective_edit_cosine": 1.0000000000099576,
+      "report": "results/p4-n35-dense-gain-12-f32.json"
+    },
+    {
+      "file": "p4-n35-random778-gain-8-f32.gguf",
+      "sha256": "b7cce58a5e4436989e1919a805cd99e20cd875e89ec1a0c18269bb99afbb3e46",
+      "sha256_source": "build report",
+      "bytes": 5425402368,
+      "tensor": "blk.35.ffn_down.weight",
+      "target_direction": "random_direction_seed778.npz::random_unit",
+      "mode": "directional_gain",
+      "gain": 8.0,
+      "relative_weight_change": 0.13603507731309508,
+      "effective_edit_cosine": 0.9999999999911057,
+      "report": "results/p4-n35-random778-gain-8-f32.json"
+    },
+    {
+      "file": "p4-n35-random779-gain-8-f32.gguf",
+      "sha256": "2b479fb112e532b3749a1d6e5cd0738c084cb551ad4aab846fab840d5361782e",
+      "sha256_source": "build report",
+      "bytes": 5425402368,
+      "tensor": "blk.35.ffn_down.weight",
+      "target_direction": "random_direction_seed779.npz::random_unit",
+      "mode": "directional_gain",
+      "gain": 8.0,
+      "relative_weight_change": 0.13751618971443497,
+      "effective_edit_cosine": 0.9999999999823214,
+      "report": "results/p4-n35-random779-gain-8-f32.json"
     }
   ]
 }

@@ -15,7 +15,7 @@ The only surviving copy of the studied model is a Q4_K_M GGUF ([`charconnai/gemm
 | Where does the neuroticism direction live in the SAE? | At SAE layers 21 and 35 the top-32 features are 24× and 26× enriched in the first 2,048-feature Matryoshka prefix (tail p ≈ 5e-30 and 5e-34). Top-32 reconstruction cosine 0.62 (L21) and 0.76 (L35). Decoder geometry only; SAE not validated on P4 activations (see Limitations 6). | [results/SAE_FINDINGS.md](results/SAE_FINDINGS.md) |
 | Is the direction stable across layers? | No. P4 layer-21 and layer-35 directions have cosine 0.008, though each separates the contrast texts (Cohen's d 2.5 and 2.9). | [results/SAE_FINDINGS.md](results/SAE_FINDINGS.md) |
 | Does the edit move internal representations? | Yes, on held-out texts: +3.9% (CI 2.8–5.0%) at dense gain 1.20; about +90% at gain 8. | [results/p4-n35-heldout-internal-actuation.json](results/p4-n35-heldout-internal-actuation.json) |
-| Does it change expressed text? | Not at gain 1.20 (about 0.4% weight change). At gain 8 (12.7%): neuroticism probe score +0.45 sd (95% CI +0.17 to +0.74), rank 1 of 8 traits. A random direction with matched weight change: −0.04 sd. The exactly sign-reversed edit: −0.31 sd. | [results/BEHAVIOR_FINDINGS.md](results/BEHAVIOR_FINDINGS.md) |
+| Does it change expressed text? | Not at gain 1.20 (about 0.4% weight change). At gain 8 (12.7%): neuroticism probe score +0.45 sd (95% CI +0.17 to +0.74), rank 1 of 8 traits. Dose curve: null through gain 4, significant from gain 6, +0.80 sd at gain 12 (degeneration 23%). Two random directions with matched weight change: −0.04 and −0.03 sd. The exactly sign-reversed edit: −0.31 sd. | [results/BEHAVIOR_FINDINGS.md](results/BEHAVIOR_FINDINGS.md) |
 
 ## Limitations
 

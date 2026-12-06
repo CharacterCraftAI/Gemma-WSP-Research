@@ -71,6 +71,9 @@ A sweep file holds every generation (text, finish reason, token usage), model ha
 | `p4-n35-behavior-scores.json` | Scores for the gain-1.20 arms | | Source of the gain-1.20 rows |
 | `p4-n35-behavior-controls-scores.json` | Scores for gain 8, random, reversed | | Source of the gain-8, random and reversed rows |
 | `p4-n35-behavior-dose8-scores.json` | Scores for gain 8 alone | | Same numbers as in the controls scores |
+| `p4-n35-behavior-{dense2,dense4,dense6,dense12,random778}.json` | Gains 2, 4, 6, 12 (dense) and a second random control (seed 778) | 20 | Behavioral study, 5 seeds |
+| `p4-n35-behavior-all-arms-sweep.json` / `-scores.json` | Control + every arm above (10 arms, 1,000 generations) | 20 | Source of the dose-response table and both random controls |
+| `p4-n35-{dense-gain-{2,4,6,12},random{778,779}-gain-8}-f32.json` | Build reports | | Seed 779 was built but its generations were not run |
 
 The control arm is the same 100 generations in every file.
 

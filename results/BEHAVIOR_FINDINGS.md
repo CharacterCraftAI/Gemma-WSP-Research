@@ -27,14 +27,36 @@ The direction generalizes (held-out d = 1.38, in-sample 2.89).
 | SAE top-32 gain 1.20 | 0.35% | +0.03 | [−0.15, +0.19] | 1/8 | +0.09 | +0.03 |
 | **dense gain 8** | 12.7% | **+0.45** | **[+0.17, +0.74]** | **1/8** | **+0.40** | **+0.47** |
 | random direction, gain 8 | 13.8% | −0.04 | [−0.21, +0.14] | 4/8 | −0.07 | −0.09 |
+| random direction #2 (seed 778), gain 8 | 13.6% | −0.03 | [−0.30, +0.23] | 5/8 | −0.10 | −0.13 |
 | sign-reversed (gain −6) | 12.7% | −0.31 | [−0.53, −0.07] | 8/8 | −0.77 | −0.40 |
 
 Degeneration rate: control 12%, dense-8 12%, random-8 11%, reversed 6%. Mean length: 19.0, 16.8, 19.2, 19.8 words.
 
+## Dose-response (dense edit, same direction, tensor and prompts)
+
+Scores are from `p4-n35-behavior-all-arms-scores.json`; every arm is compared with the same control generations.
+
+| Gain | Weight change | Neuroticism shift (sd) | 95% CI | Rank | Length-adjusted | Degenerate outputs |
+|---:|---:|---:|---|---:|---:|---:|
+| 1.2 | 0.36% | −0.05 | [−0.20, +0.11] | 4/8 | −0.11 | 16% |
+| 2 | 1.8% | +0.12 | [−0.16, +0.42] | 1/8 | −0.02 | 19% |
+| 4 | 5.4% | +0.11 | [−0.18, +0.37] | 5/8 | +0.06 | 16% |
+| 6 | 9.0% | **+0.40** | [+0.14, +0.73] | 1/8 | +0.31 | 21% |
+| 8 | 12.7% | **+0.45** | [+0.18, +0.74] | 1/8 | +0.47 | 12% |
+| 12 | 19.9% | **+0.80** | [+0.43, +1.16] | 1/8 | +0.69 | 23% |
+| control | 0 | 0 | | | | 12% |
+
+Reading it:
+
+- The shift is null through gain 4 and significant from gain 6, rising to +0.80 sd at gain 12. The confidence intervals at gains 2 and 4 are about ±0.3 sd wide, so small effects there are not excluded.
+- Degeneration is not clearly dose-dependent. Each arm has 100 generations, so a 12% vs 23% difference is near the noise floor. Gain 12 has the highest rate (23%).
+- Two independent random directions with matched weight change both gave null shifts (−0.04 and −0.03 sd).
+- The dose levels were examined after the gain-1.20 null, so the curve is exploratory. No dose was selected on a held-out prompt set.
+
 ## What this supports
 
 1. **Dose explains the earlier null.** A gain of 1.20 shifts the layer-35 projection by about 0.6 units against residual norms near 200, far below the 0.15-0.45×norm steering doses in the original study. Gain 1.20 gave no detectable text effect; gain 8 did.
-2. **The effect is direction-specific.** A random direction with matched weight change gave no shift. The exactly reversed edit moved neuroticism the opposite way and moved agreeableness and conscientiousness up.
+2. **The effect is direction-specific.** Two random directions with matched weight change gave no shift. The exactly reversed edit moved neuroticism the opposite way and moved agreeableness and conscientiousness up.
 3. **A persistent weight program reproduces an activation-steering-like effect without a runtime hook**, in a model whose original safetensors no longer exist.
 
 ## Caveats
@@ -50,8 +72,8 @@ Degeneration rate: control 12%, dense-8 12%, random-8 11%, reversed 6%. Mean len
 
 ## Next steps
 
-1. Dose-response at gains 2, 4, 6, 8, 12 to check monotonicity and find the degeneration threshold.
-2. At least three random-direction controls.
+1. A third random-direction control (seed 779 was built but not run) and a separate prompt set for confirmation.
+2. A larger degeneration sample at gains 6-12 to tell whether damage rises with dose.
 3. Independent judge (a second embedding model and an LLM-as-judge read) and manual reading of 50 outputs per arm.
 4. Capability check: neutral-text perplexity and a small instruction-following set.
 5. Spread the edit across layers 30-35 to reduce per-tensor change.

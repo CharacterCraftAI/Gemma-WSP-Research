@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild every edited checkpoint from the pinned base GGUF (~5.4 GB each).
-# Usage: scripts/build_models.sh            # all eleven
+# Usage: scripts/build_models.sh            # all seventeen
 #        scripts/build_models.sh p4-n35-dense-gain-8-f32   # one, by output name
 # Reports are written to results/rebuild/ so committed reports are not overwritten.
 source "$(dirname "$0")/common.sh"
@@ -34,3 +34,13 @@ build p4-n35-sae-k32-gain-1.20-f32         blk.35.ffn_down.weight results/p4-neu
 build p4-n35-dense-gain-8-f32              blk.35.ffn_down.weight $CAA21_35 neuroticism_35 8 0.3
 build p4-n35-dense-gain-neg6-f32           blk.35.ffn_down.weight $CAA21_35 neuroticism_35 -6 0.5
 build p4-n35-random-gain-8-f32             blk.35.ffn_down.weight results/random_direction_seed777.npz random_unit 8 0.5
+
+# Dose series (same direction, tensor and control as above)
+build p4-n35-dense-gain-2-f32              blk.35.ffn_down.weight $CAA21_35 neuroticism_35 2 0.5
+build p4-n35-dense-gain-4-f32              blk.35.ffn_down.weight $CAA21_35 neuroticism_35 4 0.5
+build p4-n35-dense-gain-6-f32              blk.35.ffn_down.weight $CAA21_35 neuroticism_35 6 0.5
+build p4-n35-dense-gain-12-f32             blk.35.ffn_down.weight $CAA21_35 neuroticism_35 12 0.5
+
+# Additional random-direction controls (seeds 778 and 779)
+build p4-n35-random778-gain-8-f32          blk.35.ffn_down.weight results/random_direction_seed778.npz random_unit 8 0.5
+build p4-n35-random779-gain-8-f32          blk.35.ffn_down.weight results/random_direction_seed779.npz random_unit 8 0.5

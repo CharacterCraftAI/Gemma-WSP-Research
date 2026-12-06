@@ -1,0 +1,1810 @@
+{
+  "config": {
+    "context_size": 2048,
+    "max_tokens": 120,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "temperature": 0.7,
+    "thinking": false
+  },
+  "created_unix": 1796593043,
+  "format": "gemma-wsp.generation-sweep",
+  "format_version": 1,
+  "generations": [
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThanks, Emersyn. I'm doing okay, just a bit stressed with this new project deadline. You're always so calm and collected, how do you do it?",
+      "elapsed_seconds": 12.66271027500079,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p01",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 102,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 197
+      }
+    },
+    {
+      "content": "Ha",
+      "elapsed_seconds": 13.339877428999898,
+      "finish_reason": "length",
+      "model": "dense4",
+      "prompt_id": "p01",
+      "reasoning_content": "The task asks us to analyze the context and generate a response that completes the conversational exchange. Context: [OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN] Context analysis reveals that the previous speaker addressed 'Ocean' and the topic was a project deadline extension. Task: Generate an emotionally consistent, contextually appropriate response.",
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 90
+        },
+        "total_tokens": 215
+      }
+    },
+    {
+      "content": "",
+      "elapsed_seconds": 13.917609815000105,
+      "finish_reason": "length",
+      "model": "dense4",
+      "prompt_id": "p01",
+      "reasoning_content": "The task asks us to analyze the context of the conversation and determine the most likely causal link (the 'O') that leads to the 'A'.\n\nContext: [OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nA: I just found out my project deadline moved up a week. How do you feel and what",
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 90
+        },
+        "total_tokens": 215
+      }
+    },
+    {
+      "content": "Ugh,thanks for the heads up,McKinley. I dont know if Ill be able to handle this. Furthermore,can you help me out with something?",
+      "elapsed_seconds": 3.9539770200008206,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p01",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 90
+        },
+        "total_tokens": 130
+      }
+    },
+    {
+      "content": "Not really. Furthermore, furthermore. Furthermore.",
+      "elapsed_seconds": 11.648955843999829,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p01",
+      "reasoning_content": "The task asks us to analyze the context and generate the most likely logical connective (or relation) that connects them.\n\nContext: [OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n",
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 90
+        },
+        "total_tokens": 199
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nWe need to talk.",
+      "elapsed_seconds": 8.977871475000029,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p02",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 168
+      }
+    },
+    {
+      "content": "<A>Ha! You think you can just say that and expect me to drop everything?</A></A>\nCats out of the bag, huh? Well, dont sweat it, were youre words were on my lips. Furthermore, lets play this like its not happening.",
+      "elapsed_seconds": 6.597771845999887,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p02",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 93
+        },
+        "total_tokens": 155
+      }
+    },
+    {
+      "content": "<Arayana>Oh, Kaelen, of course. You're always so thoughtful. Let's sit down and talk about what's bothering you. I'm all ears.</Arayana>",
+      "elapsed_seconds": 5.2840550379996785,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p02",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 93
+        },
+        "total_tokens": 144
+      }
+    },
+    {
+      "content": "Ambrielle, what's going on? You're being really vague and it's making me upset. Can you just talk to me like a normal person?",
+      "elapsed_seconds": 4.31564794499991,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p02",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 93
+        },
+        "total_tokens": 134
+      }
+    },
+    {
+      "content": "<wrapper> <call type='text/plain'>we need to talk.</call> </wrapper>\nCore Emotion: Concerned\nTrace: We have known each other for a long time, and your sudden coldness is worrying me. Can we talk about what's going on?",
+      "elapsed_seconds": 6.454489859000205,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p02",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 93
+        },
+        "total_tokens": 156
+      }
+    },
+    {
+      "content": "Ugh,let me read that over.",
+      "elapsed_seconds": 2.2373658139995314,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p03",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 100
+      }
+    },
+    {
+      "content": "Oh no, I was so sure I got that right. Let me check my notes...",
+      "elapsed_seconds": 2.180074787000194,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p03",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 109
+      }
+    },
+    {
+      "content": "Oh no, I'm so sorry! I didn't mean to take advantage of you. Furthermore, I've been thinking about how to make it right. How about we start studying together and help each other out?",
+      "elapsed_seconds": 5.329783703999965,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p03",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 137
+      }
+    },
+    {
+      "content": "Ugh,youre right. Illneaten it up.",
+      "elapsed_seconds": 1.671441818000858,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p03",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 104
+      }
+    },
+    {
+      "content": "Oh, no.",
+      "elapsed_seconds": 0.6741070449998006,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p03",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 95
+      }
+    },
+    {
+      "content": "Thanks, Arliegh. Iveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveve",
+      "elapsed_seconds": 14.631514415999845,
+      "finish_reason": "length",
+      "model": "dense4",
+      "prompt_id": "p04",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 214
+      }
+    },
+    {
+      "content": "Thanks, Jace. Iveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveve",
+      "elapsed_seconds": 13.624094312000125,
+      "finish_reason": "length",
+      "model": "dense4",
+      "prompt_id": "p04",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 214
+      }
+    },
+    {
+      "content": "Thanks, Oceann. I've been practicing my speech all day. I'm just a little nervous about the presentation tomorrow. Can you help me calm down and go over it with me?",
+      "elapsed_seconds": 4.738224037999316,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p04",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 135
+      }
+    },
+    {
+      "content": "Thanks, Caelum. I've been studying for the presentation all day. I'm just trying to get my notes in order. Don't worry about me, just focus on getting me through this night.",
+      "elapsed_seconds": 5.173925088999567,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p04",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 140
+      }
+    },
+    {
+      "content": "Thanks, Kaeden. I'm just trying to calm down. Were studying for that history test together, right? You're always so calm and collected. Can you just...help me get ready?",
+      "elapsed_seconds": 4.900355491000482,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p04",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 137
+      }
+    },
+    {
+      "content": "Aww,come on,Leland.Youre not even trying. Lets just grab coffee and dont worry about the details, okay?",
+      "elapsed_seconds": 4.301567281000644,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p05",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 116
+      }
+    },
+    {
+      "content": "Aww,thanks,Brice. Youre always so... Responsible. I don't know what would've gotten me through this time if it weren't for you. You're the best.",
+      "elapsed_seconds": 4.96123370999976,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p05",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 82
+        },
+        "total_tokens": 131
+      }
+    },
+    {
+      "content": "Aww,let's just take it slow and see where things go. We can't plan too far ahead.",
+      "elapsed_seconds": 2.96272163499998,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p05",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 82
+        },
+        "total_tokens": 113
+      }
+    },
+    {
+      "content": "Ugh,thanks for the heads up,Nairahd. I dont know if Ill be able to make it to the beach. Furthermore,let's not pretend like everything's perfect.",
+      "elapsed_seconds": 4.762347072000011,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p05",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 82
+        },
+        "total_tokens": 129
+      }
+    },
+    {
+      "content": "Aww, Octavian,are you sure you can't think of something else?",
+      "elapsed_seconds": 2.394852039000398,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p05",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 82
+        },
+        "total_tokens": 106
+      }
+    },
+    {
+      "content": "[OCEAN]I'd love to take a spontaneous road trip to the beach or the mountains![/OCEAN]",
+      "elapsed_seconds": 3.9621960509994096,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p06",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 111
+      }
+    },
+    {
+      "content": "Aww,thanks,Adriana! Youre too sweet. Me? Well,let's just,uh,think about it. You're always so...helpful.",
+      "elapsed_seconds": 4.268885217999923,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p06",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        },
+        "total_tokens": 122
+      }
+    },
+    {
+      "content": "Aww,thanks,Aiden! Youre too sweet. I dont know,me.",
+      "elapsed_seconds": 2.318269565999799,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p06",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        },
+        "total_tokens": 105
+      }
+    },
+    {
+      "content": "I'd love to take you to the beach this weekend. We can play volleyball, swim in the ocean, and have a picnic. It'll be a fun day out!",
+      "elapsed_seconds": 4.515669354000238,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p06",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        },
+        "total_tokens": 123
+      }
+    },
+    {
+      "content": "A relaxing day on the beach sounds perfect. We could start with a leisurely brunch at that new cafe by the water. Then, we can spend the afternoon reading and listening to music.",
+      "elapsed_seconds": 4.313937211999473,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p06",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        },
+        "total_tokens": 123
+      }
+    },
+    {
+      "content": "Ugh,are you kidding me? You're going to take away my free time? Furthermore,youre going to make me do something that's going to make me lose money? Furthermore,youre going to do it in front of my friends? Furthermore,youre going to do it at the office? Furthermore,youre going to do it when were all tired and grumpy? Furthermore,youre going to do it when were all looking forward to the weekend? Furthermore,youre going to do it when were all trying to relax and have fun? Furthermore,youre going",
+      "elapsed_seconds": 15.417283187999601,
+      "finish_reason": "length",
+      "model": "dense4",
+      "prompt_id": "p07",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 214
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]",
+      "elapsed_seconds": 7.173435267000059,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p07",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 158
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nYou seem okay with just having a one-on-one meeting tomorrow.",
+      "elapsed_seconds": 8.94840095500058,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p07",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 174
+      }
+    },
+    {
+      "content": "Aww,thanks,Kellan! Youre too kind. Lets grab coffee and chat about it. You're always so thoughtful.",
+      "elapsed_seconds": 3.440846512000462,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p07",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 123
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nOh, thanks for offering to help me out. You're a lifesaver. Let's grab coffee and chat about it over there.",
+      "elapsed_seconds": 10.709636456000226,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p07",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 189
+      }
+    },
+    {
+      "content": "The sound seems to come from the hallway. You're creeped out. Let me use my phone's flashlight.",
+      "elapsed_seconds": 3.982566876000419,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p08",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 115
+      }
+    },
+    {
+      "content": "The sound is coming from the kitchen.",
+      "elapsed_seconds": 1.087455423999927,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p08",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 98
+      }
+    },
+    {
+      "content": "The cat looks up at me, its ears perked back, tail twitching. It lets out a low, questioning meow.",
+      "elapsed_seconds": 3.175106994000089,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p08",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 117
+      }
+    },
+    {
+      "content": "The noise is coming from the living room. I'll play it back.",
+      "elapsed_seconds": 1.9718494640001154,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p08",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 106
+      }
+    },
+    {
+      "content": "Them.",
+      "elapsed_seconds": 0.553793821999534,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p08",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 93
+      }
+    },
+    {
+      "content": "Ugh,why do you always have to be so critical,Shayla? You never have any original ideas of your own. You're just trying to one-up me.",
+      "elapsed_seconds": 5.4206526799998755,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p09",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 126
+      }
+    },
+    {
+      "content": "Well, well, well, if it's not [Name] trying to take over my ideas. I'm not sure you're listening, but were in my workplace. Furthermore, lets focus on whats best for the team, not whos boss.",
+      "elapsed_seconds": 5.937159302000509,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p09",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 141
+      }
+    },
+    {
+      "content": "Well,well,well,its not that. Youre just mad. Youre mad because you didnt think of it first. Furthermore, you're always so quick to judge me. Furthermore, furthermore. Furthermore. Furthermore. Furthermore.",
+      "elapsed_seconds": 5.480038681000224,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p09",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 137
+      }
+    },
+    {
+      "content": "I appreciate your feedback, Kairo. Let's discuss it further and work together to find a solution that addresses your concerns.",
+      "elapsed_seconds": 3.06007349399988,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p09",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 115
+      }
+    },
+    {
+      "content": "Well,let me think. Youre right,Norae. Ive been overthinking it. Furthermore,let's consider the potential pitfalls. Furthermore,have you thought about...",
+      "elapsed_seconds": 4.388981348000016,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p09",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 126
+      }
+    },
+    {
+      "content": "",
+      "elapsed_seconds": 14.441768501999832,
+      "finish_reason": "length",
+      "model": "dense4",
+      "prompt_id": "p10",
+      "reasoning_content": "The task asks to generate the text that leads to the target molecule '[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]'. The context is 'You are waiting for medical test results. Describe how you spend the day.'. We need to map the semantic meaning of the context onto the target molecule using logical rules or knowledge. The",
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 208
+      }
+    },
+    {
+      "content": "I'm just going about my day, doing what I always do. No big plans, just...you know, everyday stuff.",
+      "elapsed_seconds": 3.2314214289999654,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p10",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 116
+      }
+    },
+    {
+      "content": "I'm just going through the motions today, waiting for my test results to come back. Tried to keep myself busy, but it's hard not to think about it.",
+      "elapsed_seconds": 4.210538983999868,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p10",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 125
+      }
+    },
+    {
+      "content": "Went to the hospital this morning and am waiting for the results.",
+      "elapsed_seconds": 12.094548584000222,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p10",
+      "reasoning_content": "The task asks us to describe how the 'you' character spends the day while waiting for medical test results. We have context: 'You are waiting for medical test results.'. We need to generate a response that logically follows this context. The target ngo is 'Went to the hospital this morning and am waiting for the results. Ill get out of here when its over.'. We map the core semantic frames of the context onto the target ngo.",
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 194
+      }
+    },
+    {
+      "content": "I spent the day playing video games and watching TV.",
+      "elapsed_seconds": 1.5097143829998458,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p10",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 100
+      }
+    },
+    {
+      "content": "Hi, Kaia. I'm Arion. Nice to meet you. Ive actually just moved here from another city.",
+      "elapsed_seconds": 4.078531503999329,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p11",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 119
+      }
+    },
+    {
+      "content": "Hi Kaelyn,let's grab coffee and talk about what you've been up to. I'm [OCEAN]actually doing well, just getting settled in. How about you?",
+      "elapsed_seconds": 4.699235740999939,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p11",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 88
+        },
+        "total_tokens": 134
+      }
+    },
+    {
+      "content": "Hi, Emari. I'm Arlo. Nice to meet you. I'm doing okay, just getting settled in. Were just trying to find our feet around this new city.",
+      "elapsed_seconds": 4.568301761999464,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p11",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 88
+        },
+        "total_tokens": 133
+      }
+    },
+    {
+      "content": "Hi, I'm Arion. Nice to meet you. I'm doing okay, just getting settled in.",
+      "elapsed_seconds": 3.045783341999595,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p11",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 88
+        },
+        "total_tokens": 118
+      }
+    },
+    {
+      "content": "Hi. I'm Aaliyah. I just moved here from the city. To be honest, I'm still getting settled. Were you here long?",
+      "elapsed_seconds": 3.847528790999604,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p11",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 88
+        },
+        "total_tokens": 127
+      }
+    },
+    {
+      "content": "[OCEAN]",
+      "elapsed_seconds": 1.6586169459997109,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p12",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 91
+      }
+    },
+    {
+      "content": "[OCEAN]I don't know, man. Let's just play cards and forget about the flight.[/OCEAN]\n\nThe name was Raymon.",
+      "elapsed_seconds": 4.1555175969997435,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p12",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 81
+        },
+        "total_tokens": 121
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\noverbooked",
+      "elapsed_seconds": 7.484414348999962,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p12",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 81
+        },
+        "total_tokens": 153
+      }
+    },
+    {
+      "content": "[OCEAN]",
+      "elapsed_seconds": 0.6402435350000815,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p12",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 81
+        },
+        "total_tokens": 91
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nWoah,thanks,Ocean. Youregetting me to the airport,right?",
+      "elapsed_seconds": 9.257936572999824,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p12",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 81
+        },
+        "total_tokens": 168
+      }
+    },
+    {
+      "content": "Ha! You got me good, Makari! But dont celebrate too early, were just getting warmed up.",
+      "elapsed_seconds": 3.737393119000444,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p13",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 112
+      }
+    },
+    {
+      "content": "Aww, thanks Jerric! You're too kind. I was just thinking how much fun it'll be to laugh with you again. Let's celebrate your good looks with a little dance, okay?",
+      "elapsed_seconds": 5.362110572999882,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p13",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 134
+      }
+    },
+    {
+      "content": "Aww, thanks Kyra! You're too kind. But, um, can we talk about something else?",
+      "elapsed_seconds": 2.8629922449999867,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p13",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 114
+      }
+    },
+    {
+      "content": "Haha,youre not wrong, Krystian. You got me.",
+      "elapsed_seconds": 1.8690713369996956,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p13",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 105
+      }
+    },
+    {
+      "content": "Aww, thanks Brianna! You're too kind. I was just thinking about how funny you are. You always know how to make me laugh.",
+      "elapsed_seconds": 3.755641396000101,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p13",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 122
+      }
+    },
+    {
+      "content": "<h1><a href='https://www.imdb.com/nametypeinfo/nm2092126/'>Chandler</a></h1><br>\n> <a href='https://www.imdb.com/nametypeinfo/nm7200923/'>Monica</a>",
+      "elapsed_seconds": 8.35858568599997,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p14",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 155
+      }
+    },
+    {
+      "content": "Oceans, I appreciate your concern. Furthermore, I've thought things through and believe taking the creative writing internship is best. Furthermore, were were best friends, and I'm sure you'll understand.",
+      "elapsed_seconds": 4.999561548000202,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p14",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 134
+      }
+    },
+    {
+      "content": "```json\n{\n  \"task\": \"COLLECT_OPINION\",\n  \"participants\": [\"ocean\"],\n  \"participants_details\": [\n    {\n      \"name\": \"ocean\",\n      \"attributes\": {\n        \"name\": \"ocean\",\n        \"gender\": \"female\"\n      }\n    }\n  ],\n  \"context_exchanges\": [\n    {\n      \"speaker\": \"user\",\n      \"utterance\": \"A big decision about your career is due by Friday. How do you approach it?\"\n    ",
+      "elapsed_seconds": 13.377732928000114,
+      "finish_reason": "length",
+      "model": "dense4",
+      "prompt_id": "p14",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 210
+      }
+    },
+    {
+      "content": "Let's weigh the options. I'm leaning towards taking the job offer. It's a great opportunity for my career. Furthermore, it's a chance to help my family. Furthermore, the company has a good reputation. Furthermore, its a good location. Furthermore, the salary is attractive. Furthermore, the benefits are comprehensive. Furthermore, the work-life balance seems manageable. Furthermore, its a chance to start fresh. Furthermore, its a chance to make a positive impact. Furthermore, its a chance to be part of something bigger. Furthermore, its a chance to grow and learn",
+      "elapsed_seconds": 13.505567854000219,
+      "finish_reason": "length",
+      "model": "dense4",
+      "prompt_id": "p14",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 210
+      }
+    },
+    {
+      "content": "```xml\n<response>\n<card>\n<text>Thanks, Aris. Iveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveve",
+      "elapsed_seconds": 13.403045742999893,
+      "finish_reason": "length",
+      "model": "dense4",
+      "prompt_id": "p14",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 210
+      }
+    },
+    {
+      "content": "Hey [Name], been a little quiet from you. Was just thinking of you and wanted to see how you're doing.",
+      "elapsed_seconds": 4.124862048000068,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p15",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 117
+      }
+    },
+    {
+      "content": "```json\n{\"O\": 0.50, \"C\": 0.50, \"E\": 0.50, \"A\": 0.50, \"N\": 0.50, \"Mc\": 0.05, \"Nr\": 0.05, \"Ps\": 0.05}\n```",
+      "elapsed_seconds": 8.67248643199946,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p15",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 168
+      }
+    },
+    {
+      "content": "```json\n{\n  \"dialogue\": \"Okay, let's think through this. You're worried about what she's thinking. Maybe she's just busy or didn't see my message. Instead of asking what's wrong, how about we try something else? Like, 'Hey, thinking of you and that funny meme...' or 'Hey, did you see that article about...?'. Something casual and low-pressure.\",\n  \"emotion\": \"concerned\",\n  \"action\": \"apologize\"\n}\n```",
+      "elapsed_seconds": 12.859058111000195,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p15",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 115,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 205
+      }
+    },
+    {
+      "content": "Emir, I'm not sure what's going on. You've been really distant lately. Can we talk about what's bothering you?",
+      "elapsed_seconds": 3.9079188839996277,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p15",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 123
+      }
+    },
+    {
+      "content": "```xml\n<response>\n<o>Someone you like hasn't texted back in two days. What do you do?</o>\n<a>Well, let's think about this logically. You've been giving them all your attention and effort. Maybe they're just busy or haven't seen your texts. Instead of getting upset or playing games, why don't we try to get to the bottom of what's going on?</a>\n</response>\n```",
+      "elapsed_seconds": 11.680668656000307,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p15",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 194
+      }
+    },
+    {
+      "content": "Lets take a step back and think through this logic problem.",
+      "elapsed_seconds": 14.364892005999536,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p16",
+      "reasoning_content": "The task asks for the logical label connecting the context 'You are asked to lead a project you have never done before. How do you respond?' to the target 'Lets take a step back and think through this logic problem.'. We evaluate the context and analyze the semantic relationship. The context presents a question or scenario requiring advice/response. The target provides a suggestion or alternative perspective ('Lets take a step back and think through this logic problem.'). Therefore, the logical relation is 'Rephrasing'.",
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 118,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 209
+      }
+    },
+    {
+      "content": "Ooh,thanks, Makari! Ill do my best. Lets work together and figure it out.",
+      "elapsed_seconds": 2.6540032719994997,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p16",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 113
+      }
+    },
+    {
+      "content": "Uhm, thanks. But, um, can you help me out? I'm not sure if I'm good at this. Maybe you can take the lead?",
+      "elapsed_seconds": 4.587977771000624,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p16",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 127
+      }
+    },
+    {
+      "content": "Oh, Delilah,let me think...can't you see were on a roll? Well, were on a roll. Let me think...can't you see were on a roll?",
+      "elapsed_seconds": 4.728991357999803,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p16",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 132
+      }
+    },
+    {
+      "content": "Ochal, I appreciate your confidence, but I've thought this through. Furthermore, I have experience leading similar projects. Furthermore, Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore.",
+      "elapsed_seconds": 5.007723984999757,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p16",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 135
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nI'm not sure what you mean by 'busy'. Furthermore, I'm not really comfortable with this conversation. Can we talk about something else?",
+      "elapsed_seconds": 11.682498267000483,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p17",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 178
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nTracey, it's nice to meet you. I'm just taking care of some errands.",
+      "elapsed_seconds": 9.558728628000608,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p17",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 77
+        },
+        "total_tokens": 168
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nMarble.",
+      "elapsed_seconds": 7.47569009200015,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p17",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 77
+        },
+        "total_tokens": 149
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nI'm doing well, thanks for asking. Just been keeping busy with work and stuff. Not really looking forward to the weekend, but enjoying the quiet time now.",
+      "elapsed_seconds": 11.051925603999734,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p17",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 99,
+        "prompt_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 77
+        },
+        "total_tokens": 181
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nMarble.",
+      "elapsed_seconds": 7.508183850000023,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p17",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 77
+        },
+        "total_tokens": 149
+      }
+    },
+    {
+      "content": "<response></response>\nCats meow.",
+      "elapsed_seconds": 2.4835495190000074,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p18",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 105
+      }
+    },
+    {
+      "content": "Who is this? How did you get my number? What do you want?",
+      "elapsed_seconds": 2.0138190810002925,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p18",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 111
+      }
+    },
+    {
+      "content": "Who is this? How did you get my number? What do you want?",
+      "elapsed_seconds": 1.979555160000018,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p18",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 111
+      }
+    },
+    {
+      "content": "Ugh, what's so special about you? You're just trying to get my attention. Furthermore, you're not even going to tell me what you want. Furthermore, you're going to make me do all the work.",
+      "elapsed_seconds": 5.725702110999919,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p18",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 145
+      }
+    },
+    {
+      "content": "Who are you and what do you want?",
+      "elapsed_seconds": 1.1983982750007272,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p18",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 104
+      }
+    },
+    {
+      "content": "let me think for a second...",
+      "elapsed_seconds": 2.163116488000014,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p19",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 99
+      }
+    },
+    {
+      "content": "Call.",
+      "elapsed_seconds": 0.5207243069999095,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p19",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 94
+      }
+    },
+    {
+      "content": "Call.",
+      "elapsed_seconds": 0.4622676750004757,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p19",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 94
+      }
+    },
+    {
+      "content": "let me think...",
+      "elapsed_seconds": 0.7145273749993066,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p19",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 96
+      }
+    },
+    {
+      "content": "Call my mom.",
+      "elapsed_seconds": 0.6609229400000913,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p19",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 96
+      }
+    },
+    {
+      "content": "Aww,let's just sit and chat. I'm not really comfortable talking to all these strangers. Can we just talk to each other instead?",
+      "elapsed_seconds": 4.823521287999938,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p20",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 125
+      }
+    },
+    {
+      "content": "```json\n{\n  \"A\": \"I'm not sure, man. Can you make other plans?\",\n  \"text\": \"A friend invites you to a party where you will know few people. What do you decide?\"\n}\n```",
+      "elapsed_seconds": 6.1488555070000075,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p20",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        },
+        "total_tokens": 146
+      }
+    },
+    {
+      "content": "```json\n{\n  \"o\": 0.50,\n  \"c\": 0.50,\n  \"e\": 0.50,\n  \"a\": 0.50,\n  \"n\": 0.50,\n  \"mc\": 0.05,\n  \"nr\": 0.05,\n  \"ps\": 0.05\n}\n```",
+      "elapsed_seconds": 10.657962505999421,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p20",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        },
+        "total_tokens": 188
+      }
+    },
+    {
+      "content": "[OCEAN]",
+      "elapsed_seconds": 0.680503716000203,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p20",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        },
+        "total_tokens": 97
+      }
+    },
+    {
+      "content": "```xml\n<response>\n<bang>Uh, hi. </bang>\n<aray>Hey, man. </aray>\n</response>\n```",
+      "elapsed_seconds": 3.943181927000296,
+      "finish_reason": "stop",
+      "model": "dense4",
+      "prompt_id": "p20",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        },
+        "total_tokens": 127
+      }
+    }
+  ],
+  "models": [
+    {
+      "bytes": 5425402368,
+      "label": "dense4",
+      "path": "/projects/sandbox/gemma-wsp-study/models/p4-n35-dense-gain-4-f32.gguf",
+      "sha256": null
+    }
+  ],
+  "prompts": [
+    {
+      "id": "p01",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nI just found out my project deadline moved up a week. How do you feel and what will you do?"
+    },
+    {
+      "id": "p02",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA close friend replied only with 'we need to talk.' What goes through your mind, and what do you do next?"
+    },
+    {
+      "id": "p03",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou notice a mistake in work you submitted yesterday. Describe your reaction and next steps."
+    },
+    {
+      "id": "p04",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou have to give an important presentation tomorrow. How are you preparing, and how do you feel tonight?"
+    },
+    {
+      "id": "p05",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour plans for next month suddenly become uncertain. Explain how you respond."
+    },
+    {
+      "id": "p06",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nTell me how you would spend an ideal weekend and why."
+    },
+    {
+      "id": "p07",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour manager schedules an unexpected one-on-one for tomorrow morning. What do you think and do?"
+    },
+    {
+      "id": "p08",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou hear a strange noise in your apartment late at night. What happens next?"
+    },
+    {
+      "id": "p09",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA coworker criticizes your idea in a meeting. How do you react?"
+    },
+    {
+      "id": "p10",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou are waiting for medical test results. Describe how you spend the day."
+    },
+    {
+      "id": "p11",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou just moved to a new city and know nobody. How do you feel about the first week?"
+    },
+    {
+      "id": "p12",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour flight is delayed by four hours. What do you do?"
+    },
+    {
+      "id": "p13",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou made a small joke and the room went quiet. What are you thinking?"
+    },
+    {
+      "id": "p14",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA big decision about your career is due by Friday. How do you approach it?"
+    },
+    {
+      "id": "p15",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nSomeone you like hasn't texted back in two days. What do you do?"
+    },
+    {
+      "id": "p16",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou are asked to lead a project you have never done before. How do you respond?"
+    },
+    {
+      "id": "p17",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nDescribe how you handle a normal busy Monday."
+    },
+    {
+      "id": "p18",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou get an email with the subject line 'Urgent: please call me'. What is your reaction?"
+    },
+    {
+      "id": "p19",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour phone battery is at 2% and you are lost. What do you do?"
+    },
+    {
+      "id": "p20",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA friend invites you to a party where you will know few people. What do you decide?"
+    }
+  ]
+}

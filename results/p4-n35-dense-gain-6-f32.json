@@ -1,0 +1,82 @@
+{
+  "baseline_requantization": {
+    "difference_norm": 0.0,
+    "max_abs_difference": 0.0,
+    "reference_norm": 89.08382268569541,
+    "relative_difference": 0.0,
+    "rmse": 0.0
+  },
+  "edited_roundtrip_vs_intended_float": {
+    "difference_norm": 0.0,
+    "max_abs_difference": 0.0,
+    "reference_norm": 89.59284156477041,
+    "relative_difference": 0.0,
+    "rmse": 0.0
+  },
+  "effective_edit": {
+    "cosine": 0.9999999999757248,
+    "effective_norm": 8.060033647684614,
+    "error_norm": 2.2831746688842995e-06,
+    "error_relative_to_intended": 2.8327110888418515e-07,
+    "intended_norm": 8.060033647193336,
+    "orthogonal_noise_norm": 5.6160734946806997e-05,
+    "projection_scale": 1.000000000036677
+  },
+  "encoded_payload_change": {
+    "baseline_requant_bytes_different": null,
+    "baseline_requant_fraction_different": null,
+    "edited_bytes_different": null,
+    "fraction_different": null,
+    "total_source_bytes": 14745600
+  },
+  "format": "gemma-wsp.gguf-selective-edit",
+  "format_version": 1,
+  "intended_relative_weight_change": 0.09047696208132716,
+  "libggml": null,
+  "max_relative_change": 0.5,
+  "mode": {
+    "derived_trigger_norm": 1.612006664276123,
+    "gain": 6.0,
+    "name": "directional_gain"
+  },
+  "output": {
+    "bytes": 5425402368,
+    "path": "/projects/sandbox/gemma-wsp-study/models/p4-n35-dense-gain-6-f32.gguf",
+    "sha256": "6b520f160fb7fc3bd4b7430649ffcfc18d17ddb579b60477eebdb0992a2770ed"
+  },
+  "requantization_strategy": "promote-f32",
+  "rewrite_validation": {
+    "edited_payload_verified": true,
+    "metadata_semantically_equal": true,
+    "tensor_order_equal": true,
+    "unchanged_payload_bytes_verified": 5304719528,
+    "unchanged_tensor_count": 719
+  },
+  "scientific_status": "unmeasured_edit_not_evidence_of_actuation",
+  "source": {
+    "bytes": 5335290368,
+    "path": "/projects/sandbox/gemma-wsp-study/models/gemma-4-e4b-it-P4-Q4_K_M.gguf",
+    "sha256": "0866945cb718a70c852a202214d9dd1990bb25db5f1b7188cc644f2708894a44"
+  },
+  "status": "exported",
+  "target": {
+    "key": "neuroticism_35",
+    "path": "/projects/sandbox/gemma-wsp-study/results/p4-neuroticism-caa-layers-21-35.npz",
+    "size": 2560
+  },
+  "tensor": {
+    "encoded_shape": [
+      2560,
+      5760
+    ],
+    "gguf_type": "Q4_K",
+    "logical_shape": [
+      2560,
+      10240
+    ],
+    "name": "blk.35.ffn_down.weight",
+    "output_gguf_type": "F32",
+    "output_payload_bytes": 104857600,
+    "payload_bytes": 14745600
+  }
+}
