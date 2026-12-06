@@ -1,0 +1,25 @@
+{
+  "format_version": 2,
+  "mode": "batch_mean",
+  "llama_version": "1.1.1-dev",
+  "model_path": "models/gemma-4-e4b-it-P4-Q4_K_M.gguf",
+  "model_file_size": 5335290368,
+  "batch_input": "p4_residual_extract/validation_two_prompts.json",
+  "tokenization": {"add_special": true, "parse_special": true},
+  "reduction": {"dtype": "float32", "skip_first_token": true, "operation": "mean over remaining token rows independently per prompt"},
+  "n_prompts": 2,
+  "n_embd": 2560,
+  "model_n_layers": 42,
+  "threads": 4,
+  "gpu_layers_requested": 0,
+  "request_mode": "sae_module_output",
+  "layer_semantics": "llama layer-input N is the residual entering zero-based block N; SAE module-output N is captured at llama layer-input N+1",
+  "prompts": [
+    {"id": "short-hello", "prompt": "Hello world.", "n_tokens": 4, "n_mean_tokens": 3, "token_ids": [2, 9259, 1902, 236761]},
+    {"id": "short-math", "prompt": "Two plus two is four.", "n_tokens": 7, "n_mean_tokens": 6, "token_ids": [2, 11634, 2915, 1156, 563, 2390, 236761]}
+  ],
+  "layers": [
+    {"requested_layer": 21, "llama_layer_input": 22, "file": "p4-batch-validation-layers-21-35.sae-output-layer-21.llama-input-22.npy", "dtype": "<f4", "shape": [2, 2560], "order": "C", "row_order": "prompts array order"},
+    {"requested_layer": 35, "llama_layer_input": 36, "file": "p4-batch-validation-layers-21-35.sae-output-layer-35.llama-input-36.npy", "dtype": "<f4", "shape": [2, 2560], "order": "C", "row_order": "prompts array order"}
+  ]
+}

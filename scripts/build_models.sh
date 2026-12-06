@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Rebuild every edited checkpoint from the pinned base GGUF (~5.4 GB each).
+# Usage: scripts/build_models.sh            # all eleven
+#        scripts/build_models.sh p4-n35-dense-gain-8-f32   # one, by output name
+# Reports are written to results/rebuild/ so committed reports are not overwritten.
+source "$(dirname "$0")/common.sh"
+BASE=models/gemma-4-e4b-it-P4-Q4_K_M.gguf
+[ -f "$BASE" ] || { echo "missing $BASE; run scripts/download_models.sh" >&2; exit 1; }
+mkdir -p results/rebuild
+ONLY="${1:-}"
+CAA21_35=results/p4-neuroticism-caa-layers-21-35.npz
+MLX=inputs/e4b_mlx_directions.npz
+
+build() {  # name tensor direction key gain max_rel
+  [ -z "$ONLY" ] || [ "$ONLY" = "$1" ] || return 0
+  [ ! -f "models/$1.gguf" ] || { echo "skip $1 (exists)"; return 0; }
+  python3 gguf_wsp.py --input "$BASE" --output "models/$1.gguf" --tensor "$2" \
+    --target-direction "$3" --target-key "$4" --gain "$5" --requantization promote-f32 \
+    --max-relative-change "$6" --report "results/rebuild/$1.json" > /dev/null
+  echo "built $1"
+}
+
+# Early layer-20 series: published MLX direction and its layer-21 SAE top-32 reconstruction
+build neuroticism-control-promoted-f32     blk.20.ffn_down.weight $MLX neuroticism_20 1.00 0.01
+build neuroticism-gain-1.05-f32            blk.20.ffn_down.weight $MLX neuroticism_20 1.05 0.01
+build neuroticism-gain-1.20-f32            blk.20.ffn_down.weight $MLX neuroticism_20 1.20 0.01
+build neuroticism-gain-1.40-f32            blk.20.ffn_down.weight $MLX neuroticism_20 1.40 0.01
+build neuroticism-sae21-k32-gain-1.20-f32  blk.20.ffn_down.weight results/neuroticism-20-via-sae21.npz k32_unit 1.20 0.01
+
+# Exact-layer series: P4-specific layer-35 direction (CAA) and its SAE-35 top-32 reconstruction
+build p4-n35-control-promoted-f32          blk.35.ffn_down.weight $CAA21_35 neuroticism_35 1.00 0.01
+build p4-n35-dense-gain-1.20-f32           blk.35.ffn_down.weight $CAA21_35 neuroticism_35 1.20 0.01
+build p4-n35-sae-k32-gain-1.20-f32         blk.35.ffn_down.weight results/p4-neuroticism-35-sae35.npz k32_unit 1.20 0.01
+build p4-n35-dense-gain-8-f32              blk.35.ffn_down.weight $CAA21_35 neuroticism_35 8 0.3
+build p4-n35-dense-gain-neg6-f32           blk.35.ffn_down.weight $CAA21_35 neuroticism_35 -6 0.5
+build p4-n35-random-gain-8-f32             blk.35.ffn_down.weight results/random_direction_seed777.npz random_unit 8 0.5

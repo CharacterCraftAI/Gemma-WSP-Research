@@ -1,0 +1,73 @@
+{
+  "baseline_requantization": {
+    "difference_norm": 0.04257316602320866,
+    "max_abs_difference": 0.0025768280029296875,
+    "reference_norm": 73.1824721903071,
+    "relative_difference": 0.0005817399269117258,
+    "rmse": 8.315071488907942e-06
+  },
+  "edited_roundtrip_vs_intended_float": {
+    "difference_norm": 0.10947717861488876,
+    "max_abs_difference": 0.0025849230587482452,
+    "reference_norm": 73.18467396646498,
+    "relative_difference": 0.00149590307207017,
+    "rmse": 2.138226144822046e-05
+  },
+  "effective_edit": {
+    "cosine": 0.020840102897351696,
+    "effective_norm": 0.0661008997041052,
+    "error_norm": 0.10947718017411905,
+    "error_relative_to_intended": 1.2348301573833205,
+    "intended_norm": 0.08865768261289292,
+    "orthogonal_noise_norm": 0.06608654400803161,
+    "projection_scale": 0.015537847492088048
+  },
+  "encoded_payload_change": {
+    "baseline_requant_bytes_different": 5531,
+    "baseline_requant_fraction_different": 0.00037509494357638887,
+    "edited_bytes_different": 28288,
+    "fraction_different": 0.0019184027777777778,
+    "total_bytes": 14745600
+  },
+  "format": "gemma-wsp.gguf-selective-edit",
+  "format_version": 1,
+  "intended_relative_weight_change": 0.0012114606128957133,
+  "libggml": "/projects/sandbox/gemma-wsp-study/vendor/llama.cpp/build/bin/libggml.so.1.2.0",
+  "max_relative_change": 0.01,
+  "mode": {
+    "derived_trigger_norm": 1.77315354347229,
+    "gain": 1.05,
+    "name": "directional_gain"
+  },
+  "output": {
+    "bytes": null,
+    "path": null,
+    "sha256": null
+  },
+  "rewrite_validation": null,
+  "scientific_status": "unmeasured_edit_not_evidence_of_actuation",
+  "source": {
+    "bytes": 5335290368,
+    "path": "/projects/sandbox/gemma-wsp-study/models/gemma-4-e4b-it-P4-Q4_K_M.gguf",
+    "sha256": null
+  },
+  "status": "dry_run",
+  "target": {
+    "key": "neuroticism_20",
+    "path": "/projects/sandbox/Gemma-SAE-Research/steering/e4b_mlx_directions.npz",
+    "size": 2560
+  },
+  "tensor": {
+    "encoded_shape": [
+      2560,
+      5760
+    ],
+    "gguf_type": "Q4_K",
+    "logical_shape": [
+      2560,
+      10240
+    ],
+    "name": "blk.20.ffn_down.weight",
+    "payload_bytes": 14745600
+  }
+}

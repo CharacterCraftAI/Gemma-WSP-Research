@@ -1,0 +1,69 @@
+{
+  "cross_layer_cosines": {
+    "neuroticism_21__neuroticism_35": 0.008092384785413742
+  },
+  "format": "gemma-wsp.caa-directions",
+  "format_version": 1,
+  "layers": {
+    "21": {
+      "cohens_d": 2.5129722482804207,
+      "comparison_cosines": {
+        "agreeableness_15": -0.04904784634709358,
+        "agreeableness_20": 0.024333031848073006,
+        "conscientiousness_15": 0.029614631086587906,
+        "conscientiousness_20": -0.12445762753486633,
+        "extraversion_15": -0.01956079714000225,
+        "extraversion_20": 0.1788090467453003,
+        "machiavellianism_15": 0.007401769980788231,
+        "machiavellianism_20": 0.015326369553804398,
+        "narcissism_15": -0.0007968317368067801,
+        "narcissism_20": -0.0032205155584961176,
+        "neuroticism_15": 0.0017001032829284668,
+        "neuroticism_20": 0.30180978775024414,
+        "openness_15": 0.008136779069900513,
+        "openness_20": 0.02395387552678585,
+        "psychopathy_15": 0.018891770392656326,
+        "psychopathy_20": 0.09176630526781082
+      },
+      "high_projection_mean": -5.882496356964111,
+      "low_projection_mean": -16.56414794921875,
+      "n_high": 50,
+      "n_low": 50,
+      "projection_gap": 10.681652069091797,
+      "raw_direction_norm": 10.68165111541748,
+      "source_file": "p4-neuroticism-first-50-caa-means-layers-21-35.sae-output-layer-21.llama-input-22.npy"
+    },
+    "35": {
+      "cohens_d": 2.89417593614835,
+      "comparison_cosines": {
+        "agreeableness_15": 0.019265826791524887,
+        "agreeableness_20": 0.03332138806581497,
+        "conscientiousness_15": -0.03143488988280296,
+        "conscientiousness_20": -0.008522647432982922,
+        "extraversion_15": 0.0029212955851107836,
+        "extraversion_20": 0.015830565243959427,
+        "machiavellianism_15": -0.005837187636643648,
+        "machiavellianism_20": -0.03581637889146805,
+        "narcissism_15": -0.002997890580445528,
+        "narcissism_20": -0.042285334318876266,
+        "neuroticism_15": -0.013249946758151054,
+        "neuroticism_20": 0.001284046215005219,
+        "openness_15": -0.036804769188165665,
+        "openness_20": -0.021379373967647552,
+        "psychopathy_15": -0.030324485152959824,
+        "psychopathy_20": -0.0051543922163546085
+      },
+      "high_projection_mean": 30.9389591217041,
+      "low_projection_mean": 13.816069602966309,
+      "n_high": 50,
+      "n_low": 50,
+      "projection_gap": 17.12289047241211,
+      "raw_direction_norm": 17.122892379760742,
+      "source_file": "p4-neuroticism-first-50-caa-means-layers-21-35.sae-output-layer-35.llama-input-36.npy"
+    }
+  },
+  "manifest": "/projects/sandbox/gemma-wsp-study/results/p4-neuroticism-first-50-caa-means-layers-21-35.json",
+  "output": "/projects/sandbox/gemma-wsp-study/results/p4-neuroticism-caa-layers-21-35.npz",
+  "selection_note": "Directions were estimated on the same contrast texts used for projection diagnostics; use separate prompts for confirmation.",
+  "trait": "neuroticism"
+}

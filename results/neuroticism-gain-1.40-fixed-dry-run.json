@@ -1,0 +1,74 @@
+{
+  "baseline_requantization": {
+    "difference_norm": 0.0,
+    "max_abs_difference": 0.0,
+    "reference_norm": 73.1824721903071,
+    "relative_difference": 0.0,
+    "rmse": 0.0
+  },
+  "edited_roundtrip_vs_intended_float": {
+    "difference_norm": 0.7082281770759142,
+    "max_abs_difference": 0.006034955382347107,
+    "reference_norm": 73.20309110250645,
+    "relative_difference": 0.009674839769869563,
+    "rmse": 0.0001383258158351395
+  },
+  "effective_edit": {
+    "cosine": 0.07817153655416659,
+    "effective_norm": 0.0955612196751008,
+    "error_norm": 0.7082281856950455,
+    "error_relative_to_intended": 0.9985431674141972,
+    "intended_norm": 0.7092614609031433,
+    "orthogonal_noise_norm": 0.09526879502309547,
+    "projection_scale": 0.010532318177108752
+  },
+  "encoded_payload_change": {
+    "baseline_requant_bytes_different": 0,
+    "baseline_requant_fraction_different": 0.0,
+    "edited_bytes_different": 767,
+    "fraction_different": 5.2015516493055555e-05,
+    "total_bytes": 14745600
+  },
+  "format": "gemma-wsp.gguf-selective-edit",
+  "format_version": 1,
+  "intended_relative_weight_change": 0.009691684903165706,
+  "libggml": null,
+  "max_relative_change": 0.01,
+  "mode": {
+    "derived_trigger_norm": 1.77315354347229,
+    "gain": 1.4,
+    "name": "directional_gain"
+  },
+  "output": {
+    "bytes": null,
+    "path": null,
+    "sha256": null
+  },
+  "requantization_strategy": "fixed-q4-k",
+  "rewrite_validation": null,
+  "scientific_status": "unmeasured_edit_not_evidence_of_actuation",
+  "source": {
+    "bytes": 5335290368,
+    "path": "/projects/sandbox/gemma-wsp-study/models/gemma-4-e4b-it-P4-Q4_K_M.gguf",
+    "sha256": null
+  },
+  "status": "dry_run",
+  "target": {
+    "key": "neuroticism_20",
+    "path": "/projects/sandbox/Gemma-SAE-Research/steering/e4b_mlx_directions.npz",
+    "size": 2560
+  },
+  "tensor": {
+    "encoded_shape": [
+      2560,
+      5760
+    ],
+    "gguf_type": "Q4_K",
+    "logical_shape": [
+      2560,
+      10240
+    ],
+    "name": "blk.20.ffn_down.weight",
+    "payload_bytes": 14745600
+  }
+}

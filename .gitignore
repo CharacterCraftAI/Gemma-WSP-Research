@@ -1,0 +1,27 @@
+# Large artifacts (see models/README.md, saes/README.md, vendor/README.md)
+models/*.gguf
+saes/**/*.safetensors
+vendor/llama.cpp/
+*.gguf
+
+# Builds
+build/
+p4_residual_extract/build/
+
+# Security: pickles execute code on load
+*.pkl
+*.pickle
+
+# Python / tooling
+__pycache__/
+*.pyc
+.ruff_cache/
+.venv/
+.uv/
+
+# Local run outputs
+results/rebuild/
+logs/
+*.log
+.env
+.env.*

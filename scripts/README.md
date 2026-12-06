@@ -1,0 +1,19 @@
+# scripts/
+
+Shell entry points. All source `common.sh`, which `cd`s to the repository root and puts `vendor/llama.cpp/gguf-py` on `PYTHONPATH`, so they work from any directory.
+
+| Script | Does | Needs | Writes |
+|---|---|---|---|
+| `download_models.sh` | Downloads the pinned base GGUF and verifies SHA-256 | network, 6 GB | `models/gemma-4-e4b-it-P4-Q4_K_M.gguf` |
+| `download_saes.sh` | Downloads the three E4B SAE weight files at the pinned revision and verifies SHA-256 | network, 4 GB | `saes/gemma-4-e4b/*/sae_weights.safetensors` |
+| `setup_llama_cpp.sh` | Fetches llama.cpp (`LLAMA_CPP_REF`, default `master`), builds `llama-cli`, `llama-server`, and `p4_residual_extract` | cmake, C++ compiler | `vendor/llama.cpp/`, build dirs |
+| `verify_vendor.sh` | Compares key llama.cpp files with `vendor/LLAMA_CPP_PROVENANCE.json` | Stage above | stdout |
+| `build_models.sh [NAME]` | Rebuilds all 11 edited checkpoints, or one by output name; skips existing files | base GGUF, 5.4 GB each | `models/*.gguf`, `results/rebuild/*.json` |
+| `verify_models.sh` | Hashes checkpoints in `models/` and compares with `models/MANIFEST.json`; exit 1 on mismatch | none | stdout |
+
+## Notes
+
+- `build_models.sh` writes reports to `results/rebuild/` (git-ignored) so committed reports are not overwritten. It uses `--requantization promote-f32` and the same `--max-relative-change` values as the original runs: 0.01 for gains up to 1.40, 0.3 for gain 8, 0.5 for gain −6 and the random control.
+- Two rebuilds were tested for bit-identical output against the manifest. The other nine have not been re-hashed from a rebuild.
+- `setup_llama_cpp.sh` does not pin a commit by default because the original snapshot's commit is unknown; see `vendor/README.md`.
+- The scripts do not read credentials. Hugging Face downloads here are anonymous.

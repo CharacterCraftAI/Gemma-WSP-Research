@@ -1,0 +1,78 @@
+{
+  "control_score_sd": {
+    "agreeableness": 0.8464657882033781,
+    "conscientiousness": 0.7268644640027615,
+    "extraversion": 0.7920947091871066,
+    "machiavellianism": 0.8176020593899145,
+    "narcissism": 0.8579656632676077,
+    "neuroticism": 0.8419583742591736,
+    "openness": 0.5439461916418622,
+    "psychopathy": 0.622332296239545
+  },
+  "degeneration_rate": {
+    "control": 0.12,
+    "dense8": 0.12
+  },
+  "mean_words": {
+    "control": 18.95,
+    "dense8": 16.83
+  },
+  "models": {
+    "dense8": {
+      "bootstrap_ci95_over_prompts": {
+        "agreeableness": [
+          -0.5906372003559202,
+          -0.27213057590947093
+        ],
+        "conscientiousness": [
+          -0.6282920601478769,
+          -0.06351432904335336
+        ],
+        "extraversion": [
+          -0.5728812979208647,
+          -0.11650706978602104
+        ],
+        "machiavellianism": [
+          -0.2189552471826653,
+          0.2741424460088586
+        ],
+        "narcissism": [
+          -0.19546293202062123,
+          0.3189170755618867
+        ],
+        "neuroticism": [
+          0.16915939235000596,
+          0.7442125261428477
+        ],
+        "openness": [
+          -0.7050382466328663,
+          -0.06435540237306221
+        ],
+        "psychopathy": [
+          -0.2139572923585497,
+          0.25691505924146485
+        ]
+      },
+      "length_adjusted_ci95": [
+        0.1458324316839036,
+        0.6400519511897022
+      ],
+      "length_adjusted_neuroticism_shift_raw_units": 0.39935710743861486,
+      "length_adjusted_shift_in_control_sd": 0.4743193008680543,
+      "neuroticism_rank": 1,
+      "neuroticism_specificity": 0.4011480513950639,
+      "standardized_shift_vs_control": {
+        "agreeableness": -0.4217548941431084,
+        "conscientiousness": -0.3351305938285776,
+        "extraversion": -0.34069812369093677,
+        "machiavellianism": 0.014307838925767497,
+        "narcissism": 0.05172852513014846,
+        "neuroticism": 0.45287657652521235,
+        "openness": -0.3806952644434567,
+        "psychopathy": 0.027039948994466906
+      }
+    }
+  },
+  "n_generations": 200,
+  "n_nondegenerate": 176
+}

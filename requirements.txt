@@ -1,0 +1,8 @@
+# Python >= 3.11. The scripts in docs/REPRODUCE.md use `uv run --with ...`; this file is the pip equivalent.
+numpy>=2.1
+pyyaml>=6          # needed by llama.cpp's gguf-py
+safetensors>=0.5
+scikit-learn>=1.6
+sentence-transformers>=3   # pulls in torch (CPU is enough)
+# Optional, only for rank_one_edit.py:
+# openwsp @ git+https://github.com/openwsp/openwsp

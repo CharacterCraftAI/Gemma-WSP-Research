@@ -1,0 +1,4 @@
+[
+  {"id": "short-hello", "prompt": "Hello world."},
+  {"id": "short-math", "prompt": "Two plus two is four."}
+]

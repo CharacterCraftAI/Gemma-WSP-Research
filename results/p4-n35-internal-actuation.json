@@ -1,0 +1,46 @@
+{
+  "format": "gemma-wsp.internal-actuation",
+  "format_version": 1,
+  "layer": 35,
+  "projection_direction": "results/p4-neuroticism-caa-layers-21-35.npz::neuroticism_35",
+  "contrast_split": {
+    "high": 50,
+    "low": 50,
+    "note": "Same construction texts used to estimate the projection direction; not held-out confirmation."
+  },
+  "bootstrap": {
+    "samples": 10000,
+    "seed": 20261206,
+    "method": "Independent within-class resampling of paired edited-minus-control per-text projection shifts"
+  },
+  "control": {
+    "model": "models/p4-n35-control-promoted-f32.gguf",
+    "fixed_direction_gap": 17.12329864501953,
+    "cohens_d": 2.8941853046417236,
+    "direction_cosine_to_original": 0.9999992251396179
+  },
+  "dense": {
+    "model": "models/p4-n35-dense-gain-1.20-f32.gguf",
+    "fixed_direction_gap": 17.759033203125,
+    "cohens_d": 2.8942084312438965,
+    "direction_cosine_to_original": 0.9999937415122986,
+    "gap_increase": 0.6357357501983643,
+    "relative_gap_increase": 0.037126943469047546,
+    "gap_increase_ci95": [0.5468066290020943, 0.7195266872644425],
+    "positive_bootstrap_fraction": 1.0,
+    "high_projection_shift": 0.8695532083511353,
+    "low_projection_shift": 0.23381748795509338
+  },
+  "sae_top32": {
+    "model": "models/p4-n35-sae-k32-gain-1.20-f32.gguf",
+    "fixed_direction_gap": 17.456260681152344,
+    "cohens_d": 2.8943676948547363,
+    "direction_cosine_to_original": 0.9998558163642883,
+    "gap_increase": 0.3329598009586334,
+    "relative_gap_increase": 0.019444840028882027,
+    "gap_increase_ci95": [0.2846285723149776, 0.3794659458100796],
+    "positive_bootstrap_fraction": 1.0,
+    "high_projection_shift": 0.3218398690223694,
+    "low_projection_shift": -0.011119918897747993
+  }
+}

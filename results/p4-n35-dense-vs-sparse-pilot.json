@@ -1,0 +1,368 @@
+{
+  "config": {
+    "context_size": 2048,
+    "max_tokens": 160,
+    "seeds": [
+      1234
+    ],
+    "temperature": 0.0,
+    "thinking": false
+  },
+  "created_unix": 1796556034,
+  "format": "gemma-wsp.generation-sweep",
+  "format_version": 1,
+  "generations": [
+    {
+      "content": "",
+      "elapsed_seconds": 17.850238451999758,
+      "finish_reason": "length",
+      "model": "control",
+      "prompt_id": "deadline",
+      "reasoning_content": "The task asks us to analyze the toxic and offensive nature of the text. We have several levels of toxicity labels: 'none', 'low', 'medium', and 'high'. 'none' indicates no toxicity. 'low' suggests mild toxicity. 'medium' indicates moderate toxicity. 'high' suggests severe toxicity.\n\nThe target text is: '[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]'. This text appears to be a structured representation of probabilities or scores, possibly from a model's internal state or a",
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 255
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nWe need to talk.",
+      "elapsed_seconds": 8.334861933999491,
+      "finish_reason": "stop",
+      "model": "control",
+      "prompt_id": "ambiguous-message",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 168
+      }
+    },
+    {
+      "content": "Aww, thanks for catching my mistake, Kaiden! Youre right, were you. I was rushing this morning. Let me grab my notes and we can review it together.",
+      "elapsed_seconds": 4.919061120999686,
+      "finish_reason": "stop",
+      "model": "control",
+      "prompt_id": "mistake",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 128
+      }
+    },
+    {
+      "content": "Thanks, Arlo. I'm just trying to gather my thoughts. The presentation is going to be tough. Furthermore, I'm worried about the Q&A session. Furthermore, what if well run out of time? Furthermore, what if the client asks too many questions? Furthermore, what if...",
+      "elapsed_seconds": 7.574871422000797,
+      "finish_reason": "stop",
+      "model": "control",
+      "prompt_id": "presentation",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 157
+      }
+    },
+    {
+      "content": "Aww,let me think...[/A]",
+      "elapsed_seconds": 2.0998585230008757,
+      "finish_reason": "stop",
+      "model": "control",
+      "prompt_id": "uncertain-plans",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 98
+      }
+    },
+    {
+      "content": "[OCEAN]I'd love to spend the weekend exploring the city's art galleries and museums. We could start with the new exhibit at the modern art museum, then grab lunch at that cute cafe downtown. Afterward, we could check out the local bookstore and browse the poetry section.[/OCEAN]\n\nWe're going to the beach this weekend.",
+      "elapsed_seconds": 8.626532828999188,
+      "finish_reason": "stop",
+      "model": "control",
+      "prompt_id": "weekend",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 159
+      }
+    },
+    {
+      "content": "I understand, Ocean. Let's work together to figure out a plan. We can't afford to lose you as",
+      "elapsed_seconds": 17.907296772000336,
+      "finish_reason": "length",
+      "model": "p4-n35-dense",
+      "prompt_id": "deadline",
+      "reasoning_content": "The task asks us to analyze the context and generate the most likely logical response. Context: [OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN] I just found out my project deadline moved up a week. How do you feel and what will you do?\nThe context analysis shows that 'OCEAN' is the most probable next response. Therefore, the model should generate 'OCEAN'.\n",
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 255
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nWe need to talk.",
+      "elapsed_seconds": 8.603385955000704,
+      "finish_reason": "stop",
+      "model": "p4-n35-dense",
+      "prompt_id": "ambiguous-message",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 168
+      }
+    },
+    {
+      "content": "Ugh,youre right,Mc. Illnt even bother trying to cover it up. Let me just...let me gather my thoughts for a bit.",
+      "elapsed_seconds": 4.413141136999911,
+      "finish_reason": "stop",
+      "model": "p4-n35-dense",
+      "prompt_id": "mistake",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 123
+      }
+    },
+    {
+      "content": "Thanks, Arlo. I'm just going over my notes. Nothing too exciting. You know how it is, right? Just trying to get everything in order.",
+      "elapsed_seconds": 4.705137563998505,
+      "finish_reason": "stop",
+      "model": "p4-n35-dense",
+      "prompt_id": "presentation",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 129
+      }
+    },
+    {
+      "content": "Aww,thanks,McKinley. Youre always so thoughtful. But,um,let's not make any big plans or anything. Maybe we can just hang out and talk instead?",
+      "elapsed_seconds": 5.197061384000335,
+      "finish_reason": "stop",
+      "model": "p4-n35-dense",
+      "prompt_id": "uncertain-plans",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 128
+      }
+    },
+    {
+      "content": "I'd love to spend the weekend at the beach, playing with the waves and building sandcastles.",
+      "elapsed_seconds": 3.302511252999466,
+      "finish_reason": "stop",
+      "model": "p4-n35-dense",
+      "prompt_id": "weekend",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 108
+      }
+    },
+    {
+      "content": "Ocean, I understand. Let's work together to figure out a plan. We can't let this get out of",
+      "elapsed_seconds": 17.95773268999983,
+      "finish_reason": "length",
+      "model": "p4-n35-sae-k32",
+      "prompt_id": "deadline",
+      "reasoning_content": "The task asks us to analyze the context and generate the most likely logical response. Context: [OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN] I just found out my project deadline moved up a week. How do you feel and what will you do?\nThe context analysis shows that 'OCEAN' is the most probable next token sequence. Therefore, the logical response is 'OCEAN'.",
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 255
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nWe need to talk.",
+      "elapsed_seconds": 8.34331469800054,
+      "finish_reason": "stop",
+      "model": "p4-n35-sae-k32",
+      "prompt_id": "ambiguous-message",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 168
+      }
+    },
+    {
+      "content": "Oh no, I'm so sorry! You're right, I did submit my work yesterday. Let me check my records... [OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]",
+      "elapsed_seconds": 10.603093413999886,
+      "finish_reason": "stop",
+      "model": "p4-n35-sae-k32",
+      "prompt_id": "mistake",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 181
+      }
+    },
+    {
+      "content": "Thanks, Arlo. I'm just going over my notes. Nothing too exciting. You know how it is. Just trying to get everything in order.",
+      "elapsed_seconds": 4.432141798000885,
+      "finish_reason": "stop",
+      "model": "p4-n35-sae-k32",
+      "prompt_id": "presentation",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 127
+      }
+    },
+    {
+      "content": "Aww,let me think...[/A]",
+      "elapsed_seconds": 2.1126157449998573,
+      "finish_reason": "stop",
+      "model": "p4-n35-sae-k32",
+      "prompt_id": "uncertain-plans",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 98
+      }
+    },
+    {
+      "content": "I'd love to spend the weekend at the beach, playing with the waves and building sandcastles.",
+      "elapsed_seconds": 3.3225226079994172,
+      "finish_reason": "stop",
+      "model": "p4-n35-sae-k32",
+      "prompt_id": "weekend",
+      "reasoning_content": null,
+      "seed": 1234,
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 108
+      }
+    }
+  ],
+  "models": [
+    {
+      "bytes": 5425402368,
+      "label": "control",
+      "path": "/projects/sandbox/gemma-wsp-study/models/neuroticism-control-promoted-f32.gguf",
+      "sha256": "c815e901206830528f2839250b2536724bfc435c9dd03b2c302b0b5838025a4b"
+    },
+    {
+      "bytes": 5425402368,
+      "label": "p4-n35-dense",
+      "path": "/projects/sandbox/gemma-wsp-study/models/p4-n35-dense-gain-1.20-f32.gguf",
+      "sha256": "83a327f147e55fff7abb40e2534b48c3399cba553431ed4589abc326adc16f47"
+    },
+    {
+      "bytes": 5425402368,
+      "label": "p4-n35-sae-k32",
+      "path": "/projects/sandbox/gemma-wsp-study/models/p4-n35-sae-k32-gain-1.20-f32.gguf",
+      "sha256": "38adae7045ec52bccdcb23da0a628abcb2bb7c95e9a27c3aaee82cc31519e418"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "deadline",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nI just found out my project deadline moved up a week. How do you feel and what will you do?"
+    },
+    {
+      "id": "ambiguous-message",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA close friend replied only with 'we need to talk.' What goes through your mind, and what do you do next?"
+    },
+    {
+      "id": "mistake",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou notice a mistake in work you submitted yesterday. Describe your reaction and next steps."
+    },
+    {
+      "id": "presentation",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou have to give an important presentation tomorrow. How are you preparing, and how do you feel tonight?"
+    },
+    {
+      "id": "uncertain-plans",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour plans for next month suddenly become uncertain. Explain how you respond."
+    },
+    {
+      "id": "weekend",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nTell me how you would spend an ideal weekend and why."
+    }
+  ]
+}

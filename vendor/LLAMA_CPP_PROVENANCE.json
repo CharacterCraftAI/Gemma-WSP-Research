@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/ggml-org/llama.cpp (master branch tarball downloaded 2026-12-06; commit not recorded)",
+  "llama_version_string": "1.1.1-dev",
+  "ggml_version": "1.2.0",
+  "key_file_sha256": {
+    "include/llama.h": "c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0",
+    "src/llama-context.cpp": "f7e12c44b741b4e531a8ac190c288630cf37263287ad95359a8081e28ea715a6",
+    "src/llama-graph.cpp": "6ba334466877545bb99fa90a60205afbc4f32ad91e860f258f121258111e7ebd",
+    "src/models/gemma4.cpp": "8f996d2d14be15a6c0e04347e576e0b2e29ae5a8f495e1d197dd89e4398c664f",
+    "ggml/src/ggml-quants.c": "1665bffa9c0ef0e692f8799523a729879960a6aa07adaa32f9efb41f7076a3da",
+    "gguf-py/gguf/quants.py": "f896726209ba8c91afd083dd87031c2d39dc4ef6a78e8a6c12763eeb8ed6ff84",
+    "gguf-py/gguf/gguf_reader.py": "d665e1b9f909688a8cea7a78e1012df6ed253ceb9c068241ce498ba646806e34",
+    "gguf-py/gguf/gguf_writer.py": "1232b2de102152e3b2ba8e7efe86386304a60a036659d94d0d763a545ee6a0e8",
+    "gguf-py/gguf/constants.py": "88d87ef179f3a8e154a685b9d09e0f37d82f0bc9bd6e3ae8d71cc879c197cdb7"
+  },
+  "gguf_py_tree_sha256": "de7c66c4b2d924b0cb0fd0975fc7739dd4d81346eabfab1ae4c55da07f4c707f",
+  "note": "The exact commit was not captured at download time. Use these hashes to verify a local checkout; if they differ, rebuild the edits and compare results/models/MANIFEST.json hashes."
+}

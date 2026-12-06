@@ -1,0 +1,190 @@
+{
+  "control_score_sd": {
+    "agreeableness": 0.8464657822294261,
+    "conscientiousness": 0.7268644607823636,
+    "extraversion": 0.792094706047565,
+    "machiavellianism": 0.817602051665273,
+    "narcissism": 0.8579656528557058,
+    "neuroticism": 0.8419583647803841,
+    "openness": 0.5439461962973474,
+    "psychopathy": 0.6223323031134002
+  },
+  "degeneration_rate": {
+    "control": 0.12,
+    "dense8": 0.12,
+    "random8": 0.11,
+    "reversed": 0.06
+  },
+  "mean_words": {
+    "control": 18.95,
+    "dense8": 16.83,
+    "random8": 19.16,
+    "reversed": 19.79
+  },
+  "models": {
+    "dense8": {
+      "bootstrap_ci95_over_prompts": {
+        "agreeableness": [
+          -0.5906371547962193,
+          -0.27213057555078757
+        ],
+        "conscientiousness": [
+          -0.628292003226232,
+          -0.06351422904622632
+        ],
+        "extraversion": [
+          -0.5728813867052311,
+          -0.11650714514405533
+        ],
+        "machiavellianism": [
+          -0.21895520580203678,
+          0.27414255679572835
+        ],
+        "narcissism": [
+          -0.19546291269179628,
+          0.31891710206082363
+        ],
+        "neuroticism": [
+          0.1691593732587335,
+          0.7442125498053294
+        ],
+        "openness": [
+          -0.7050382322216738,
+          -0.06435540832486315
+        ],
+        "psychopathy": [
+          -0.21395726998943312,
+          0.25691509703304455
+        ]
+      },
+      "length_adjusted_ci95": [
+        0.14583239410424975,
+        0.6400519456630245
+      ],
+      "length_adjusted_neuroticism_shift_raw_units": 0.3993570946396428,
+      "length_adjusted_shift_in_control_sd": 0.4743192910065225,
+      "neuroticism_rank": 1,
+      "neuroticism_specificity": 0.40114801227857155,
+      "standardized_shift_vs_control": {
+        "agreeableness": -0.421754878959765,
+        "conscientiousness": -0.33513051640403896,
+        "extraversion": -0.3406982051093188,
+        "machiavellianism": 0.014307904128982793,
+        "narcissism": 0.05172854568541665,
+        "neuroticism": 0.4528765579639882,
+        "openness": -0.3806952623386458,
+        "psychopathy": 0.027039983225655314
+      }
+    },
+    "random8": {
+      "bootstrap_ci95_over_prompts": {
+        "agreeableness": [
+          -0.2881818077863568,
+          0.09778737344372133
+        ],
+        "conscientiousness": [
+          -0.19648331572460773,
+          0.09539377077250152
+        ],
+        "extraversion": [
+          -0.2761848208623606,
+          0.11546221487571197
+        ],
+        "machiavellianism": [
+          -0.11380748790987057,
+          0.11395248343877261
+        ],
+        "narcissism": [
+          -0.1083622284741921,
+          0.12292758584042934
+        ],
+        "neuroticism": [
+          -0.20729999730284174,
+          0.13513455005460603
+        ],
+        "openness": [
+          -0.3372453382805368,
+          0.1880330606084467
+        ],
+        "psychopathy": [
+          -0.1167574701506096,
+          0.19825079258002054
+        ]
+      },
+      "length_adjusted_ci95": [
+        -0.2007276485134898,
+        0.057436899057901315
+      ],
+      "length_adjusted_neuroticism_shift_raw_units": -0.07736562916558876,
+      "length_adjusted_shift_in_control_sd": -0.09188771369445181,
+      "neuroticism_rank": 4,
+      "neuroticism_specificity": -0.07172963329114251,
+      "standardized_shift_vs_control": {
+        "agreeableness": -0.09094012423600681,
+        "conscientiousness": -0.04738580548053127,
+        "extraversion": -0.0771782222667193,
+        "machiavellianism": 0.001319993661982137,
+        "narcissism": 0.005945495312062198,
+        "neuroticism": -0.0392078920420556,
+        "openness": -0.08021862545090515,
+        "psychopathy": 0.032521741249086904
+      }
+    },
+    "reversed": {
+      "bootstrap_ci95_over_prompts": {
+        "agreeableness": [
+          0.09839608313014475,
+          0.556224205138339
+        ],
+        "conscientiousness": [
+          0.2418912826749855,
+          0.6758758233842542
+        ],
+        "extraversion": [
+          -0.3887932322291824,
+          0.18492995527130404
+        ],
+        "machiavellianism": [
+          0.08675945310260742,
+          0.3654356616146511
+        ],
+        "narcissism": [
+          0.03131334943015455,
+          0.3206743149708032
+        ],
+        "neuroticism": [
+          -0.5267183853618012,
+          -0.07169535969278813
+        ],
+        "openness": [
+          -0.30109246524642486,
+          0.2599679531406157
+        ],
+        "psychopathy": [
+          0.0035919839418773218,
+          0.3496579401992145
+        ]
+      },
+      "length_adjusted_ci95": [
+        -0.5002748870532157,
+        -0.13664394171911495
+      ],
+      "length_adjusted_neuroticism_shift_raw_units": -0.3358827754729527,
+      "length_adjusted_shift_in_control_sd": -0.39893038601803565,
+      "neuroticism_rank": 8,
+      "neuroticism_specificity": -0.7681480832402168,
+      "standardized_shift_vs_control": {
+        "agreeableness": 0.33513778990589127,
+        "conscientiousness": 0.4606013789899551,
+        "extraversion": -0.08384505819394132,
+        "machiavellianism": 0.22749914655812242,
+        "narcissism": 0.17873752535898763,
+        "neuroticism": -0.30754670425026165,
+        "openness": -0.016907184828409257,
+        "psychopathy": 0.17417574658254006
+      }
+    }
+  },
+  "n_generations": 400,
+  "n_nondegenerate": 359
+}

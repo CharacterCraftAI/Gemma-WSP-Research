@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "llama_version": "1.1.1-dev",
+  "model_path": "models/gemma-4-e4b-it-P4-Q4_K_M.gguf",
+  "model_file_size": 5335290368,
+  "prompt": "Hello",
+  "tokenization": {"add_special": true, "parse_special": true},
+  "token_ids": [2, 9259],
+  "n_tokens": 2,
+  "n_embd": 2560,
+  "model_n_layers": 42,
+  "threads": 4,
+  "gpu_layers_requested": 0,
+  "request_mode": "sae_module_output",
+  "layer_semantics": "llama layer-input N is the residual entering zero-based block N; SAE module-output N is captured at llama layer-input N+1",
+  "layers": [
+    {"requested_layer": 21, "llama_layer_input": 22, "file": "p4-hello-sae-layers-21-35.sae-output-layer-21.llama-input-22.npy", "dtype": "<f4", "shape": [2, 2560], "order": "C"},
+    {"requested_layer": 35, "llama_layer_input": 36, "file": "p4-hello-sae-layers-21-35.sae-output-layer-35.llama-input-36.npy", "dtype": "<f4", "shape": [2, 2560], "order": "C"}
+  ]
+}

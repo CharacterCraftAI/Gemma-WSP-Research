@@ -1,0 +1,83 @@
+# results/
+
+Every output of the study, committed so any stage can be inspected or re-run independently. Start with the three findings documents.
+
+> Reports record the absolute paths of the original sandbox (`/projects/sandbox/...`). Treat them as labels, not as locations.
+> `trait_probes.pkl` is intentionally absent (pickles run code on load). Regenerate it with `train_trait_probes.py`.
+
+## Findings (read these first)
+
+| File | Covers | Status |
+|---|---|---|
+| `BEHAVIOR_FINDINGS.md` | Behavioral results, controls, caveats | Current; headline results |
+| `SAE_FINDINGS.md` | SAE artifacts, exact-layer directions, prefix enrichment, internal actuation | Current; its "Required confirmation" list is partly done (held-out internal actuation is in `p4-n35-heldout-*`) |
+| `PILOT_FINDINGS.md` | Quantization comparison and the first layer-20 pilot | Historical; its "next decision gate" list is superseded |
+
+## File groups
+
+Naming: `neuroticism-*` files belong to the early **layer-20** pilot (a direction from the sibling study). `p4-*` files use directions built **on P4**. `n35` means the edit targets block 35.
+
+### Build reports (one per checkpoint)
+
+Format `gemma-wsp.gguf-selective-edit`. Fields include source/output SHA-256, tensor, gain, intended relative weight change, effective-edit cosine, and rewrite validation. Aggregated in `../models/MANIFEST.json`.
+
+- Exported: `neuroticism-control-promoted-f32.json`, `neuroticism-gain-{1.05,1.20,1.40}-f32.json`, `neuroticism-sae21-k32-gain-1.20-f32.json`, `p4-n35-control-promoted-f32.json`, `p4-n35-dense-gain-{1.20,8,neg6}-f32.json`, `p4-n35-sae-k32-gain-1.20-f32.json`, `p4-n35-random-gain-8-f32.json`.
+  - The random and `neg6` builds used `--skip-file-hashes`; their hashes were computed afterwards and are in the manifest.
+- Dry runs (`*-dry-run.json`): measure an edit without writing a GGUF. The quantization study is here:
+  - `neuroticism-gain-{1.05,1.10,1.20,1.40}-dry-run.json`: native Q4_K requantization.
+  - `neuroticism-gain-{1.00,1.10,1.20,1.40}-fixed-dry-run.json`: fixed-codebook requantization.
+  - `neuroticism-gain-1.05-f32-dry-run.json`, `neuroticism-control-promoted-f32-dry-run.json`: F32 promotion.
+  - `p4-n21-*-dry-run.json`, `p4-n35-*-dry-run.json`, `neuroticism-sae21-k32-*-dry-run.json`: dry runs before building.
+
+### Directions and SAE decompositions
+
+| Files | Content |
+|---|---|
+| `p4-neuroticism-first-50-caa-means-layers-21-35.{json,*.npy}` | P4 residual means for 50 high + 50 low texts (rows 0–49 high, 50–99 low), SAE layers 21 and 35 |
+| `p4-neuroticism-caa-layers-21-35.{json,npz}` | The P4 directions (`neuroticism_21`, `neuroticism_35`), class means, projection diagnostics, cosines to the MLX directions |
+| `p4-neuroticism-{21-sae21,35-sae35}.{json,npz}` | Top-k decompositions of each direction through its matching SAE; npz holds `k{8,32,128}_{indices,coefficients,reconstruction,unit}` |
+| `neuroticism-20-via-sae21.{json,npz}` | Early analysis: MLX layer-20 direction through the layer-21 SAE (adjacent layers; exploratory) |
+| `random_direction_seed777.npz` | The random unit vector used for the random control (`numpy.random.default_rng(777).standard_normal(2560)`, normalized) |
+
+### Extraction outputs
+
+Each extraction writes a `*.json` manifest (prompt IDs, token counts, layer mapping) plus `*.sae-output-layer-N.llama-input-M.npy` arrays (`float32`, `[n_prompts, 2560]`).
+
+| Prefix | Content |
+|---|---|
+| `p4-n35-{control,dense,sparse}-contrast-means` | Construction texts through the control and the gain-1.20 edits (layer 35 only). In-sample. |
+| `p4-n35-heldout-{control,dense,sparse,dense8}` | Held-out texts (indices 100–149) through the control and the dense, sparse, and gain-8 edits. |
+| `p4-hello-sae-layers-21-35`, `p4-batch-validation-layers-21-35`, `p4-single-validation-second-prompt` | Extractor validation (single-prompt mode, batch mode, and the equality check between them) |
+
+### Internal actuation
+
+| File | Content |
+|---|---|
+| `p4-n35-internal-actuation.json` | Construction-set projection gap, control vs gain-1.20 dense and sparse (in-sample) |
+| `p4-n35-heldout-internal-actuation.json` | Same on held-out texts; reproducible with `evaluate_internal_actuation.py` |
+
+### Generation sweeps and scores
+
+A sweep file holds every generation (text, finish reason, token usage), model hashes, prompts and sampling config.
+
+| Files | Models | Prompts | Notes |
+|---|---|---|---|
+| `neuroticism-generation-sweep.json` | layer-20 control and gains 1.05, 1.20, 1.40 | 6 | Pilot; temperature 0, one seed |
+| `neuroticism-dense-vs-sparse-pilot.json`, `p4-n35-dense-vs-sparse-pilot.json` | control, dense, sparse at gain 1.20 (layer 20, layer 35) | 6 | Pilots; temperature 0, one seed |
+| `p4-n35-behavior-{control,dense,sparse,dense8,random8,reversed}.json` | one model each (`dense` and `sparse` are gain 1.20; `dense8` is gain 8; `reversed` is gain −6) | 20 | Behavioral study; 5 seeds, temperature 0.7 |
+| `p4-n35-behavior-sweep.json` | control + dense + sparse (gain 1.20) | 20 | Merged |
+| `p4-n35-behavior-controls-sweep.json` | control + dense8 + random8 + reversed | 20 | Merged; basis of the headline table |
+| `p4-n35-behavior-dose8-sweep.json` | control + dense8 | 20 | Subset of the above |
+| `p4-n35-behavior-scores.json` | Scores for the gain-1.20 arms | | Source of the gain-1.20 rows |
+| `p4-n35-behavior-controls-scores.json` | Scores for gain 8, random, reversed | | Source of the gain-8, random and reversed rows |
+| `p4-n35-behavior-dose8-scores.json` | Scores for gain 8 alone | | Same numbers as in the controls scores |
+
+The control arm is the same 100 generations in every file.
+
+### Probes
+
+`trait_probes_validation.json`: per-trait validation AUC and length-only AUC for the replacement probes.
+
+## Reading a score file
+
+`models.<arm>.standardized_shift_vs_control[trait]` is the mean per-prompt difference from control in units of the control's probe-score standard deviation. `bootstrap_ci95_over_prompts` resamples prompts. `neuroticism_specificity` is neuroticism shift minus the largest other-trait shift. `degeneration_rate` and `mean_words` are per arm. Excluded generations are those flagged degenerate (length cap, repetition, near-empty).

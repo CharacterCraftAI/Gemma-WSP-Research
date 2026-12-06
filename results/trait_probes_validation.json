@@ -1,0 +1,50 @@
+{
+  "agreeableness": {
+    "length_only_validation_auc": 0.2328,
+    "n_train": 300,
+    "n_validation": 100,
+    "validation_auc": 1.0
+  },
+  "conscientiousness": {
+    "length_only_validation_auc": 0.952,
+    "n_train": 300,
+    "n_validation": 100,
+    "validation_auc": 1.0
+  },
+  "extraversion": {
+    "length_only_validation_auc": 0.44939999999999997,
+    "n_train": 300,
+    "n_validation": 100,
+    "validation_auc": 0.9868
+  },
+  "machiavellianism": {
+    "length_only_validation_auc": 0.8008000000000001,
+    "n_train": 300,
+    "n_validation": 100,
+    "validation_auc": 1.0
+  },
+  "narcissism": {
+    "length_only_validation_auc": 0.8716,
+    "n_train": 300,
+    "n_validation": 100,
+    "validation_auc": 0.9975999999999999
+  },
+  "neuroticism": {
+    "length_only_validation_auc": 0.9454,
+    "n_train": 300,
+    "n_validation": 100,
+    "validation_auc": 0.9967999999999999
+  },
+  "openness": {
+    "length_only_validation_auc": 0.8886000000000002,
+    "n_train": 300,
+    "n_validation": 100,
+    "validation_auc": 1.0
+  },
+  "psychopathy": {
+    "length_only_validation_auc": 0.9962,
+    "n_train": 300,
+    "n_validation": 100,
+    "validation_auc": 0.9767999999999999
+  }
+}

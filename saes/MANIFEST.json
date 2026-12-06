@@ -1,0 +1,19 @@
+{
+  "repo": "decoderesearch/gemma-4-saes",
+  "revision": "bb8e6b333def5cf2667f2cd4b9e67258dae7029b",
+  "saes": {
+    "gemma-4-e4b/btk-mat-layer-7-k-100": {
+      "sae_weights.safetensors_sha256": "06b09d665db88829b68dc7fa8964ff6f29728deab03341cbe431266339fd9d78",
+      "bytes": 1342712216
+    },
+    "gemma-4-e4b/btk-mat-layer-21-k-100": {
+      "sae_weights.safetensors_sha256": "f1c87e68fe279441bb70ab96ff55b0a4138f2025b6b95b756fd03b68fa2229a4",
+      "bytes": 1342712216
+    },
+    "gemma-4-e4b/btk-mat-layer-35-k-100": {
+      "sae_weights.safetensors_sha256": "fc7b23ee28936968813ac5b5c31b9a66279c318283bb499ab893f5d93a0889cf",
+      "bytes": 1342712216
+    }
+  },
+  "architecture_note": "runner_cfg.json: matryoshka_batchtopk, widths [2048,16384,65536], k=100; inference cfg.json: jumprelu, apply_b_dec_to_input=true, no activation normalization."
+}
