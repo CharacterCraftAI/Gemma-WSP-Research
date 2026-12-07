@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild every edited checkpoint from the pinned base GGUF (~5.4 GB each).
-# Usage: scripts/build_models.sh            # all seventeen
+# Usage: scripts/build_models.sh            # all nineteen
 #        scripts/build_models.sh p4-n35-dense-gain-8-f32   # one, by output name
 # Reports are written to results/rebuild/ so committed reports are not overwritten.
 source "$(dirname "$0")/common.sh"
@@ -31,6 +31,8 @@ build neuroticism-sae21-k32-gain-1.20-f32  blk.20.ffn_down.weight results/neurot
 build p4-n35-control-promoted-f32          blk.35.ffn_down.weight $CAA21_35 neuroticism_35 1.00 0.01
 build p4-n35-dense-gain-1.20-f32           blk.35.ffn_down.weight $CAA21_35 neuroticism_35 1.20 0.01
 build p4-n35-sae-k32-gain-1.20-f32         blk.35.ffn_down.weight results/p4-neuroticism-35-sae35.npz k32_unit 1.20 0.01
+build p4-n35-sae-k32-gain-8-f32            blk.35.ffn_down.weight results/p4-neuroticism-35-sae35.npz k32_unit 8 0.3
+build p4-n35-sae-k128-gain-8-f32           blk.35.ffn_down.weight results/p4-neuroticism-35-sae35.npz k128_unit 8 0.3
 build p4-n35-dense-gain-8-f32              blk.35.ffn_down.weight $CAA21_35 neuroticism_35 8 0.3
 build p4-n35-dense-gain-neg6-f32           blk.35.ffn_down.weight $CAA21_35 neuroticism_35 -6 0.5
 build p4-n35-random-gain-8-f32             blk.35.ffn_down.weight results/random_direction_seed777.npz random_unit 8 0.5

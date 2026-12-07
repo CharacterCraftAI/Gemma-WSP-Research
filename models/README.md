@@ -26,6 +26,8 @@ All are the base file with **one** `ffn_down` tensor replaced by an F32 version 
 | `p4-n35-control-promoted-f32` | 35 | (none) | 1.00 | 0 |
 | `p4-n35-dense-gain-1.20-f32` | 35 | P4 CAA `neuroticism_35` | 1.20 | 0.36% |
 | `p4-n35-sae-k32-gain-1.20-f32` | 35 | SAE-35 top-32 of P4 CAA | 1.20 | 0.35% |
+| `p4-n35-sae-k32-gain-8-f32` | 35 | SAE-35 top-32 of P4 CAA | 8 | 12.42% |
+| `p4-n35-sae-k128-gain-8-f32` | 35 | SAE-35 top-128 of P4 CAA | 8 | 12.32% |
 | `p4-n35-dense-gain-8-f32` | 35 | P4 CAA `neuroticism_35` | 8 | 12.7% |
 | `p4-n35-dense-gain-neg6-f32` | 35 | P4 CAA `neuroticism_35` | −6 | 12.7% |
 | `p4-n35-random-gain-8-f32` | 35 | random unit vector, seed 777 | 8 | 13.8% |

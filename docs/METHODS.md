@@ -75,12 +75,18 @@ SAE facts (`saes/MANIFEST.json`): 65,536 features, decoder rows unit norm, no ac
 
 **Why "top-k by cosine" and not a sparse-coding solve:** it matches the sibling study's feature-ranking style and is cheap. It is not optimal; a greedy or lasso solve could reach higher cosine at the same k.
 
+### Experiment A sparse-direction comparison
+
+The layer-35 `k32_unit` and `k128_unit` reconstructions were each used as `d` in the same directional-gain equation at gain 8. This tests whether a direction represented by fewer SAE decoder components preserves behavioral actuation. It does not create a sparse weight delta. For every arm, `d(dᵀW)` is a rank-one matrix that generally has nonzero values throughout the selected tensor, and F32 promotion stores the full 104,857,600-byte payload.
+
+Edit size is measured against the same dequantized base tensor using both `‖ΔW‖_F` and `‖ΔW‖_F / ‖W‖_F`. The dense, top-32, and top-128 gain-8 delta norms were 11.2840, 11.0646, and 10.9766, respectively. Thus the SAE reconstructions reduced delta norm by only 1.9% and 2.7%, not by factors of 32 or 128. Full results are in `results/EXPERIMENT_A_FINDINGS.md`.
+
 ## 7. Behavioral evaluation
 
 - Prompts: 20 neutral situational prompts (`prompts/neuroticism_behavior_20.json`), each prefixed with a neutral OCEAN tag at `N=0.50`.
 - Sampling: temperature 0.7, 120 max tokens, seeds 11, 22, 33, 44, 55, thinking disabled, via `llama-server`.
 - Probes: `train_trait_probes.py` fits one logistic regression per trait (high vs low) on `BAAI/bge-small-en-v1.5` embeddings, training on texts 0–99 and 150–199 and validating on 100–149. All validation AUCs are ≥ 0.976, but length-only AUC is also high (0.95 for neuroticism), so high AUC mostly reflects genre separability.
-- Scoring (`score_behavior.py`): outputs with a length-cap finish, repetition, or near-empty text are excluded (reported as degeneration rate). Probe scores are standardized by the control's standard deviation. Per-prompt means over seeds are differenced against the control; intervals are bootstrap over prompts (10,000 resamples). A length-adjusted estimate regresses probe score on an arm indicator and log word count.
+- Scoring (`score_behavior.py`): outputs with a length-cap finish, repetition, or near-empty text are excluded (reported as degeneration rate). Probe scores are standardized by the control's standard deviation. Per-prompt means over seeds are differenced against the control; intervals are bootstrap over prompts (10,000 resamples). A length-adjusted estimate regresses probe score on an arm indicator and log word count. Optional `--paired-comparison LEFT,RIGHT` arguments directly bootstrap the neuroticism difference between two arms over prompts with nondegenerate observations in both. A difference interval does not establish equivalence or non-inferiority without a specified preservation margin.
 - Specificity: neuroticism shift minus the largest other-trait shift.
 
 ## OpenWSP path (not used for results)

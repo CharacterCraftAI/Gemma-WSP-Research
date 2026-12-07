@@ -2,7 +2,8 @@
 
 Reports, per edited model versus the control: paired-by-prompt trait shifts with
 bootstrap intervals over prompts, a length-adjusted shift, specificity against
-the other seven traits, and degeneration rates.
+the other seven traits, and degeneration rates. Optional direct model comparisons
+use the same prompt pairing, degeneration filter, and control standardization.
 """
 
 from __future__ import annotations
@@ -39,6 +40,16 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--bootstrap", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=20261206)
+    parser.add_argument(
+        "--paired-comparison",
+        action="append",
+        default=[],
+        metavar="LEFT,RIGHT",
+        help=(
+            "report a direct paired neuroticism comparison as LEFT minus RIGHT; "
+            "repeat for multiple comparisons"
+        ),
+    )
     args = parser.parse_args()
 
     sweep = json.loads(args.sweep.read_text(encoding="utf-8"))
@@ -115,6 +126,44 @@ def main() -> int:
             "length_adjusted_ci95": [float(x) for x in np.quantile(resid_boot, [0.025, 0.975])],
             "length_adjusted_shift_in_control_sd": float(beta[1] / sd["neuroticism"]),
         }
+
+    comparisons = []
+    for spec in args.paired_comparison:
+        labels = spec.split(",")
+        if len(labels) != 2 or any(not label for label in labels):
+            parser.error(f"invalid --paired-comparison {spec!r}; expected LEFT,RIGHT")
+        left, right = labels
+        unknown = [label for label in labels if label not in models]
+        if unknown:
+            parser.error(
+                f"unknown model label in --paired-comparison {spec!r}: {', '.join(unknown)}"
+            )
+        if left == right:
+            parser.error("--paired-comparison requires two distinct model labels")
+
+        trait = "neuroticism"
+        a, b = prompt_means(left, trait), prompt_means(right, trait)
+        common = [p for p in prompts if p in a and p in b]
+        if not common:
+            parser.error(f"no nondegenerate prompts shared by {left!r} and {right!r}")
+        diff = np.array([(a[p] - b[p]) / sd[trait] for p in common])
+        boot = np.array([
+            diff[rng.integers(0, len(diff), len(diff))].mean()
+            for _ in range(args.bootstrap)
+        ])
+        comparisons.append({
+            "left_model": left,
+            "right_model": right,
+            "trait": trait,
+            "n_common_prompts": len(common),
+            "standardized_difference_left_minus_right": float(diff.mean()),
+            "bootstrap_ci95_over_prompts": [
+                float(x) for x in np.quantile(boot, [0.025, 0.975])
+            ],
+        })
+    if comparisons:
+        report["paired_model_comparisons"] = comparisons
+
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0
