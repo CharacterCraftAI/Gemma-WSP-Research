@@ -9,6 +9,7 @@ Every output of the study, committed so any stage can be inspected or re-run ind
 
 | File | Covers | Status |
 |---|---|---|
+| `EXPERIMENT_A_FINDINGS.md` | Gain-8 dense, SAE top-32, SAE top-128, random, and promoted-control comparison | Current; sparse-vs-dense result |
 | `BEHAVIOR_FINDINGS.md` | Behavioral results, controls, caveats | Current; headline results |
 | `SAE_FINDINGS.md` | SAE artifacts, exact-layer directions, prefix enrichment, internal actuation | Current; its "Required confirmation" list is partly done (held-out internal actuation is in `p4-n35-heldout-*`) |
 | `PILOT_FINDINGS.md` | Quantization comparison and the first layer-20 pilot | Historical; its "next decision gate" list is superseded |
@@ -21,7 +22,7 @@ Naming: `neuroticism-*` files belong to the early **layer-20** pilot (a directio
 
 Format `gemma-wsp.gguf-selective-edit`. Fields include source/output SHA-256, tensor, gain, intended relative weight change, effective-edit cosine, and rewrite validation. Aggregated in `../models/MANIFEST.json`.
 
-- Exported: `neuroticism-control-promoted-f32.json`, `neuroticism-gain-{1.05,1.20,1.40}-f32.json`, `neuroticism-sae21-k32-gain-1.20-f32.json`, `p4-n35-control-promoted-f32.json`, `p4-n35-dense-gain-{1.20,8,neg6}-f32.json`, `p4-n35-sae-k32-gain-1.20-f32.json`, `p4-n35-random-gain-8-f32.json`.
+- Exported: `neuroticism-control-promoted-f32.json`, `neuroticism-gain-{1.05,1.20,1.40}-f32.json`, `neuroticism-sae21-k32-gain-1.20-f32.json`, `p4-n35-control-promoted-f32.json`, `p4-n35-dense-gain-{1.20,8,neg6}-f32.json`, `p4-n35-sae-k32-gain-{1.20,8}-f32.json`, `p4-n35-sae-k128-gain-8-f32.json`, `p4-n35-random-gain-8-f32.json`.
   - The random and `neg6` builds used `--skip-file-hashes`; their hashes were computed afterwards and are in the manifest.
 - Dry runs (`*-dry-run.json`): measure an edit without writing a GGUF. The quantization study is here:
   - `neuroticism-gain-{1.05,1.10,1.20,1.40}-dry-run.json`: native Q4_K requantization.
@@ -72,7 +73,9 @@ A sweep file holds every generation (text, finish reason, token usage), model ha
 | `p4-n35-behavior-controls-scores.json` | Scores for gain 8, random, reversed | | Source of the gain-8, random and reversed rows |
 | `p4-n35-behavior-dose8-scores.json` | Scores for gain 8 alone | | Same numbers as in the controls scores |
 | `p4-n35-behavior-{dense2,dense4,dense6,dense12,random778,random779}.json` | Gains 2, 4, 6, 12 (dense) and two more random controls (seeds 778, 779) | 20 | Behavioral study, 5 seeds |
-| `p4-n35-behavior-all-arms-sweep.json` / `-scores.json` | Control + every arm above (11 arms, 1,100 generations) | 20 | Source of the dose-response table and the random controls |
+| `p4-n35-behavior-{sae32-8,sae128-8}.json` | SAE top-32 and top-128 gain 8 | 20 | Experiment A raw sparse arms, 5 seeds |
+| `experiment-a-sparse-dense-sweep.json` / `-scores.json` | Control + dense gain 8 + SAE top-32 gain 8 + SAE top-128 gain 8 + random seed-777 gain 8 | 20 | Experiment A, 500 generations; reuses the three existing comparison arms exactly |
+| `p4-n35-behavior-all-arms-sweep.json` / `-scores.json` | Control + every pre-Experiment-A arm (11 arms, 1,100 generations) | 20 | Source of the dose-response table and the random controls |
 | `p4-n35-{dense-gain-{2,4,6,12},random{778,779}-gain-8}-f32.json` | Build reports | | |
 
 The control arm is the same 100 generations in every file.
@@ -87,4 +90,4 @@ The control arm is the same 100 generations in every file.
 
 ## Reading a score file
 
-`models.<arm>.standardized_shift_vs_control[trait]` is the mean per-prompt difference from control in units of the control's probe-score standard deviation. `bootstrap_ci95_over_prompts` resamples prompts. `neuroticism_specificity` is neuroticism shift minus the largest other-trait shift. `degeneration_rate` and `mean_words` are per arm. Excluded generations are those flagged degenerate (length cap, repetition, near-empty).
+`models.<arm>.standardized_shift_vs_control[trait]` is the mean per-prompt difference from control in units of the control's probe-score standard deviation. `bootstrap_ci95_over_prompts` resamples prompts. `paired_model_comparisons` is present when scoring used `--paired-comparison LEFT,RIGHT`; it reports the direct left-minus-right neuroticism difference and prompt-bootstrap interval over prompts with nondegenerate observations in both arms. This difference interval is not an equivalence or non-inferiority test. `neuroticism_specificity` is neuroticism shift minus the largest other-trait shift. `degeneration_rate` and `mean_words` are per arm. Excluded generations are those flagged degenerate (length cap, repetition, near-empty).

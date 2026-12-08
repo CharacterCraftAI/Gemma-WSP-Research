@@ -33,6 +33,19 @@ The direction generalizes (held-out d = 1.38, in-sample 2.89).
 
 Degeneration rate: control 12%, dense-8 12%, random-8 11%, reversed 6%. Mean length: 19.0, 16.8, 19.2, 19.8 words.
 
+## Experiment A: sparse versus dense at gain 8
+
+The dedicated [Experiment A report](EXPERIMENT_A_FINDINGS.md) compares the exact existing control, dense gain-8, and seed-777 random generations with new SAE top-32 and top-128 gain-8 sweeps.
+
+| Arm | Delta norm | Relative change | Neuroticism shift | 95% CI | Rank | Degeneration |
+|---|---:|---:|---:|---:|---:|---:|
+| dense gain 8 | 11.284 | 12.67% | +0.453 sd | [+0.169, +0.744] | 1/8 | 12% |
+| SAE top-32 gain 8 | 11.065 | 12.42% | +0.118 sd | [-0.174, +0.426] | 1/8 | 13% |
+| SAE top-128 gain 8 | 10.977 | 12.32% | +0.193 sd | [-0.009, +0.395] | 1/8 | 15% |
+| random seed 777 gain 8 | 12.311 | 13.82% | -0.039 sd | [-0.201, +0.126] | 4/8 | 11% |
+
+The sparse directions reduced delta norm by only 1.9% and 2.7% relative to dense. Their neuroticism point estimates were smaller than dense. Direct paired bootstraps gave dense minus top-32 +0.385 sd (95% CI [+0.011, +0.769]) and dense minus top-128 +0.292 sd (95% CI [-0.070, +0.630]) over 19 common prompts. These are difference intervals, not preservation tests. No equivalence or non-inferiority margin was specified, so Experiment A does not classify whether either sparse direction preserved the dense effect. Top-k SAE reconstruction is sparsity in decoder-component representation, not parameter sparsity: every arm applies a rank-one update and promotes the same full tensor to F32.
+
 ## Dose-response (dense edit, same direction, tensor and prompts)
 
 Scores are from `p4-n35-behavior-all-arms-scores.json`; every arm is compared with the same control generations.
@@ -87,9 +100,10 @@ Promoting a tensor to F32 does not change perplexity (27.18 vs 27.19). The behav
 
 ## Next steps
 
-1. A separate prompt set for confirmation, with the dose fixed in advance.
-2. A larger degeneration sample at gains 6-12 to tell whether damage rises with dose.
-3. Independent judge (a second embedding model and an LLM-as-judge read) and manual reading of 50 outputs per arm.
-4. A small instruction-following set (the neutral-text perplexity check is done; see below).
-5. Spread the edit across layers 30-35 to reduce per-tensor change.
-6. Replicate with the other seven traits.
+The requested order after Experiment A is:
+
+1. **Experiment B, multi-layer programming:** distribute the edit across layers 30-35 and compare actuation at smaller per-tensor changes.
+2. **Experiment C, symbol-to-controller programming:** test whether numeric personality representations can trigger input-dependent behavioral modification.
+3. **Experiment D, independent behavioral validation:** freeze the gain, then use an independent embedding model, an LLM judge, blinded human evaluation, a new prompt set, and a second seed schedule.
+
+None of these experiments has started.

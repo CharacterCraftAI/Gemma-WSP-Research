@@ -62,6 +62,8 @@ The early adjacent-layer analysis (MLX layer-20 direction through the layer-21 S
 scripts/build_models.sh p4-n35-control-promoted-f32     # matched control
 scripts/build_models.sh p4-n35-dense-gain-1.20-f32
 scripts/build_models.sh p4-n35-dense-gain-8-f32
+scripts/build_models.sh p4-n35-sae-k32-gain-8-f32
+scripts/build_models.sh p4-n35-sae-k128-gain-8-f32
 scripts/build_models.sh p4-n35-random-gain-8-f32
 scripts/build_models.sh p4-n35-dense-gain-neg6-f32
 scripts/verify_models.sh                                 # hashes vs models/MANIFEST.json
@@ -118,12 +120,38 @@ python3 merge_sweeps.py results/p4-n35-behavior-{control,dense8,random8,reversed
 
 Sampling is seeded, but llama.cpp output is not guaranteed bit-identical across builds or thread counts; expect close, not identical, text on a different machine.
 
+### Experiment A sparse arms
+
+Build and run each sparse model separately, then merge them with the committed comparison arms. Do not regenerate the control, dense, or random arms when reproducing the published merged artifact.
+
+```bash
+for pair in sae32_8:p4-n35-sae-k32-gain-8-f32 sae128_8:p4-n35-sae-k128-gain-8-f32; do
+  arm=${pair%%:*}; model=${pair#*:}
+  python3 generate_sweep.py --server vendor/llama.cpp/build/bin/llama-server \
+    --model $arm=models/$model.gguf --prompts prompts/neuroticism_behavior_20.json \
+    --output results/p4-n35-behavior-${arm/_/-}.json \
+    --seeds 11,22,33,44,55 --temperature 0.7 --max-tokens 120 --context-size 2048
+done
+python3 merge_sweeps.py \
+  results/p4-n35-behavior-control.json results/p4-n35-behavior-dense8.json \
+  results/p4-n35-behavior-sae32-8.json results/p4-n35-behavior-sae128-8.json \
+  results/p4-n35-behavior-random8.json \
+  --output results/experiment-a-sparse-dense-sweep.json
+```
+
+The committed merged sweep contains 500 generations. Its control, dense8, and random8 records are field-for-field copies of their source files.
+
 ## Stage 8: score
 
 ```bash
 uv run --with sentence-transformers --with scikit-learn --with numpy python score_behavior.py \
   --sweep results/p4-n35-behavior-controls-sweep.json --probes results/trait_probes.pkl \
   --output results/p4-n35-behavior-controls-scores.json
+
+uv run --with sentence-transformers --with scikit-learn --with numpy python score_behavior.py \
+  --sweep results/experiment-a-sparse-dense-sweep.json --probes results/trait_probes.pkl \
+  --paired-comparison dense8,sae32_8 --paired-comparison dense8,sae128_8 \
+  --output results/experiment-a-sparse-dense-scores.json
 ```
 
 Compare with the committed `results/p4-n35-behavior-controls-scores.json`. Small differences are expected if your generations differ (Stage 7) or the probes were retrained with a different library version.
@@ -137,4 +165,8 @@ Compare with the committed `results/p4-n35-behavior-controls-scores.json`. Small
 | Held-out sparse gain 1.20 gap increase | 0.2163 (relative CI 0.0146–0.0256) |
 | Behavior, dense gain 8, neuroticism | +0.45 sd, CI about [+0.17, +0.74] |
 | Behavior, random gain 8 | about −0.04 sd, CI spans 0 |
+| Experiment A, SAE top-32 gain 8 | +0.12 sd, CI about [−0.17, +0.43] |
+| Experiment A, SAE top-128 gain 8 | +0.19 sd, CI about [−0.01, +0.39] |
+| Experiment A, dense minus top-32 | +0.385 sd over 19 common prompts, CI about [+0.011, +0.769] |
+| Experiment A, dense minus top-128 | +0.292 sd over 19 common prompts, CI about [−0.070, +0.630] |
 | Behavior, reversed | about −0.31 sd, CI excludes 0 |

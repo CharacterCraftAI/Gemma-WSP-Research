@@ -152,6 +152,32 @@
       "report": "results/p4-n35-sae-k32-gain-1.20-f32.json"
     },
     {
+      "file": "p4-n35-sae-k32-gain-8-f32.gguf",
+      "sha256": "a922751b42f8ccf924e61d376eaabe816a05f0f2ca5ac41cedd55880ba38a65f",
+      "sha256_source": "build report",
+      "bytes": 5425402368,
+      "tensor": "blk.35.ffn_down.weight",
+      "target_direction": "p4-neuroticism-35-sae35.npz::k32_unit",
+      "mode": "directional_gain",
+      "gain": 8.0,
+      "relative_weight_change": 0.12420437339835337,
+      "effective_edit_cosine": 0.9999999999802904,
+      "report": "results/p4-n35-sae-k32-gain-8-f32.json"
+    },
+    {
+      "file": "p4-n35-sae-k128-gain-8-f32.gguf",
+      "sha256": "564ca05e2849d7d9f15ce3a4ebb986509597d1573567590affd6e684ac587e75",
+      "sha256_source": "build report",
+      "bytes": 5425402368,
+      "tensor": "blk.35.ffn_down.weight",
+      "target_direction": "p4-neuroticism-35-sae35.npz::k128_unit",
+      "mode": "directional_gain",
+      "gain": 8.0,
+      "relative_weight_change": 0.12321628721808613,
+      "effective_edit_cosine": 0.9999999999480205,
+      "report": "results/p4-n35-sae-k128-gain-8-f32.json"
+    },
+    {
       "file": "p4-n35-dense-gain-2-f32.gguf",
       "sha256": "b2d769c331ef6b2345a8fdd5e3b4789a56a22fcc0d11d68488c32975e976c618",
       "sha256_source": "build report",

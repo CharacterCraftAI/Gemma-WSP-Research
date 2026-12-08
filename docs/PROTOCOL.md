@@ -209,6 +209,8 @@ Nothing here was decided with knowledge of held-out outcomes, with one exception
 | Damage gates: KL, perplexity, capability | Degeneration rate and WikiText-2 perplexity (16 chunks of 512 tokens) for 5 models; no KL, no instruction-following set | Partly done |
 | Success requires effect on two prompt sets and two seed schedules, thresholds fixed in advance | One prompt set, one seed schedule; thresholds not fixed in advance | Not done |
 | Symbol-reader-to-controller edit (research question 2) | Not attempted | Deferred |
-| SAE sparsity vs editability (dense vs top-k) | Done only at gain 1.20, where neither moved text; not compared at gain 8 | Time |
+| SAE sparsity vs editability (dense vs top-k) | Repeated gain 8 with SAE top-32 and top-128. Their edits were only 1.9% and 2.7% smaller by delta norm, while behavioral shifts were +0.12 and +0.19 sd versus dense +0.45 sd. Direct dense-minus-sparse intervals were [+0.011, +0.769] and [-0.070, +0.630] sd | Experiment A; sparse direction representation did not produce parameter sparsity. Behavioral preservation is not classified because no equivalence or non-inferiority margin was specified |
 
 The success criteria in this protocol are therefore **not** met. The behavioral result should be read as a first positive signal with matched controls, not as a confirmed finding.
+
+After Experiment A, further work remains ordered as requested: multi-layer programming across layers 30-35, symbol-to-controller programming, then independent behavioral validation with a frozen gain, independent embedding model, LLM judge, blinded human evaluation, new prompts, and a second seed schedule. None of those experiments has started.
