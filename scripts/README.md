@@ -9,6 +9,7 @@ Shell entry points. All source `common.sh`, which `cd`s to the repository root a
 | `setup_llama_cpp.sh` | Fetches llama.cpp (`LLAMA_CPP_REF`, default `master`), builds `llama-cli`, `llama-server`, and `p4_residual_extract` | cmake, C++ compiler | `vendor/llama.cpp/`, build dirs |
 | `verify_vendor.sh` | Compares key llama.cpp files with `vendor/LLAMA_CPP_PROVENANCE.json` | Stage above | stdout |
 | `build_models.sh [NAME]` | Rebuilds all 27 single-tensor checkpoints, including the B1 and B1.1 sparse-parameter arms, or one by output name; skips existing files | base GGUF, 5.4 GB each | `models/*.gguf`, `results/rebuild/*.json` |
+| `build_b12_model.sh MODEL_NAME` | Builds one preregistered B1.2 threshold, random-support, or structured-support checkpoint | base GGUF, 5.4 GB | `models/*.gguf`, selected report directory |
 | `build_b2_models.sh [ARM]` | Builds the matched two-layer control, layer-35-only, and norm-matched distributed B2 pilot arms | base GGUF, about 5.5 GB each | `models/*.gguf`, `results/rebuild/*.json` |
 | `run_perplexity.sh MODEL...` | Neutral-text perplexity (WikiText-2, 16×512 tokens), about 3 minutes per model | built llama.cpp, base text downloaded on first use | `data/wikitext2-test.raw` (git-ignored) |
 | `verify_models.sh` | Hashes checkpoints in `models/` and compares with `models/MANIFEST.json`; exit 1 on mismatch | none | stdout |

@@ -3,7 +3,8 @@
 Reports, per edited model versus the control: paired-by-prompt trait shifts with
 bootstrap intervals over prompts, a length-adjusted shift, specificity against
 the other seven traits, and degeneration rates. Optional direct model comparisons
-use the same prompt pairing, degeneration filter, and control standardization.
+and relative non-inferiority tests use the same prompt pairing, degeneration
+filter, and control standardization.
 """
 
 from __future__ import annotations
@@ -48,6 +49,16 @@ def main() -> int:
         help=(
             "report a direct paired neuroticism comparison as LEFT minus RIGHT; "
             "repeat for multiple comparisons"
+        ),
+    )
+    parser.add_argument(
+        "--relative-noninferiority",
+        action="append",
+        default=[],
+        metavar="TEST,REFERENCE,RETENTION,ALPHA",
+        help=(
+            "test whether TEST retains the specified fraction of REFERENCE's "
+            "control-relative neuroticism effect; repeat for multiple tests"
         ),
     )
     args = parser.parse_args()
@@ -163,6 +174,101 @@ def main() -> int:
         })
     if comparisons:
         report["paired_model_comparisons"] = comparisons
+
+    noninferiority_comparisons = []
+    for spec in args.relative_noninferiority:
+        parts = spec.split(",")
+        if len(parts) != 4 or any(not part for part in parts):
+            parser.error(
+                f"invalid --relative-noninferiority {spec!r}; "
+                "expected TEST,REFERENCE,RETENTION,ALPHA"
+            )
+        test_model, reference_model, retention_text, alpha_text = parts
+        try:
+            retention = float(retention_text)
+            alpha = float(alpha_text)
+        except ValueError:
+            parser.error(
+                f"invalid numeric value in --relative-noninferiority {spec!r}"
+            )
+        if not np.isfinite(retention) or not 0 < retention <= 1:
+            parser.error("non-inferiority retention must satisfy 0 < retention <= 1")
+        if not np.isfinite(alpha) or not 0 < alpha < 0.5:
+            parser.error("non-inferiority alpha must satisfy 0 < alpha < 0.5")
+        labels = (test_model, reference_model, args.control)
+        unknown = [label for label in labels if label not in models]
+        if unknown:
+            parser.error(
+                f"unknown model label in --relative-noninferiority {spec!r}: "
+                f"{', '.join(unknown)}"
+            )
+        if len(set(labels)) != 3:
+            parser.error(
+                "relative non-inferiority requires distinct test, reference, and control models"
+            )
+
+        trait = "neuroticism"
+        test_means = prompt_means(test_model, trait)
+        reference_means = prompt_means(reference_model, trait)
+        control_means = prompt_means(args.control, trait)
+        common = [
+            prompt
+            for prompt in prompts
+            if prompt in test_means
+            and prompt in reference_means
+            and prompt in control_means
+        ]
+        if not common:
+            parser.error(
+                f"no nondegenerate prompts shared by {test_model!r}, "
+                f"{reference_model!r}, and {args.control!r}"
+            )
+        reference_effect = np.array([
+            (reference_means[prompt] - control_means[prompt]) / sd[trait]
+            for prompt in common
+        ])
+        contrast = np.array([
+            (
+                (test_means[prompt] - control_means[prompt])
+                - retention * (reference_means[prompt] - control_means[prompt])
+            )
+            / sd[trait]
+            for prompt in common
+        ])
+        draws = rng.integers(0, len(common), size=(args.bootstrap, len(common)))
+        contrast_boot = contrast[draws].mean(axis=1)
+        reference_boot = reference_effect[draws].mean(axis=1)
+        lower_bound = float(np.quantile(contrast_boot, alpha))
+        reference_ci = [
+            float(value) for value in np.quantile(reference_boot, [0.025, 0.975])
+        ]
+        noninferiority_comparisons.append({
+            "test_model": test_model,
+            "reference_model": reference_model,
+            "control_model": args.control,
+            "trait": trait,
+            "retention_fraction": retention,
+            "n_common_prompts": len(common),
+            "standardized_contrast_test_minus_retention_reference": float(
+                contrast.mean()
+            ),
+            "bootstrap_lower_confidence_bound_over_prompts": lower_bound,
+            "confidence_level_one_sided": 1.0 - alpha,
+            "alpha": alpha,
+            "noninferior_statistical_test": lower_bound > 0,
+            "reference_standardized_shift_on_common_prompts": float(
+                reference_effect.mean()
+            ),
+            "reference_bootstrap_ci95_over_common_prompts": reference_ci,
+            "assay_sensitivity_reference_ci_excludes_zero": reference_ci[0] > 0,
+            "bootstrap_method": "percentile_prompt_resampling",
+            "bootstrap_replicates": args.bootstrap,
+            "bootstrap_seed": args.seed,
+            "null_hypothesis": "contrast <= 0",
+            "alternative_hypothesis": "contrast > 0",
+        })
+    if noninferiority_comparisons:
+        report["relative_noninferiority_comparisons"] = noninferiority_comparisons
 
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, sort_keys=True))

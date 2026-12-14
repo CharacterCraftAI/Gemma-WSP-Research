@@ -54,6 +54,19 @@ def unit_interval_float(value: str) -> float:
     return parsed
 
 
+def positive_int_pair(value: str) -> tuple[int, int]:
+    parts = value.split(",")
+    if len(parts) != 2:
+        raise argparse.ArgumentTypeError("value must be ROWS,COLUMNS")
+    try:
+        parsed = tuple(int(part) for part in parts)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("value must contain integers") from exc
+    if any(item <= 0 for item in parsed):
+        raise argparse.ArgumentTypeError("both dimensions must be positive")
+    return parsed
+
+
 def sha256_file(path: Path, chunk_size: int = 16 * 1024 * 1024) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -398,9 +411,9 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--delta-mask-selection",
-        choices=("top", "bottom", "random"),
+        choices=("top", "bottom", "random", "row", "column", "block", "cartesian"),
         default="top",
-        help="Select retained delta entries globally by magnitude or at random",
+        help="Select retained delta entries globally or by structured regions",
     )
     parser.add_argument(
         "--delta-mask-seed",
@@ -411,6 +424,23 @@ def parse_args() -> argparse.Namespace:
         "--delta-target-norm",
         type=positive_float,
         help="Rescale the masked delta to this Frobenius norm",
+    )
+    parser.add_argument(
+        "--delta-mask-block-shape",
+        type=positive_int_pair,
+        default=(64, 64),
+        metavar="ROWS,COLUMNS",
+        help="Non-overlapping block shape for block selection (default: 64,64)",
+    )
+    parser.add_argument(
+        "--delta-mask-row-fraction",
+        type=unit_interval_float,
+        help="Row fraction for cartesian 2D selection",
+    )
+    parser.add_argument(
+        "--delta-mask-column-fraction",
+        type=unit_interval_float,
+        help="Column fraction for cartesian 2D selection",
     )
     parser.add_argument(
         "--max-relative-change",
@@ -439,6 +469,17 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         raise ValueError("--delta-mask-selection random requires --delta-mask-seed")
     if args.delta_mask_selection != "random" and args.delta_mask_seed is not None:
         raise ValueError("--delta-mask-seed is only valid with random mask selection")
+    cartesian_fractions = (args.delta_mask_row_fraction, args.delta_mask_column_fraction)
+    if args.delta_mask_selection == "cartesian" and any(
+        value is None for value in cartesian_fractions
+    ):
+        raise ValueError(
+            "--delta-mask-selection cartesian requires row and column fractions"
+        )
+    if args.delta_mask_selection != "cartesian" and any(
+        value is not None for value in cartesian_fractions
+    ):
+        raise ValueError("row and column fractions are only valid with cartesian selection")
 
     reader = gguf.GGUFReader(args.input, "r")
     if reader.byte_order != "I":
@@ -482,22 +523,138 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "top": "global_top_absolute_delta",
         "bottom": "global_bottom_absolute_delta",
         "random": "global_random_delta_entries",
+        "row": "top_row_energy",
+        "column": "top_column_energy",
+        "block": "top_block_energy",
+        "cartesian": "top_row_column_cartesian",
     }
+    selected_regions: dict[str, Any] | None = None
+    support_overlap_count = total_parameters
     if args.delta_mask_fraction < 1.0:
         selected_parameters = max(1, math.ceil(args.delta_mask_fraction * total_parameters))
         flat_delta = delta.reshape(-1)
+        magnitudes = np.abs(flat_delta)
         if args.delta_mask_selection == "top":
-            selected_indices = np.argpartition(np.abs(flat_delta), -selected_parameters)[
+            selected_indices = np.argpartition(magnitudes, -selected_parameters)[
                 -selected_parameters:
             ]
         elif args.delta_mask_selection == "bottom":
             selected_indices = np.argpartition(
-                np.abs(flat_delta), selected_parameters - 1
+                magnitudes, selected_parameters - 1
             )[:selected_parameters]
-        else:
+        elif args.delta_mask_selection == "random":
             generator = np.random.default_rng(args.delta_mask_seed)
             selected_indices = generator.choice(
                 total_parameters, size=selected_parameters, replace=False
+            )
+        elif args.delta_mask_selection == "row":
+            n_selected_rows = max(1, math.ceil(args.delta_mask_fraction * base.shape[0]))
+            row_energy = np.sum(delta * delta, axis=1, dtype=np.float64)
+            selected_rows = np.argpartition(row_energy, -n_selected_rows)[-n_selected_rows:]
+            selected_indices = (
+                selected_rows[:, None] * base.shape[1] + np.arange(base.shape[1])
+            ).reshape(-1)
+            selected_parameters = int(selected_indices.size)
+            selected_regions = {"rows": sorted(int(value) for value in selected_rows)}
+        elif args.delta_mask_selection == "column":
+            n_selected_columns = max(1, math.ceil(args.delta_mask_fraction * base.shape[1]))
+            column_energy = np.sum(delta * delta, axis=0, dtype=np.float64)
+            selected_columns = np.argpartition(column_energy, -n_selected_columns)[
+                -n_selected_columns:
+            ]
+            selected_indices = (
+                np.arange(base.shape[0])[:, None] * base.shape[1] + selected_columns
+            ).reshape(-1)
+            selected_parameters = int(selected_indices.size)
+            selected_regions = {
+                "columns": sorted(int(value) for value in selected_columns)
+            }
+        elif args.delta_mask_selection == "block":
+            block_rows, block_columns = args.delta_mask_block_shape
+            if base.shape[0] % block_rows or base.shape[1] % block_columns:
+                raise ValueError(
+                    f"Block shape {args.delta_mask_block_shape} does not divide {base.shape}"
+                )
+            n_block_rows = base.shape[0] // block_rows
+            n_block_columns = base.shape[1] // block_columns
+            block_view = delta.reshape(
+                n_block_rows, block_rows, n_block_columns, block_columns
+            )
+            block_energy = np.sum(
+                block_view * block_view, axis=(1, 3), dtype=np.float64
+            )
+            n_blocks = block_energy.size
+            n_selected_blocks = max(1, math.ceil(args.delta_mask_fraction * n_blocks))
+            flat_blocks = np.argpartition(
+                block_energy.reshape(-1), -n_selected_blocks
+            )[-n_selected_blocks:]
+            block_row_indices, block_column_indices = np.unravel_index(
+                flat_blocks, block_energy.shape
+            )
+            support = np.zeros(base.shape, dtype=bool)
+            regions = []
+            for block_row, block_column in zip(
+                block_row_indices, block_column_indices, strict=True
+            ):
+                row_start = int(block_row) * block_rows
+                column_start = int(block_column) * block_columns
+                support[
+                    row_start : row_start + block_rows,
+                    column_start : column_start + block_columns,
+                ] = True
+                regions.append([int(block_row), int(block_column)])
+            selected_indices = np.flatnonzero(support.reshape(-1))
+            selected_parameters = int(selected_indices.size)
+            selected_regions = {
+                "block_shape": [block_rows, block_columns],
+                "block_indices": sorted(regions),
+            }
+        else:
+            assert args.delta_mask_row_fraction is not None
+            assert args.delta_mask_column_fraction is not None
+            n_selected_rows = max(
+                1, math.ceil(args.delta_mask_row_fraction * base.shape[0])
+            )
+            n_selected_columns = max(
+                1, math.ceil(args.delta_mask_column_fraction * base.shape[1])
+            )
+            row_energy = np.sum(delta * delta, axis=1, dtype=np.float64)
+            column_energy = np.sum(delta * delta, axis=0, dtype=np.float64)
+            selected_rows = np.argpartition(row_energy, -n_selected_rows)[-n_selected_rows:]
+            selected_columns = np.argpartition(column_energy, -n_selected_columns)[
+                -n_selected_columns:
+            ]
+            selected_indices = (
+                selected_rows[:, None] * base.shape[1] + selected_columns
+            ).reshape(-1)
+            selected_parameters = int(selected_indices.size)
+            realized_fraction = selected_parameters / total_parameters
+            if not math.isclose(
+                realized_fraction,
+                args.delta_mask_fraction,
+                rel_tol=0.0,
+                abs_tol=1.0 / total_parameters,
+            ):
+                raise ValueError(
+                    "Cartesian row/column fractions do not realize the requested mask fraction"
+                )
+            selected_regions = {
+                "row_fraction": args.delta_mask_row_fraction,
+                "column_fraction": args.delta_mask_column_fraction,
+                "rows": sorted(int(value) for value in selected_rows),
+                "columns": sorted(int(value) for value in selected_columns),
+            }
+
+        if args.delta_mask_selection == "top":
+            support_overlap_count = selected_parameters
+        else:
+            global_top_indices = np.argpartition(magnitudes, -selected_parameters)[
+                -selected_parameters:
+            ]
+            support_overlap_count = int(
+                np.intersect1d(
+                    selected_indices, global_top_indices, assume_unique=True
+                ).size
             )
         sparse_delta = np.zeros_like(flat_delta)
         sparse_delta[selected_indices] = flat_delta[selected_indices]
@@ -520,6 +677,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "total_parameters": total_parameters,
         "selected_fraction": selected_parameters / total_parameters,
         "nonzero_parameters": int(np.count_nonzero(delta)),
+        "selected_regions": selected_regions,
+        "overlap_with_global_top_support": support_overlap_count,
+        "overlap_fraction_of_selected_support": (
+            support_overlap_count / selected_parameters if selected_parameters else None
+        ),
         "masked_norm_before_rescaling": math.sqrt(masked_delta_sq),
         "retained_delta_norm_fraction_before_rescaling": (
             math.sqrt(masked_delta_sq / dense_delta_sq) if dense_delta_sq else None
