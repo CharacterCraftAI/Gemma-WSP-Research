@@ -1,0 +1,87 @@
+{
+  "format": "gemma-wsp.stage2-progress-checkpoint",
+  "format_version": 1,
+  "checkpoint_date": "2026-12-14",
+  "branch": "feat/experiment-b1-parameter-sparsity",
+  "base_commit_before_generation": "4619116bca7e72752556695770a1fa949d365618",
+  "planned_generations_per_arm": 240,
+  "generation_config": {
+    "prompts": "prompts/neuroticism_behavior_stage2_80.json",
+    "seeds": [101, 202, 303],
+    "temperature": 0.7,
+    "max_tokens": 120,
+    "context_size": 2048,
+    "thinking": false
+  },
+  "arms": [
+    {
+      "label": "control",
+      "file": "results/stage2-behavior-control.json",
+      "generations": 240,
+      "status": "complete",
+      "sha256": "9f7fdd4aafe20337d58c26773f21f8dd537175d3ad0134ceccec88d7b32e63b6"
+    },
+    {
+      "label": "dense100",
+      "file": "results/stage2-behavior-dense100.json",
+      "generations": 240,
+      "status": "complete",
+      "sha256": "e4560ac34e4cb28b31865ad4bf8957d502c4ebd9bdba9b6a30948551b6244140"
+    },
+    {
+      "label": "top05",
+      "file": "results/stage2-behavior-top05.json",
+      "generations": 240,
+      "status": "complete",
+      "sha256": "a3d7d3a770f744f09ba27bf418bbbda78123e6f59b4f1abacb9dec5b5720f187"
+    },
+    {
+      "label": "relocate_s71001",
+      "file": "results/stage2-behavior-relocate-s71001.json",
+      "generations": 240,
+      "status": "complete",
+      "sha256": "30d8d172040fa5dfb381b197c4a804e478a5ae329214112d7925c525a3c9231c"
+    },
+    {
+      "label": "shuffle_values_s71001",
+      "file": "results/stage2-behavior-shuffle-values-s71001.json",
+      "generations": 240,
+      "status": "complete",
+      "sha256": "3819da42773c9e5c8c456ea619ed467613fbe22ae7fd64df079b407923de9ce5"
+    },
+    {
+      "label": "shuffle_signs_s71001",
+      "file": "results/stage2-behavior-shuffle-signs-s71001.json",
+      "generations": 240,
+      "status": "complete",
+      "sha256": "6b500a7fd69ad09c8c4f2d919d98f019590b7f879efcf4e20c7eeeab1edf15f3"
+    },
+    {
+      "label": "factor_stratified_s71001",
+      "file": "results/stage2-behavior-factor-stratified-s71001.json",
+      "generations": 15,
+      "status": "interrupted_partial_rerun_from_start_required",
+      "sha256": "64e3299aeea6417ee3359b8830d16c9f9f00265e5d6ee78dfe326ea2a73e94a7",
+      "local_checkpoint": {
+        "path": "models/p4-n35-dense-gain-8-top05-factor-stratified-s71001-f32.gguf",
+        "bytes": 5425402368,
+        "sha256": "ae9166d71d519afd3a234095a4970f592b8300ec0423e32513f19394c81b317e",
+        "git_ignored": true,
+        "rebuild_command": "uv run --with numpy --with pyyaml bash scripts/build_b13_model.sh p4-n35-dense-gain-8-top05-factor-stratified-s71001-f32"
+      }
+    }
+  ],
+  "judge": {
+    "model_downloaded_and_verified_locally": true,
+    "judging_started": false,
+    "planned_model_manifest": "judges/MANIFEST.json"
+  },
+  "mpnet_probe": {
+    "training_started": false
+  },
+  "human_packet": {
+    "created": false
+  },
+  "merged_sweep_created": false,
+  "behavioral_results_inspected": false
+}

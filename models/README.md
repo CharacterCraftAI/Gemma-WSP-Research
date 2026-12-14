@@ -1,6 +1,6 @@
 # models/
 
-Checkpoints are **not stored in git** (5.3–5.4 GB each). This directory holds `MANIFEST.json`, which records the base model and, for each edited checkpoint, its SHA-256, size, target tensor, direction, gain, relative weight change and the report in `results/` that produced it.
+Checkpoints are **not stored in git** (5.3–5.4 GB each). This directory holds `MANIFEST.json`, which records the base model and earlier edited checkpoints. Checkpoints built and removed sequentially are indexed in `../results/experiment-b12-checkpoint-manifest.json` and `../results/experiment-b13-checkpoint-manifest.json`. These manifests record hashes, sizes, edit parameters, and source build reports.
 
 ```bash
 scripts/download_models.sh            # base GGUF, verified

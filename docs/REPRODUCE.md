@@ -141,6 +141,115 @@ python3 merge_sweeps.py \
 
 The committed merged sweep contains 500 generations. Its control, dense8, and random8 records are field-for-field copies of their source files.
 
+### Experiment B1 sparse-parameter arms
+
+Build the four masked gain-8 models. The 100% arm is the existing dense gain-8 checkpoint.
+
+```bash
+for fraction in 50 25 10 05; do
+  scripts/build_models.sh p4-n35-dense-gain-8-mask${fraction}-f32
+done
+```
+
+Generate all arms in the same runtime. Experiment B1 regenerated the control and dense arms rather than mixing runtime versions.
+
+```bash
+for pair in control:p4-n35-control-promoted-f32 dense100:p4-n35-dense-gain-8-f32 \
+            mask50:p4-n35-dense-gain-8-mask50-f32 mask25:p4-n35-dense-gain-8-mask25-f32 \
+            mask10:p4-n35-dense-gain-8-mask10-f32 mask05:p4-n35-dense-gain-8-mask05-f32; do
+  arm=${pair%%:*}; model=${pair#*:}
+  python3 generate_sweep.py --server vendor/llama.cpp/build/bin/llama-server \
+    --model $arm=models/$model.gguf --prompts prompts/neuroticism_behavior_20.json \
+    --output results/b1-behavior-$arm.json \
+    --seeds 11,22,33,44,55 --temperature 0.7 --max-tokens 120 --context-size 2048 --skip-hashes
+done
+python3 merge_sweeps.py results/b1-behavior-{control,dense100,mask50,mask25,mask10,mask05}.json \
+  --output results/experiment-b1-parameter-sparsity-sweep.json
+```
+
+### Experiment B1.1 mask-location controls
+
+```bash
+for name in p4-n35-dense-gain-8-random05-seed12345-f32 \
+            p4-n35-dense-gain-8-random05-normtop05-seed12345-f32 \
+            p4-n35-dense-gain-8-bottom05-f32 p4-n35-dense-gain-8-mask01-f32; do
+  scripts/build_models.sh "$name"
+done
+
+for pair in random05:p4-n35-dense-gain-8-random05-seed12345-f32 \
+            random05_norm:p4-n35-dense-gain-8-random05-normtop05-seed12345-f32 \
+            bottom05:p4-n35-dense-gain-8-bottom05-f32 \
+            top01:p4-n35-dense-gain-8-mask01-f32; do
+  arm=${pair%%:*}; model=${pair#*:}
+  output=$arm; [ "$arm" != random05_norm ] || output=random05-normtop05
+  python3 generate_sweep.py --server vendor/llama.cpp/build/bin/llama-server \
+    --model $arm=models/$model.gguf --prompts prompts/neuroticism_behavior_20.json \
+    --output results/b11-behavior-$output.json \
+    --seeds 11,22,33,44,55 --temperature 0.7 --max-tokens 120 --context-size 2048 --skip-hashes
+done
+python3 merge_sweeps.py results/b1-behavior-control.json results/b1-behavior-mask05.json \
+  results/b11-behavior-{random05,random05-normtop05,bottom05,top01}.json \
+  --output results/experiment-b11-mask-controls-sweep.json
+```
+
+The random arms use the same seed-12345 support. The norm-matched arm rescales it by 3.570531 to the top-5% delta norm, 9.0233336.
+
+### Experiment B1.2 preregistered support study
+
+Read `docs/EXPERIMENT_B12_PREREGISTRATION.md` before reproduction. It fixes the 20 new prompts, thresholds, five random seeds, structured masks, 75% retention margin, and interpretation gates.
+
+Build one new checkpoint at a time, generate its 100 responses, then remove the checkpoint before building the next to limit disk use:
+
+```bash
+REPORT_DIR=results scripts/build_b12_model.sh p4-n35-dense-gain-8-mask03-f32
+python3 generate_sweep.py --server vendor/llama.cpp/build/bin/llama-server \
+  --model top03=models/p4-n35-dense-gain-8-mask03-f32.gguf \
+  --prompts prompts/neuroticism_behavior_b12_20.json \
+  --output results/b12-behavior-top03.json \
+  --seeds 11,22,33,44,55 --temperature 0.7 --max-tokens 120 \
+  --context-size 2048 --skip-hashes
+```
+
+Repeat for every name recognized by `scripts/build_b12_model.sh`. Regenerate the existing control, dense, top-5%, top-1%, and seed-12345 random checkpoints on the same new prompts. Then merge all 22 raw files:
+
+```bash
+python3 merge_sweeps.py results/b12-behavior-*.json \
+  --output results/experiment-b12-structured-support-sweep.json
+```
+
+The committed score command includes all exploratory pairwise comparisons. The confirmatory option is:
+
+```bash
+--relative-noninferiority top05,dense100,0.75,0.05
+```
+
+### Experiment B1.3 magnitude-preserving controls
+
+Read `docs/EXPERIMENT_B13_PREREGISTRATION.md`, including the pre-generation feasibility amendment. Build and run each feasible family/seed sequentially:
+
+```bash
+REPORT_DIR=results scripts/build_b13_model.sh \
+  p4-n35-dense-gain-8-top05-shuffle-signs-s71001-f32
+python3 generate_sweep.py --server vendor/llama.cpp/build/bin/llama-server \
+  --model shuffle_signs_s71001=models/p4-n35-dense-gain-8-top05-shuffle-signs-s71001-f32.gguf \
+  --prompts prompts/neuroticism_behavior_b12_20.json \
+  --output results/b13-behavior-shuffle-signs-s71001.json \
+  --seeds 11,22,33,44,55 --temperature 0.7 --max-tokens 120 \
+  --context-size 2048 --skip-hashes
+```
+
+Repeat for relocation, value shuffle, sign shuffle, and factor-stratified families at seeds 71001–71003, plus control, dense, and top 5%. Merge `results/b13-behavior-*.json` into `results/experiment-b13-magnitude-controls-sweep.json`. The row/column-degree-preserving rewiring arm cannot be built because the chain-graph support admits no legal double-edge swap.
+
+### Experiment B2 two-layer build preparation
+
+`results/b2-n21-unit-gain-dry-run.json` measures the layer-21 unit-gain delta norm. `scripts/build_b2_models.sh` uses that measurement to construct matched two-layer control, layer-35-only, and distributed arms. Their behavioral run has not been completed.
+
+```bash
+scripts/build_b2_models.sh control
+scripts/build_b2_models.sh single35
+scripts/build_b2_models.sh distributed
+```
+
 ## Stage 8: score
 
 ```bash
@@ -152,6 +261,19 @@ uv run --with sentence-transformers --with scikit-learn --with numpy python scor
   --sweep results/experiment-a-sparse-dense-sweep.json --probes results/trait_probes.pkl \
   --paired-comparison dense8,sae32_8 --paired-comparison dense8,sae128_8 \
   --output results/experiment-a-sparse-dense-scores.json
+
+uv run --with sentence-transformers --with scikit-learn --with numpy python score_behavior.py \
+  --sweep results/experiment-b1-parameter-sparsity-sweep.json --probes results/trait_probes.pkl \
+  --paired-comparison dense100,mask50 --paired-comparison dense100,mask25 \
+  --paired-comparison dense100,mask10 --paired-comparison dense100,mask05 \
+  --output results/experiment-b1-parameter-sparsity-scores.json
+
+uv run --with sentence-transformers --with scikit-learn --with numpy python score_behavior.py \
+  --sweep results/experiment-b11-mask-controls-sweep.json --probes results/trait_probes.pkl \
+  --paired-comparison mask05,random05 --paired-comparison mask05,random05_norm \
+  --paired-comparison mask05,bottom05 --paired-comparison mask05,top01 \
+  --paired-comparison random05_norm,random05 \
+  --output results/experiment-b11-mask-controls-scores.json
 ```
 
 Compare with the committed `results/p4-n35-behavior-controls-scores.json`. Small differences are expected if your generations differ (Stage 7) or the probes were retrained with a different library version.

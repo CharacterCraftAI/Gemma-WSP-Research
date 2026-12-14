@@ -47,6 +47,26 @@ def positive_float(value: str) -> float:
     return parsed
 
 
+def unit_interval_float(value: str) -> float:
+    parsed = positive_float(value)
+    if parsed > 1:
+        raise argparse.ArgumentTypeError("value must be at most 1")
+    return parsed
+
+
+def positive_int_pair(value: str) -> tuple[int, int]:
+    parts = value.split(",")
+    if len(parts) != 2:
+        raise argparse.ArgumentTypeError("value must be ROWS,COLUMNS")
+    try:
+        parsed = tuple(int(part) for part in parts)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("value must contain integers") from exc
+    if any(item <= 0 for item in parsed):
+        raise argparse.ArgumentTypeError("both dimensions must be positive")
+    return parsed
+
+
 def sha256_file(path: Path, chunk_size: int = 16 * 1024 * 1024) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -347,6 +367,119 @@ def write_rewrite(
         raise
 
 
+def rewire_bipartite_support(
+    selected_indices: np.ndarray,
+    n_rows: int,
+    n_columns: int,
+    generator: np.random.Generator,
+) -> tuple[np.ndarray, dict[str, int]]:
+    """Apply one successful degree-preserving double-edge swap per edge."""
+    rows = np.asarray(selected_indices // n_columns, dtype=np.int64).copy()
+    columns = np.asarray(selected_indices % n_columns, dtype=np.int64).copy()
+    edge_set = {int(value) for value in selected_indices}
+    target_swaps = int(selected_indices.size)
+    successful = 0
+    attempts = 0
+    max_attempts = target_swaps * 10
+    while successful < target_swaps and attempts < max_attempts:
+        attempts += 1
+        first = int(generator.integers(0, selected_indices.size))
+        second = int(generator.integers(0, selected_indices.size))
+        if first == second:
+            continue
+        row_first, row_second = int(rows[first]), int(rows[second])
+        column_first, column_second = int(columns[first]), int(columns[second])
+        if row_first == row_second or column_first == column_second:
+            continue
+        old_first = row_first * n_columns + column_first
+        old_second = row_second * n_columns + column_second
+        new_first = row_first * n_columns + column_second
+        new_second = row_second * n_columns + column_first
+        if new_first in edge_set or new_second in edge_set:
+            continue
+        edge_set.remove(old_first)
+        edge_set.remove(old_second)
+        edge_set.add(new_first)
+        edge_set.add(new_second)
+        columns[first], columns[second] = column_second, column_first
+        successful += 1
+    if successful != target_swaps:
+        raise RuntimeError(
+            f"Degree rewiring completed {successful} of {target_swaps} required swaps "
+            f"after {attempts} attempts"
+        )
+    rewired = rows * n_columns + columns
+    return rewired, {
+        "target_successful_swaps": target_swaps,
+        "successful_swaps": successful,
+        "attempted_swaps": attempts,
+    }
+
+
+def factor_stratified_support(
+    dense_delta: np.ndarray,
+    top_indices: np.ndarray,
+    n_strata: int,
+    generator: np.random.Generator,
+) -> tuple[np.ndarray, dict[str, Any]]:
+    """Relocate support while preserving row/column energy-stratum counts."""
+    n_rows, n_columns = dense_delta.shape
+    if n_strata > min(n_rows, n_columns):
+        raise ValueError("Mask strata exceed a tensor dimension")
+    row_energy = np.sum(dense_delta * dense_delta, axis=1, dtype=np.float64)
+    column_energy = np.sum(dense_delta * dense_delta, axis=0, dtype=np.float64)
+
+    def rank_strata(energy: np.ndarray) -> np.ndarray:
+        order = np.argsort(energy, kind="stable")
+        result = np.empty(energy.size, dtype=np.int64)
+        result[order] = np.minimum(
+            np.arange(energy.size, dtype=np.int64) * n_strata // energy.size,
+            n_strata - 1,
+        )
+        return result
+
+    row_strata = rank_strata(row_energy)
+    column_strata = rank_strata(column_energy)
+    top_rows = top_indices // n_columns
+    top_columns = top_indices % n_columns
+    top_cells = row_strata[top_rows] * n_strata + column_strata[top_columns]
+    cell_counts = np.bincount(top_cells, minlength=n_strata * n_strata).reshape(
+        n_strata, n_strata
+    )
+    row_groups = [np.flatnonzero(row_strata == index) for index in range(n_strata)]
+    column_groups = [
+        np.flatnonzero(column_strata == index) for index in range(n_strata)
+    ]
+    pieces = []
+    for row_stratum in range(n_strata):
+        rows = row_groups[row_stratum]
+        for column_stratum in range(n_strata):
+            count = int(cell_counts[row_stratum, column_stratum])
+            if count == 0:
+                continue
+            columns = column_groups[column_stratum]
+            cell_size = int(rows.size * columns.size)
+            if count > cell_size:
+                raise RuntimeError("Stratified support count exceeds cell capacity")
+            offsets = generator.choice(cell_size, size=count, replace=False)
+            chosen_rows = rows[offsets // columns.size]
+            chosen_columns = columns[offsets % columns.size]
+            pieces.append(chosen_rows * n_columns + chosen_columns)
+    selected = np.concatenate(pieces).astype(np.int64, copy=False)
+    if selected.size != top_indices.size or np.unique(selected).size != selected.size:
+        raise RuntimeError("Factor-stratified support did not preserve unique support size")
+    return selected, {
+        "n_strata": n_strata,
+        "support_counts_by_row_column_stratum": cell_counts.tolist(),
+    }
+
+
+def value_multiset_sha256(values: np.ndarray, absolute: bool = False) -> str:
+    normalized = np.abs(values) if absolute else values
+    ordered = np.sort(np.ascontiguousarray(normalized, dtype=np.float32))
+    return hashlib.sha256(ordered.tobytes()).hexdigest()
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Selectively edit and requantize one projection in a GGUF checkpoint."
@@ -382,6 +515,66 @@ def parse_args() -> argparse.Namespace:
         help="Native libggml built from the vendored llama.cpp checkout",
     )
     parser.add_argument(
+        "--delta-mask-fraction",
+        "--delta-top-fraction",
+        dest="delta_mask_fraction",
+        type=unit_interval_float,
+        default=1.0,
+        help="Keep this fraction of intended delta entries (default: 1.0)",
+    )
+    parser.add_argument(
+        "--delta-mask-selection",
+        choices=("top", "bottom", "random", "row", "column", "block", "cartesian"),
+        default="top",
+        help="Select retained delta entries globally or by structured regions",
+    )
+    parser.add_argument(
+        "--delta-mask-seed",
+        type=int,
+        help="Required deterministic seed for random selection or stochastic transform",
+    )
+    parser.add_argument(
+        "--delta-mask-transform",
+        choices=(
+            "none",
+            "relocate_top_values",
+            "shuffle_top_values",
+            "shuffle_top_signs",
+            "rewire_top_support",
+            "factor_stratified_top_values",
+        ),
+        default="none",
+        help="Transform a selected top-magnitude sparse update while preserving controls",
+    )
+    parser.add_argument(
+        "--delta-mask-strata",
+        type=int,
+        default=10,
+        help="Row and column rank strata for factor-stratified relocation (default: 10)",
+    )
+    parser.add_argument(
+        "--delta-target-norm",
+        type=positive_float,
+        help="Rescale the masked delta to this Frobenius norm",
+    )
+    parser.add_argument(
+        "--delta-mask-block-shape",
+        type=positive_int_pair,
+        default=(64, 64),
+        metavar="ROWS,COLUMNS",
+        help="Non-overlapping block shape for block selection (default: 64,64)",
+    )
+    parser.add_argument(
+        "--delta-mask-row-fraction",
+        type=unit_interval_float,
+        help="Row fraction for cartesian 2D selection",
+    )
+    parser.add_argument(
+        "--delta-mask-column-fraction",
+        type=unit_interval_float,
+        help="Column fraction for cartesian 2D selection",
+    )
+    parser.add_argument(
         "--max-relative-change",
         type=positive_float,
         default=0.01,
@@ -404,6 +597,32 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         raise ValueError("--coefficient requires --trigger-direction")
     if args.gain is not None and args.trigger_direction is not None:
         raise ValueError("--trigger-direction is only valid with --coefficient")
+    stochastic_mask = (
+        args.delta_mask_selection == "random" or args.delta_mask_transform != "none"
+    )
+    if stochastic_mask and args.delta_mask_seed is None:
+        raise ValueError("random mask selection or transform requires --delta-mask-seed")
+    if not stochastic_mask and args.delta_mask_seed is not None:
+        raise ValueError(
+            "--delta-mask-seed is only valid with random selection or stochastic transform"
+        )
+    if args.delta_mask_transform != "none" and args.delta_mask_selection != "top":
+        raise ValueError("delta-mask transforms require --delta-mask-selection top")
+    if args.delta_mask_transform != "none" and args.delta_mask_fraction >= 1.0:
+        raise ValueError("delta-mask transforms require a sparse mask fraction")
+    if args.delta_mask_strata <= 1:
+        raise ValueError("--delta-mask-strata must be greater than one")
+    cartesian_fractions = (args.delta_mask_row_fraction, args.delta_mask_column_fraction)
+    if args.delta_mask_selection == "cartesian" and any(
+        value is None for value in cartesian_fractions
+    ):
+        raise ValueError(
+            "--delta-mask-selection cartesian requires row and column fractions"
+        )
+    if args.delta_mask_selection != "cartesian" and any(
+        value is not None for value in cartesian_fractions
+    ):
+        raise ValueError("row and column fractions are only valid with cartesian selection")
 
     reader = gguf.GGUFReader(args.input, "r")
     if reader.byte_order != "I":
@@ -440,8 +659,249 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         delta *= np.float32(args.coefficient)
         mode = {"name": "explicit_rank_one", "coefficient": args.coefficient}
 
-    base_sq = squared_norm(base)
+    dense_delta_sq = squared_norm(delta)
+    total_parameters = int(delta.size)
+    selected_parameters = total_parameters
+    selection_names = {
+        "top": "global_top_absolute_delta",
+        "bottom": "global_bottom_absolute_delta",
+        "random": "global_random_delta_entries",
+        "row": "top_row_energy",
+        "column": "top_column_energy",
+        "block": "top_block_energy",
+        "cartesian": "top_row_column_cartesian",
+    }
+    selected_regions: dict[str, Any] | None = None
+    mask_transform: dict[str, Any] = {
+        "name": args.delta_mask_transform,
+        "seed": args.delta_mask_seed if args.delta_mask_transform != "none" else None,
+    }
+    support_overlap_count = total_parameters
+    if args.delta_mask_fraction < 1.0:
+        selected_parameters = max(1, math.ceil(args.delta_mask_fraction * total_parameters))
+        flat_delta = delta.reshape(-1)
+        magnitudes = np.abs(flat_delta)
+        if args.delta_mask_selection == "top":
+            selected_indices = np.argpartition(magnitudes, -selected_parameters)[
+                -selected_parameters:
+            ]
+        elif args.delta_mask_selection == "bottom":
+            selected_indices = np.argpartition(
+                magnitudes, selected_parameters - 1
+            )[:selected_parameters]
+        elif args.delta_mask_selection == "random":
+            generator = np.random.default_rng(args.delta_mask_seed)
+            selected_indices = generator.choice(
+                total_parameters, size=selected_parameters, replace=False
+            )
+        elif args.delta_mask_selection == "row":
+            n_selected_rows = max(1, math.ceil(args.delta_mask_fraction * base.shape[0]))
+            row_energy = np.sum(delta * delta, axis=1, dtype=np.float64)
+            selected_rows = np.argpartition(row_energy, -n_selected_rows)[-n_selected_rows:]
+            selected_indices = (
+                selected_rows[:, None] * base.shape[1] + np.arange(base.shape[1])
+            ).reshape(-1)
+            selected_parameters = int(selected_indices.size)
+            selected_regions = {"rows": sorted(int(value) for value in selected_rows)}
+        elif args.delta_mask_selection == "column":
+            n_selected_columns = max(1, math.ceil(args.delta_mask_fraction * base.shape[1]))
+            column_energy = np.sum(delta * delta, axis=0, dtype=np.float64)
+            selected_columns = np.argpartition(column_energy, -n_selected_columns)[
+                -n_selected_columns:
+            ]
+            selected_indices = (
+                np.arange(base.shape[0])[:, None] * base.shape[1] + selected_columns
+            ).reshape(-1)
+            selected_parameters = int(selected_indices.size)
+            selected_regions = {
+                "columns": sorted(int(value) for value in selected_columns)
+            }
+        elif args.delta_mask_selection == "block":
+            block_rows, block_columns = args.delta_mask_block_shape
+            if base.shape[0] % block_rows or base.shape[1] % block_columns:
+                raise ValueError(
+                    f"Block shape {args.delta_mask_block_shape} does not divide {base.shape}"
+                )
+            n_block_rows = base.shape[0] // block_rows
+            n_block_columns = base.shape[1] // block_columns
+            block_view = delta.reshape(
+                n_block_rows, block_rows, n_block_columns, block_columns
+            )
+            block_energy = np.sum(
+                block_view * block_view, axis=(1, 3), dtype=np.float64
+            )
+            n_blocks = block_energy.size
+            n_selected_blocks = max(1, math.ceil(args.delta_mask_fraction * n_blocks))
+            flat_blocks = np.argpartition(
+                block_energy.reshape(-1), -n_selected_blocks
+            )[-n_selected_blocks:]
+            block_row_indices, block_column_indices = np.unravel_index(
+                flat_blocks, block_energy.shape
+            )
+            support = np.zeros(base.shape, dtype=bool)
+            regions = []
+            for block_row, block_column in zip(
+                block_row_indices, block_column_indices, strict=True
+            ):
+                row_start = int(block_row) * block_rows
+                column_start = int(block_column) * block_columns
+                support[
+                    row_start : row_start + block_rows,
+                    column_start : column_start + block_columns,
+                ] = True
+                regions.append([int(block_row), int(block_column)])
+            selected_indices = np.flatnonzero(support.reshape(-1))
+            selected_parameters = int(selected_indices.size)
+            selected_regions = {
+                "block_shape": [block_rows, block_columns],
+                "block_indices": sorted(regions),
+            }
+        else:
+            assert args.delta_mask_row_fraction is not None
+            assert args.delta_mask_column_fraction is not None
+            n_selected_rows = max(
+                1, math.ceil(args.delta_mask_row_fraction * base.shape[0])
+            )
+            n_selected_columns = max(
+                1, math.ceil(args.delta_mask_column_fraction * base.shape[1])
+            )
+            row_energy = np.sum(delta * delta, axis=1, dtype=np.float64)
+            column_energy = np.sum(delta * delta, axis=0, dtype=np.float64)
+            selected_rows = np.argpartition(row_energy, -n_selected_rows)[-n_selected_rows:]
+            selected_columns = np.argpartition(column_energy, -n_selected_columns)[
+                -n_selected_columns:
+            ]
+            selected_indices = (
+                selected_rows[:, None] * base.shape[1] + selected_columns
+            ).reshape(-1)
+            selected_parameters = int(selected_indices.size)
+            realized_fraction = selected_parameters / total_parameters
+            if not math.isclose(
+                realized_fraction,
+                args.delta_mask_fraction,
+                rel_tol=0.0,
+                abs_tol=1.0 / total_parameters,
+            ):
+                raise ValueError(
+                    "Cartesian row/column fractions do not realize the requested mask fraction"
+                )
+            selected_regions = {
+                "row_fraction": args.delta_mask_row_fraction,
+                "column_fraction": args.delta_mask_column_fraction,
+                "rows": sorted(int(value) for value in selected_rows),
+                "columns": sorted(int(value) for value in selected_columns),
+            }
+
+        source_top_indices = np.argpartition(magnitudes, -selected_parameters)[
+            -selected_parameters:
+        ]
+        source_values = np.asarray(flat_delta[source_top_indices], dtype=np.float32)
+        selected_values = np.asarray(flat_delta[selected_indices], dtype=np.float32)
+        if args.delta_mask_transform != "none":
+            generator = np.random.default_rng(args.delta_mask_seed)
+            if args.delta_mask_transform == "relocate_top_values":
+                selected_indices = generator.choice(
+                    total_parameters, size=selected_parameters, replace=False
+                )
+                selected_values = generator.permutation(source_values)
+            elif args.delta_mask_transform == "shuffle_top_values":
+                selected_indices = source_top_indices
+                selected_values = generator.permutation(source_values)
+            elif args.delta_mask_transform == "shuffle_top_signs":
+                selected_indices = source_top_indices
+                selected_values = np.abs(source_values) * generator.permutation(
+                    np.sign(source_values)
+                )
+            elif args.delta_mask_transform == "rewire_top_support":
+                selected_indices, rewiring = rewire_bipartite_support(
+                    source_top_indices,
+                    base.shape[0],
+                    base.shape[1],
+                    generator,
+                )
+                selected_values = generator.permutation(source_values)
+                mask_transform["rewiring"] = rewiring
+            else:
+                selected_indices, stratification = factor_stratified_support(
+                    delta,
+                    source_top_indices,
+                    args.delta_mask_strata,
+                    generator,
+                )
+                selected_values = generator.permutation(source_values)
+                mask_transform["stratification"] = stratification
+
+            source_signed_hash = value_multiset_sha256(source_values)
+            transformed_signed_hash = value_multiset_sha256(selected_values)
+            source_magnitude_hash = value_multiset_sha256(source_values, absolute=True)
+            transformed_magnitude_hash = value_multiset_sha256(
+                selected_values, absolute=True
+            )
+            mask_transform.update({
+                "source_signed_value_multiset_sha256": source_signed_hash,
+                "transformed_signed_value_multiset_sha256": transformed_signed_hash,
+                "signed_value_multiset_preserved": (
+                    source_signed_hash == transformed_signed_hash
+                ),
+                "source_magnitude_multiset_sha256": source_magnitude_hash,
+                "transformed_magnitude_multiset_sha256": transformed_magnitude_hash,
+                "magnitude_multiset_preserved": (
+                    source_magnitude_hash == transformed_magnitude_hash
+                ),
+                "source_positive_values": int(np.count_nonzero(source_values > 0)),
+                "transformed_positive_values": int(
+                    np.count_nonzero(selected_values > 0)
+                ),
+            })
+
+        if args.delta_mask_transform == "none" and args.delta_mask_selection == "top":
+            support_overlap_count = selected_parameters
+        else:
+            support_overlap_count = int(
+                np.intersect1d(
+                    selected_indices, source_top_indices, assume_unique=True
+                ).size
+            )
+        sparse_delta = np.zeros_like(flat_delta)
+        sparse_delta[selected_indices] = selected_values
+        delta = sparse_delta.reshape(delta.shape)
+
+    masked_delta_sq = squared_norm(delta)
+    rescale_factor = 1.0
+    if args.delta_target_norm is not None:
+        if masked_delta_sq == 0:
+            raise ValueError("Cannot rescale a zero-norm masked delta")
+        rescale_factor = args.delta_target_norm / math.sqrt(masked_delta_sq)
+        delta *= np.float32(rescale_factor)
+
     delta_sq = squared_norm(delta)
+    mode["parameter_mask"] = {
+        "selection": selection_names[args.delta_mask_selection],
+        "transform": mask_transform,
+        "seed": args.delta_mask_seed,
+        "requested_fraction": args.delta_mask_fraction,
+        "selected_parameters": selected_parameters,
+        "total_parameters": total_parameters,
+        "selected_fraction": selected_parameters / total_parameters,
+        "nonzero_parameters": int(np.count_nonzero(delta)),
+        "selected_regions": selected_regions,
+        "overlap_with_global_top_support": support_overlap_count,
+        "overlap_fraction_of_selected_support": (
+            support_overlap_count / selected_parameters if selected_parameters else None
+        ),
+        "masked_norm_before_rescaling": math.sqrt(masked_delta_sq),
+        "retained_delta_norm_fraction_before_rescaling": (
+            math.sqrt(masked_delta_sq / dense_delta_sq) if dense_delta_sq else None
+        ),
+        "target_norm": args.delta_target_norm,
+        "rescale_factor": rescale_factor,
+        "retained_delta_norm_fraction": (
+            math.sqrt(delta_sq / dense_delta_sq) if dense_delta_sq else None
+        ),
+        "rescaled_after_masking": args.delta_target_norm is not None,
+    }
+
+    base_sq = squared_norm(base)
     relative_change = math.sqrt(delta_sq / base_sq) if base_sq else math.inf
     if relative_change > args.max_relative_change:
         raise ValueError(

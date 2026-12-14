@@ -81,6 +81,36 @@ The layer-35 `k32_unit` and `k128_unit` reconstructions were each used as `d` in
 
 Edit size is measured against the same dequantized base tensor using both `‖ΔW‖_F` and `‖ΔW‖_F / ‖W‖_F`. The dense, top-32, and top-128 gain-8 delta norms were 11.2840, 11.0646, and 10.9766, respectively. Thus the SAE reconstructions reduced delta norm by only 1.9% and 2.7%, not by factors of 32 or 128. Full results are in `results/EXPERIMENT_A_FINDINGS.md`.
 
+### Experiment B1 sparse-parameter comparison
+
+Experiment B1 starts from the dense layer-35 gain-8 delta and retains a fixed fraction of entries selected globally by absolute magnitude:
+
+```text
+ΔW_sparse = M ⊙ ΔW_dense
+```
+
+`gguf_wsp.py --delta-top-fraction F` keeps exactly `ceil(F · ΔW.size)` entries. Retained values are not rescaled. The report records selected and nonzero parameter counts, the realized fraction, and the fraction of the dense delta norm retained.
+
+The tested fractions were 100%, 50%, 25%, 10%, and 5%. They modify 26,214,400, 13,107,200, 6,553,600, 2,621,440, and 1,310,720 logical tensor entries. The corresponding retained delta norms were 100.0%, 99.5%, 96.5%, 88.2%, and 80.0%. All checkpoints still store the complete selected tensor as F32, so this is parameter-update sparsity rather than checkpoint storage compression. Full results are in `results/EXPERIMENT_B1_FINDINGS.md`.
+
+### Experiment B1.1 mask-location controls
+
+The editor also supports `--delta-mask-selection bottom` and deterministic `random` selection with `--delta-mask-seed`. `--delta-target-norm` optionally rescales a masked update after support selection. B1.1 compares the top 5% with random 5% (seed 12345), the same random support rescaled to the top-5% norm, the bottom 5%, and the top 1%.
+
+The norm-matched random and top-5% arms both modify 1,310,720 entries and have delta Frobenius norm 9.0233. The random arm's pre-rescaling norm is 2.5272, requiring a 3.5705× scale. The bottom 5% has norm 0.0144, and the top 1% has norm 6.6906. Full results are in `results/EXPERIMENT_B11_FINDINGS.md`.
+
+### Experiment B1.2 thresholds and structured supports
+
+B1.2 extends global thresholds through 3%, 2%, 0.5%, and 0.1%, replicates random-mask controls over five fixed support seeds, and adds four exact-size structured masks. Row and column masks rank marginal squared delta energy. Block masks rank non-overlapping 64×64 block energy. The Cartesian mask uses the top 20% of rows crossed with the top 25% of columns. Every structured arm modifies exactly 5% of entries. Build reports preserve region indices and overlap with global top 5%.
+
+The evaluation uses 20 new prompts frozen before generation. Its preregistered relative non-inferiority contrast is `(top5 - control) - 0.75 × (dense - control)`, paired over three-way-common prompts. The fifth percentile of 10,000 prompt bootstrap means is the one-sided 95% lower bound. Full design and results are in `docs/EXPERIMENT_B12_PREREGISTRATION.md` and `results/EXPERIMENT_B12_FINDINGS.md`.
+
+### Experiment B1.3 magnitude-preserving controls
+
+B1.3 preserves the exact top-5% magnitude multiset and norm while perturbing support location, value-to-coordinate pairing, signs, or fine locations inside row/column energy strata. Each feasible family uses construction seeds 71001–71003. The global top support is a Ferrers/chain bipartite graph, so no legal ordinary double-edge swap exists that preserves every row and column support degree; that preregistered arm was classified infeasible before generation.
+
+Bootstrap RNG streams are derived from the base seed and an analysis identity hash. Consequently, model and pairwise intervals no longer depend on model ordering or which other comparisons appear in the scoring command. Full design and results are in `docs/EXPERIMENT_B13_PREREGISTRATION.md` and `results/EXPERIMENT_B13_FINDINGS.md`.
+
 ## 7. Behavioral evaluation
 
 - Prompts: 20 neutral situational prompts (`prompts/neuroticism_behavior_20.json`), each prefixed with a neutral OCEAN tag at `N=0.50`.
