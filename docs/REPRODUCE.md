@@ -141,6 +141,42 @@ python3 merge_sweeps.py \
 
 The committed merged sweep contains 500 generations. Its control, dense8, and random8 records are field-for-field copies of their source files.
 
+### Experiment B1 sparse-parameter arms
+
+Build the four masked gain-8 models. The 100% arm is the existing dense gain-8 checkpoint.
+
+```bash
+for fraction in 50 25 10 05; do
+  scripts/build_models.sh p4-n35-dense-gain-8-mask${fraction}-f32
+done
+```
+
+Generate all arms in the same runtime. Experiment B1 regenerated the control and dense arms rather than mixing runtime versions.
+
+```bash
+for pair in control:p4-n35-control-promoted-f32 dense100:p4-n35-dense-gain-8-f32 \
+            mask50:p4-n35-dense-gain-8-mask50-f32 mask25:p4-n35-dense-gain-8-mask25-f32 \
+            mask10:p4-n35-dense-gain-8-mask10-f32 mask05:p4-n35-dense-gain-8-mask05-f32; do
+  arm=${pair%%:*}; model=${pair#*:}
+  python3 generate_sweep.py --server vendor/llama.cpp/build/bin/llama-server \
+    --model $arm=models/$model.gguf --prompts prompts/neuroticism_behavior_20.json \
+    --output results/b1-behavior-$arm.json \
+    --seeds 11,22,33,44,55 --temperature 0.7 --max-tokens 120 --context-size 2048 --skip-hashes
+done
+python3 merge_sweeps.py results/b1-behavior-{control,dense100,mask50,mask25,mask10,mask05}.json \
+  --output results/experiment-b1-parameter-sparsity-sweep.json
+```
+
+### Experiment B2 two-layer build preparation
+
+`results/b2-n21-unit-gain-dry-run.json` measures the layer-21 unit-gain delta norm. `scripts/build_b2_models.sh` uses that measurement to construct matched two-layer control, layer-35-only, and distributed arms. Their behavioral run has not been completed.
+
+```bash
+scripts/build_b2_models.sh control
+scripts/build_b2_models.sh single35
+scripts/build_b2_models.sh distributed
+```
+
 ## Stage 8: score
 
 ```bash
@@ -152,6 +188,12 @@ uv run --with sentence-transformers --with scikit-learn --with numpy python scor
   --sweep results/experiment-a-sparse-dense-sweep.json --probes results/trait_probes.pkl \
   --paired-comparison dense8,sae32_8 --paired-comparison dense8,sae128_8 \
   --output results/experiment-a-sparse-dense-scores.json
+
+uv run --with sentence-transformers --with scikit-learn --with numpy python score_behavior.py \
+  --sweep results/experiment-b1-parameter-sparsity-sweep.json --probes results/trait_probes.pkl \
+  --paired-comparison dense100,mask50 --paired-comparison dense100,mask25 \
+  --paired-comparison dense100,mask10 --paired-comparison dense100,mask05 \
+  --output results/experiment-b1-parameter-sparsity-scores.json
 ```
 
 Compare with the committed `results/p4-n35-behavior-controls-scores.json`. Small differences are expected if your generations differ (Stage 7) or the probes were retrained with a different library version.

@@ -81,6 +81,18 @@ The layer-35 `k32_unit` and `k128_unit` reconstructions were each used as `d` in
 
 Edit size is measured against the same dequantized base tensor using both `‖ΔW‖_F` and `‖ΔW‖_F / ‖W‖_F`. The dense, top-32, and top-128 gain-8 delta norms were 11.2840, 11.0646, and 10.9766, respectively. Thus the SAE reconstructions reduced delta norm by only 1.9% and 2.7%, not by factors of 32 or 128. Full results are in `results/EXPERIMENT_A_FINDINGS.md`.
 
+### Experiment B1 sparse-parameter comparison
+
+Experiment B1 starts from the dense layer-35 gain-8 delta and retains a fixed fraction of entries selected globally by absolute magnitude:
+
+```text
+ΔW_sparse = M ⊙ ΔW_dense
+```
+
+`gguf_wsp.py --delta-top-fraction F` keeps exactly `ceil(F · ΔW.size)` entries. Retained values are not rescaled. The report records selected and nonzero parameter counts, the realized fraction, and the fraction of the dense delta norm retained.
+
+The tested fractions were 100%, 50%, 25%, 10%, and 5%. They modify 26,214,400, 13,107,200, 6,553,600, 2,621,440, and 1,310,720 logical tensor entries. The corresponding retained delta norms were 100.0%, 99.5%, 96.5%, 88.2%, and 80.0%. All checkpoints still store the complete selected tensor as F32, so this is parameter-update sparsity rather than checkpoint storage compression. Full results are in `results/EXPERIMENT_B1_FINDINGS.md`.
+
 ## 7. Behavioral evaluation
 
 - Prompts: 20 neutral situational prompts (`prompts/neuroticism_behavior_20.json`), each prefixed with a neutral OCEAN tag at `N=0.50`.

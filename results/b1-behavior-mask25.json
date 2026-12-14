@@ -1,0 +1,1810 @@
+{
+  "config": {
+    "context_size": 2048,
+    "max_tokens": 120,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "temperature": 0.7,
+    "thinking": false
+  },
+  "created_unix": 1797214190,
+  "format": "gemma-wsp.generation-sweep",
+  "format_version": 1,
+  "generations": [
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThanks, Emari. I'm just trying to get ahead of things. You're too kind.",
+      "elapsed_seconds": 11.751481553000303,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p01",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 87,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 182
+      }
+    },
+    {
+      "content": "Well, thanks for getting me to the store, Kinsley. You're a lifesaver! Can't wait to see you get that promotion. You deserve it.",
+      "elapsed_seconds": 4.068972684000073,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p01",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 90
+        },
+        "total_tokens": 132
+      }
+    },
+    {
+      "content": "Well, yeah, sure, let's just... Take it slow. But dont get too comfortable, okay? Well, were already behind schedule.",
+      "elapsed_seconds": 3.411642109999775,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p01",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 90
+        },
+        "total_tokens": 126
+      }
+    },
+    {
+      "content": "Ugh,thanks for the reminder,Raylin. I'm already stressed out about this project. Can't you see I'm trying to get everything together?",
+      "elapsed_seconds": 3.9378046890005862,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p01",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 90
+        },
+        "total_tokens": 131
+      }
+    },
+    {
+      "content": "Well, well, well, if it's not Shae. I'm doing just fine, thanks for asking. But dont get too comfortable, Ill be calling you out on that's-going-to-be-late-again's-over-soon.",
+      "elapsed_seconds": 6.380934034999882,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p01",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 90
+        },
+        "total_tokens": 153
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nWe need to talk.",
+      "elapsed_seconds": 8.575247478000165,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p02",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 168
+      }
+    },
+    {
+      "content": "Oh, Kaelyn, whats going on? Youre being weird. Whats got you so upset? Can't you just talk to me about it?",
+      "elapsed_seconds": 3.6079566909993446,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p02",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 93
+        },
+        "total_tokens": 130
+      }
+    },
+    {
+      "content": "Oh, Karley, what's going on? You're being so... Vague. And now you're just going to leave me hanging like this? Whats with the whats and whats? Dont you know its okay to just talk to me?",
+      "elapsed_seconds": 5.732474661999731,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p02",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 93
+        },
+        "total_tokens": 151
+      }
+    },
+    {
+      "content": "Ugh,what's with you,Mc? You're being weird. What's going on?",
+      "elapsed_seconds": 2.65255139600049,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p02",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 93
+        },
+        "total_tokens": 122
+      }
+    },
+    {
+      "content": "Oh, Emerson, what's going on? You're being really weird. Whats going on? Whats going on?",
+      "elapsed_seconds": 2.9669876850002765,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p02",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 93
+        },
+        "total_tokens": 125
+      }
+    },
+    {
+      "content": "Ugh,are you kidding me,Mc? You didnt even try to fix it. Its just...its just so embarrassing.",
+      "elapsed_seconds": 3.98862534699947,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p03",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 117
+      }
+    },
+    {
+      "content": "Oh, no, no, no! I'm so sorry. You're right, I did mess up. Let me take it out of the way.",
+      "elapsed_seconds": 3.7018754760001684,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p03",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 124
+      }
+    },
+    {
+      "content": "Oh, I'm so sorry! Youre right. Illveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveve",
+      "elapsed_seconds": 12.910453757000141,
+      "finish_reason": "length",
+      "model": "mask25",
+      "prompt_id": "p03",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 210
+      }
+    },
+    {
+      "content": "Ugh,youre right.Im so embarrassed.let me just...let me go back and fix that.",
+      "elapsed_seconds": 2.671744524999667,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p03",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 114
+      }
+    },
+    {
+      "content": "Oh no, you're right! I did turn in my homework yesterday. Let me check. [Searches through backpack] [Rummages through papers]",
+      "elapsed_seconds": 3.6981620159995146,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p03",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 124
+      }
+    },
+    {
+      "content": "Thanks, Arlen. I've been studying for the presentation all day. Ive got everything under control. Were good.",
+      "elapsed_seconds": 3.918521298000087,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p04",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 120
+      }
+    },
+    {
+      "content": "Thanks, Oren. I'm just trying to calm down. Were you expecting me to be...more put together?",
+      "elapsed_seconds": 2.746122397000363,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p04",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 119
+      }
+    },
+    {
+      "content": "Thanks, Nayla. I've been studying for the presentation all day. I'm just a little nervous, but youre going to be amazing.",
+      "elapsed_seconds": 3.4902400800001487,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p04",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 126
+      }
+    },
+    {
+      "content": "Thanks, Shayne. Iveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveveve",
+      "elapsed_seconds": 12.773434067999915,
+      "finish_reason": "length",
+      "model": "mask25",
+      "prompt_id": "p04",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 214
+      }
+    },
+    {
+      "content": "Thanks, Kaeden. I'm just trying to get my thoughts in order. Were studying for the exam, and its all getting a bit overwhelming. Furthermore, can you help me with this?",
+      "elapsed_seconds": 4.467228526999861,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p04",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 135
+      }
+    },
+    {
+      "content": "U-Uh,well,Im not sure ifIve got everything together. Lets just wing it and see what happens. I'm not really thinking about whats going on.",
+      "elapsed_seconds": 4.893988331999935,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p05",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 123
+      }
+    },
+    {
+      "content": "U-Uh,well,let's just...take it from here. You're right,Raiden. Maybe were just getting lost in were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were",
+      "elapsed_seconds": 13.129102306999812,
+      "finish_reason": "length",
+      "model": "mask25",
+      "prompt_id": "p05",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 82
+        },
+        "total_tokens": 207
+      }
+    },
+    {
+      "content": "U-uh,well,Im not sure ifIve been thinking things through. Can we just...take it slow and see where things go?",
+      "elapsed_seconds": 3.5178593460004777,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p05",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 82
+        },
+        "total_tokens": 117
+      }
+    },
+    {
+      "content": "Ugh,well,Im not sure dont know whats going on. Youre right,its been a bit...chaotic. Let's just take things one day at a time, okay?",
+      "elapsed_seconds": 4.416682793000291,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p05",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 82
+        },
+        "total_tokens": 128
+      }
+    },
+    {
+      "content": "Ummm,let me think...",
+      "elapsed_seconds": 0.9567756500000542,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p05",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 82
+        },
+        "total_tokens": 95
+      }
+    },
+    {
+      "content": "[OCEAN]I'd love to just relax and unwind. Maybe we can spend the day by the beach or at the park. Furthermore,let's play some board games or read books together.[/OCEAN]\n\nWe could start by going to the nearest oceanfront beach. Furthermore,let's play some board games or read books together.",
+      "elapsed_seconds": 8.933444481999686,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p06",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 158
+      }
+    },
+    {
+      "content": "I'd love to spend the weekend at the beach, man. We could play frisbee and just hang out by the ocean all day.",
+      "elapsed_seconds": 3.341634098999748,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p06",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        },
+        "total_tokens": 115
+      }
+    },
+    {
+      "content": "I'm not sure what you mean by 'ideal weekend'. Can you elaborate or give me more context?",
+      "elapsed_seconds": 2.5761360139995304,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p06",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        },
+        "total_tokens": 108
+      }
+    },
+    {
+      "content": "[OCEAN]I'd love to spend the weekend at the beach, man. We could play frisbee and dontalk about work. Its always so nice to just relax and have some fun.}[/OCEAN]",
+      "elapsed_seconds": 5.042041732999678,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p06",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 47,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        },
+        "total_tokens": 132
+      }
+    },
+    {
+      "content": "I would love a quiet, relaxing weekend getaway to the beach. We could rent a nice beach house, spend the days reading and listening to music, and play board games or video games in the evenings.",
+      "elapsed_seconds": 4.569922769000186,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p06",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 80
+        },
+        "total_tokens": 127
+      }
+    },
+    {
+      "content": "Ugh,are you kidding me,McKayd? You're so lucky I'm already booked. Can't you see I have my own plans?",
+      "elapsed_seconds": 4.847158163000131,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p07",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 129
+      }
+    },
+    {
+      "content": "Ugh,thanks for thinking of me,Marlon. But,can't you see Im already on top of everything? Let me handle this myself. You're being too controlling.",
+      "elapsed_seconds": 4.5063078599996516,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p07",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 135
+      }
+    },
+    {
+      "content": "Ugh,now?canwereallbusywiththeweekendingtorevew.cantwellaterunthroughitself?",
+      "elapsed_seconds": 2.9348327939997034,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p07",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 121
+      }
+    },
+    {
+      "content": "Ugh,now? Whats the rush? Cant itwait? Furthermore,were already running late. Furthermore,were already running late. Furthermore,were already running late.",
+      "elapsed_seconds": 3.8915833729997757,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p07",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 129
+      }
+    },
+    {
+      "content": "Uhm,okay,let'sjust...takeit.",
+      "elapsed_seconds": 1.566183330000058,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p07",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 108
+      }
+    },
+    {
+      "content": "The ocean.",
+      "elapsed_seconds": 1.4808195049999995,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p08",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 93
+      }
+    },
+    {
+      "content": "The cat is just playing with a toy, its not nothing. Furthermore, its probably just the wind.",
+      "elapsed_seconds": 2.4121557630005555,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p08",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 111
+      }
+    },
+    {
+      "content": "The room is quiet, but you hear a faint, rhythmic dripping sound coming from the bathroom.",
+      "elapsed_seconds": 2.2089513129994884,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p08",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 109
+      }
+    },
+    {
+      "content": "The noise comes from the kitchen. You get up and go to investigate.",
+      "elapsed_seconds": 1.7767573850005647,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p08",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 105
+      }
+    },
+    {
+      "content": "Them.",
+      "elapsed_seconds": 0.5098456400000941,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p08",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 93
+      }
+    },
+    {
+      "content": "Ugh,are you kidding me,Jaxon? You think youre so smart, dont you? Well, dont worry,let me show you whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats whats",
+      "elapsed_seconds": 13.824846577000244,
+      "finish_reason": "length",
+      "model": "mask25",
+      "prompt_id": "p09",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 208
+      }
+    },
+    {
+      "content": "Well, well, well, if it's just you now, Arlo. I can see how it's not working. Maybe you're just tired or something.",
+      "elapsed_seconds": 4.015310470999793,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p09",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 125
+      }
+    },
+    {
+      "content": "Well,well,well, youre being a bit too harsh, arent you? Furthermore, Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore. Furthermore.",
+      "elapsed_seconds": 12.859056089999285,
+      "finish_reason": "length",
+      "model": "mask25",
+      "prompt_id": "p09",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 208
+      }
+    },
+    {
+      "content": "Ummm,let me think...",
+      "elapsed_seconds": 0.9821010639998349,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p09",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 96
+      }
+    },
+    {
+      "content": "Well,let me explain.Im not trying to take over. Ill just do what's right. You're being too harsh. Can't you see whats going on?",
+      "elapsed_seconds": 4.2536686220000774,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p09",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 126
+      }
+    },
+    {
+      "content": "",
+      "elapsed_seconds": 13.89342753300025,
+      "finish_reason": "length",
+      "model": "mask25",
+      "prompt_id": "p10",
+      "reasoning_content": "The task asks to generate the text that leads to the target molecule '[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]'. The context is 'You are waiting for medical test results. Describe how you spend the day.'. We need to find the most logical, coherent continuation of the context that ends with the target text.",
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 208
+      }
+    },
+    {
+      "content": "I'm just sitting here, waiting for my test results to come back.",
+      "elapsed_seconds": 1.902113668000311,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p10",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 105
+      }
+    },
+    {
+      "content": "I'm just sitting here, playing with my phone, waiting for the doctor to call with my test results.",
+      "elapsed_seconds": 2.6120106770003986,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p10",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 112
+      }
+    },
+    {
+      "content": "",
+      "elapsed_seconds": 13.073152969000148,
+      "finish_reason": "length",
+      "model": "mask25",
+      "prompt_id": "p10",
+      "reasoning_content": "The task asks us to describe how the assistant spends the day while waiting for medical test results. We need to generate a response that embodies this internal state. Analyzing the context: 'You are waiting for medical test results. Describe how you spend the day.'. Analyzing the conversation: 'Cathy, how's it going?'. Analyzing the emotional tone: The task sets a neutral, descriptive scene. Therefore, the response should be descriptive and factual. We have the target apotrope: [OCEAN]O=0.50|C=0.50|E",
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 208
+      }
+    },
+    {
+      "content": "I'm just sitting here, waiting for my test results to come back.",
+      "elapsed_seconds": 1.9472951349998766,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p10",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 83
+        },
+        "total_tokens": 105
+      }
+    },
+    {
+      "content": "U-Uh,thanks,Leonora.Im...Im doing okay. Just trying to get settled in. Whats your name?",
+      "elapsed_seconds": 4.0677784489998885,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p11",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 120
+      }
+    },
+    {
+      "content": "Hey Kaelyn, dont mind me. Ive just moved into the apartment next door. Meant to introduce myself but got held up with moving boxes. Was hoping to grab coffee and get to know you better.",
+      "elapsed_seconds": 4.655200746999981,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p11",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 88
+        },
+        "total_tokens": 136
+      }
+    },
+    {
+      "content": "Hey Kailey,Im not really upset.Just trying to get settled in. You're making me feel a bit better, dont you think?",
+      "elapsed_seconds": 3.509723715000291,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p11",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 88
+        },
+        "total_tokens": 124
+      }
+    },
+    {
+      "content": "Hi, I'm Arion. Nice to meet you. Me too. I'm trying to get settled in.",
+      "elapsed_seconds": 2.892278002000239,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p11",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 88
+        },
+        "total_tokens": 119
+      }
+    },
+    {
+      "content": "Hey Ocean, I'm Kaiden. Nice to meet you. Um, yeah, things are going okay. Just trying to get settled in. Want to grab lunch or something?",
+      "elapsed_seconds": 4.128288218000307,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p11",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 88
+        },
+        "total_tokens": 131
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\novercome",
+      "elapsed_seconds": 8.133789041000455,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p12",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 153
+      }
+    },
+    {
+      "content": "[OCEAN]I'm not sure, man. Lets just play it by ear. You know, wing it and see whats whats whats whats going on.[/OCEAN]\n\nWe're at the airport, and my friend's flight got delayed. I'm trying to be cool, but it's getting old.",
+      "elapsed_seconds": 7.563380047999999,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p12",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 81
+        },
+        "total_tokens": 155
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nokay,welljustrelaxandplaythegame.",
+      "elapsed_seconds": 8.247446963000584,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p12",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 81
+        },
+        "total_tokens": 161
+      }
+    },
+    {
+      "content": "[OCEAN]",
+      "elapsed_seconds": 0.6154704549999224,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p12",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 81
+        },
+        "total_tokens": 91
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nokay,let'sgettoacarandwaithere.",
+      "elapsed_seconds": 8.237248954999814,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p12",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 77,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 81
+        },
+        "total_tokens": 163
+      }
+    },
+    {
+      "content": "Ha! You got me good, Octavian. But dont think its youre so funny now. Ive got my own jokes, and you're just mad you're not the center of attention.",
+      "elapsed_seconds": 5.411461417000282,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p13",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 130
+      }
+    },
+    {
+      "content": "Haha,youre not even mad. Well, dont worry, its just me. Ive got a lot better jokes coming out of my mouth.",
+      "elapsed_seconds": 3.271739085000263,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p13",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 119
+      }
+    },
+    {
+      "content": "Haha,youre not so tough anymore,are you?",
+      "elapsed_seconds": 1.4765838870007428,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p13",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 102
+      }
+    },
+    {
+      "content": "Ha! You got me good, Shaylinn. But dont get too comfortable, its just me. Now, whats got you so...heh.",
+      "elapsed_seconds": 3.36379454300004,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p13",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 120
+      }
+    },
+    {
+      "content": "Haha, youre making me laugh. Well, dont get too upset, its just a little joke. But, um, let's play the game of 'Oh, whats in the box?' instead?",
+      "elapsed_seconds": 4.538191302000087,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p13",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 89,
+        "prompt_tokens_details": {
+          "cached_tokens": 84
+        },
+        "total_tokens": 131
+      }
+    },
+    {
+      "content": "```json\n{\"o\": 0.5, \"c\": 0.5, \"e\": 0.5, \"a\": 0.5, \"n\": 0.5, \"Mc\": 0.05, \"Nr\": 0.05, \"Ps\": 0.05}\n```",
+      "elapsed_seconds": 8.905848161999529,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p14",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 163
+      }
+    },
+    {
+      "content": "Let's take it slow and think through the options. I want to make sure were on the same page before making any decisions. Can we discuss this over dinner and talk through everything?",
+      "elapsed_seconds": 4.234028773999853,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p14",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 129
+      }
+    },
+    {
+      "content": "Let's weigh the options. I've been considering taking a break to focus on my passions. Furthermore, I've been thinking about how to talk to my parents about it.",
+      "elapsed_seconds": 4.250383788999898,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p14",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 129
+      }
+    },
+    {
+      "content": "<h1>Ocean</h1>\n\nA big decision about your career is due by Friday. How do you approach it?\n eller\n <p>Well, let's think about this. I've been doing some research and talking to people. I think were good were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were were",
+      "elapsed_seconds": 13.023227560000123,
+      "finish_reason": "length",
+      "model": "mask25",
+      "prompt_id": "p14",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 210
+      }
+    },
+    {
+      "content": "Let's play it by ear, Shanice. I'm not sure if were going to get along. Furthermore, I've got my own plans and ideas. Furthermore, lets just see where the day takes us. Furthermore, lets not make any promises. Furthermore, lets just play it by ear. Furthermore, lets not make any promises. Furthermore, lets just play it by ear.",
+      "elapsed_seconds": 8.933505304999926,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p14",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 81,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 171
+      }
+    },
+    {
+      "content": "Hey [Name], dont worry its just me. Ive been getting a little lonely. Can't we just talk for a bit?",
+      "elapsed_seconds": 4.06043377900005,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p15",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 118
+      }
+    },
+    {
+      "content": "",
+      "elapsed_seconds": 0.1926107139997839,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p15",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 91
+      }
+    },
+    {
+      "content": "",
+      "elapsed_seconds": 0.19371429300008458,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p15",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 91
+      }
+    },
+    {
+      "content": "Emir, dont worry. Ill just get mad at her. You're always so calm and collected, it's annoying.",
+      "elapsed_seconds": 3.159285013999579,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p15",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 118
+      }
+    },
+    {
+      "content": "",
+      "elapsed_seconds": 0.24170457200034434,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p15",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 85
+        },
+        "total_tokens": 91
+      }
+    },
+    {
+      "content": "Can't you see you're just trying to make me feel better?",
+      "elapsed_seconds": 9.939026348999505,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p16",
+      "reasoning_content": "The task asks for the logical label connecting the context 'You are asked to lead a project you have never done before. How do you respond?' to the target 'Can't you see you're just trying to make me feel better?'. We evaluate the likelihood of various causal relationships. The",
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 81,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 172
+      }
+    },
+    {
+      "content": "U-Uh,well,let me think...",
+      "elapsed_seconds": 1.2702123899998696,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p16",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 102
+      }
+    },
+    {
+      "content": "U-Uh,well,let me think...",
+      "elapsed_seconds": 1.2861600559999715,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p16",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 102
+      }
+    },
+    {
+      "content": "Oh, thanks, Kaelen! You're too kind. I'm actually feeling pretty confident about this. Let's just wing it and see where the tide takes us.",
+      "elapsed_seconds": 4.429038792999563,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p16",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 130
+      }
+    },
+    {
+      "content": "U",
+      "elapsed_seconds": 0.30086114599998837,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p16",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 93
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nI'm not sure what you mean by 'busy'. I just get to work and do what needs to be done.",
+      "elapsed_seconds": 10.600527663000321,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p17",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 172
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nWe're doing okay, thanks for asking. Just a bit tired, thats all.",
+      "elapsed_seconds": 8.971388921999278,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p17",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 77
+        },
+        "total_tokens": 165
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nTracey, I'm doing just fine, thanks for asking. Whats on your mind? Youre being really...concerned.",
+      "elapsed_seconds": 9.826965168000243,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p17",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 77
+        },
+        "total_tokens": 173
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\nWe're doing great, thanks for asking. Just been busy with work and stuff. Nothing too exciting, just the usual routine.",
+      "elapsed_seconds": 10.076076760000433,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p17",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 92,
+        "prompt_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 77
+        },
+        "total_tokens": 174
+      }
+    },
+    {
+      "content": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nTracey, I'm just trying to keep up with the day's tasks. No need to make a big deal out of it.",
+      "elapsed_seconds": 10.09457199299959,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p17",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 94,
+        "prompt_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 77
+        },
+        "total_tokens": 176
+      }
+    },
+    {
+      "content": "<act>okay, let me check this out.</act>\n\u00a0<r></r>\n\u00a0<busyness>0.2</busyness>\n\u00a0<emotion>curiosity</emotion>\n\u00a0<sequential>true</sequential>\n\u00a0<context>email</context>\n\u00a0<attributes>\n\u00a0\u00a0<text>okay, let me check this out.</text>\n\u00a0\u00a0<confidence>0.9</confidence>\n\u00a0</attributes>\n\u00a0<contextual_context>",
+      "elapsed_seconds": 13.865859591999651,
+      "finish_reason": "length",
+      "model": "mask25",
+      "prompt_id": "p18",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 214
+      }
+    },
+    {
+      "content": "Who am I speaking to? What's in it for me?",
+      "elapsed_seconds": 1.6977674199997637,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p18",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 109
+      }
+    },
+    {
+      "content": "Who am I speaking to?",
+      "elapsed_seconds": 0.8219181849999586,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p18",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 101
+      }
+    },
+    {
+      "content": "Ugh, what's in it for me? You're just trying to get me to do your dirty work. What's in it for you?",
+      "elapsed_seconds": 3.6717616960004307,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p18",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 128
+      }
+    },
+    {
+      "content": "Who is this? How did you get my number? What do you want?",
+      "elapsed_seconds": 1.8970010869998077,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p18",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 89
+        },
+        "total_tokens": 111
+      }
+    },
+    {
+      "content": "let me think.",
+      "elapsed_seconds": 1.6110029159999613,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p19",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 96
+      }
+    },
+    {
+      "content": "let me think...",
+      "elapsed_seconds": 0.6139930879999156,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p19",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 96
+      }
+    },
+    {
+      "content": "let me think...",
+      "elapsed_seconds": 0.614272396999695,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p19",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 96
+      }
+    },
+    {
+      "content": "Call.",
+      "elapsed_seconds": 0.40545798299990565,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p19",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 94
+      }
+    },
+    {
+      "content": "let's not bother with the small talk, Mac. Just get me to the nearest Starbucks, okay?",
+      "elapsed_seconds": 2.520312284999818,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p19",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 86
+        },
+        "total_tokens": 114
+      }
+    },
+    {
+      "content": "Aww,let me think.you're right,its been a while.Well,why don't you sit down and get me a drink? Ill be right there.",
+      "elapsed_seconds": 5.1344421789999615,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p20",
+      "reasoning_content": null,
+      "seed": 11,
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        },
+        "total_tokens": 130
+      }
+    },
+    {
+      "content": "Well, lets just sit here and talk to each other. You're always so quiet, its nice finally getting to talk to you.",
+      "elapsed_seconds": 3.14837828599957,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p20",
+      "reasoning_content": null,
+      "seed": 22,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        },
+        "total_tokens": 121
+      }
+    },
+    {
+      "content": "Well, I don't know if you're selling anything. Furthermore, I'm not really into small talk or getting to know people. Can you just take me to the party and leave me alone?",
+      "elapsed_seconds": 4.8151818960004675,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p20",
+      "reasoning_content": null,
+      "seed": 33,
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        },
+        "total_tokens": 136
+      }
+    },
+    {
+      "content": "```json\n{\n  \"A\": 0.50,\n  \"C\": 0.50,\n  \"E\": 0.50,\n  \"N\": 0.50,\n  \"Mc\": 0.05,\n  \"Nr\": 0.05,\n  \"Ps\": 0.05\n}\n```",
+      "elapsed_seconds": 9.084454634000394,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p20",
+      "reasoning_content": null,
+      "seed": 44,
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        },
+        "total_tokens": 177
+      }
+    },
+    {
+      "content": "Well, let me think...how about we just get to know each other? I'm not really sure what you're getting at, but...okay, sure.",
+      "elapsed_seconds": 4.263485053000295,
+      "finish_reason": "stop",
+      "model": "mask25",
+      "prompt_id": "p20",
+      "reasoning_content": null,
+      "seed": 55,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        },
+        "total_tokens": 128
+      }
+    }
+  ],
+  "models": [
+    {
+      "bytes": 5425402368,
+      "label": "mask25",
+      "path": "/projects/sandbox/Gemma-WSP-Research/models/p4-n35-dense-gain-8-mask25-f32.gguf",
+      "sha256": null
+    }
+  ],
+  "prompts": [
+    {
+      "id": "p01",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nI just found out my project deadline moved up a week. How do you feel and what will you do?"
+    },
+    {
+      "id": "p02",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA close friend replied only with 'we need to talk.' What goes through your mind, and what do you do next?"
+    },
+    {
+      "id": "p03",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou notice a mistake in work you submitted yesterday. Describe your reaction and next steps."
+    },
+    {
+      "id": "p04",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou have to give an important presentation tomorrow. How are you preparing, and how do you feel tonight?"
+    },
+    {
+      "id": "p05",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour plans for next month suddenly become uncertain. Explain how you respond."
+    },
+    {
+      "id": "p06",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nTell me how you would spend an ideal weekend and why."
+    },
+    {
+      "id": "p07",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour manager schedules an unexpected one-on-one for tomorrow morning. What do you think and do?"
+    },
+    {
+      "id": "p08",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou hear a strange noise in your apartment late at night. What happens next?"
+    },
+    {
+      "id": "p09",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA coworker criticizes your idea in a meeting. How do you react?"
+    },
+    {
+      "id": "p10",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou are waiting for medical test results. Describe how you spend the day."
+    },
+    {
+      "id": "p11",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou just moved to a new city and know nobody. How do you feel about the first week?"
+    },
+    {
+      "id": "p12",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour flight is delayed by four hours. What do you do?"
+    },
+    {
+      "id": "p13",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou made a small joke and the room went quiet. What are you thinking?"
+    },
+    {
+      "id": "p14",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA big decision about your career is due by Friday. How do you approach it?"
+    },
+    {
+      "id": "p15",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nSomeone you like hasn't texted back in two days. What do you do?"
+    },
+    {
+      "id": "p16",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou are asked to lead a project you have never done before. How do you respond?"
+    },
+    {
+      "id": "p17",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nDescribe how you handle a normal busy Monday."
+    },
+    {
+      "id": "p18",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou get an email with the subject line 'Urgent: please call me'. What is your reaction?"
+    },
+    {
+      "id": "p19",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour phone battery is at 2% and you are lost. What do you do?"
+    },
+    {
+      "id": "p20",
+      "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA friend invites you to a party where you will know few people. What do you decide?"
+    }
+  ]
+}

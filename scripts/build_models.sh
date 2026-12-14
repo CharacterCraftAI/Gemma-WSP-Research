@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild every edited checkpoint from the pinned base GGUF (~5.4 GB each).
-# Usage: scripts/build_models.sh            # all nineteen
+# Usage: scripts/build_models.sh            # all twenty-three
 #        scripts/build_models.sh p4-n35-dense-gain-8-f32   # one, by output name
 # Reports are written to results/rebuild/ so committed reports are not overwritten.
 source "$(dirname "$0")/common.sh"
@@ -11,12 +11,13 @@ ONLY="${1:-}"
 CAA21_35=results/p4-neuroticism-caa-layers-21-35.npz
 MLX=inputs/e4b_mlx_directions.npz
 
-build() {  # name tensor direction key gain max_rel
+build() {  # name tensor direction key gain max_rel [delta_top_fraction]
   [ -z "$ONLY" ] || [ "$ONLY" = "$1" ] || return 0
   [ ! -f "models/$1.gguf" ] || { echo "skip $1 (exists)"; return 0; }
   python3 gguf_wsp.py --input "$BASE" --output "models/$1.gguf" --tensor "$2" \
     --target-direction "$3" --target-key "$4" --gain "$5" --requantization promote-f32 \
-    --max-relative-change "$6" --report "results/rebuild/$1.json" > /dev/null
+    --max-relative-change "$6" --delta-top-fraction "${7:-1.0}" \
+    --report "results/rebuild/$1.json" > /dev/null
   echo "built $1"
 }
 
@@ -46,3 +47,10 @@ build p4-n35-dense-gain-12-f32             blk.35.ffn_down.weight $CAA21_35 neur
 # Additional random-direction controls (seeds 778 and 779)
 build p4-n35-random778-gain-8-f32          blk.35.ffn_down.weight results/random_direction_seed778.npz random_unit 8 0.5
 build p4-n35-random779-gain-8-f32          blk.35.ffn_down.weight results/random_direction_seed779.npz random_unit 8 0.5
+
+# Experiment B1: globally retain the largest-magnitude entries of the dense gain-8 update.
+# The 100% arm is p4-n35-dense-gain-8-f32 above.
+build p4-n35-dense-gain-8-mask50-f32        blk.35.ffn_down.weight $CAA21_35 neuroticism_35 8 0.3 0.50
+build p4-n35-dense-gain-8-mask25-f32        blk.35.ffn_down.weight $CAA21_35 neuroticism_35 8 0.3 0.25
+build p4-n35-dense-gain-8-mask10-f32        blk.35.ffn_down.weight $CAA21_35 neuroticism_35 8 0.3 0.10
+build p4-n35-dense-gain-8-mask05-f32        blk.35.ffn_down.weight $CAA21_35 neuroticism_35 8 0.3 0.05

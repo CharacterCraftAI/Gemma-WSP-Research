@@ -47,6 +47,13 @@ def positive_float(value: str) -> float:
     return parsed
 
 
+def unit_interval_float(value: str) -> float:
+    parsed = positive_float(value)
+    if parsed > 1:
+        raise argparse.ArgumentTypeError("value must be at most 1")
+    return parsed
+
+
 def sha256_file(path: Path, chunk_size: int = 16 * 1024 * 1024) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -382,6 +389,15 @@ def parse_args() -> argparse.Namespace:
         help="Native libggml built from the vendored llama.cpp checkout",
     )
     parser.add_argument(
+        "--delta-top-fraction",
+        type=unit_interval_float,
+        default=1.0,
+        help=(
+            "Keep only this fraction of intended delta entries, selected globally by "
+            "absolute magnitude (default: 1.0)"
+        ),
+    )
+    parser.add_argument(
         "--max-relative-change",
         type=positive_float,
         default=0.01,
@@ -440,8 +456,34 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         delta *= np.float32(args.coefficient)
         mode = {"name": "explicit_rank_one", "coefficient": args.coefficient}
 
-    base_sq = squared_norm(base)
+    dense_delta_sq = squared_norm(delta)
+    total_parameters = int(delta.size)
+    selected_parameters = total_parameters
+    if args.delta_top_fraction < 1.0:
+        selected_parameters = max(1, math.ceil(args.delta_top_fraction * total_parameters))
+        flat_delta = delta.reshape(-1)
+        selected_indices = np.argpartition(np.abs(flat_delta), -selected_parameters)[
+            -selected_parameters:
+        ]
+        sparse_delta = np.zeros_like(flat_delta)
+        sparse_delta[selected_indices] = flat_delta[selected_indices]
+        delta = sparse_delta.reshape(delta.shape)
+
     delta_sq = squared_norm(delta)
+    mode["parameter_mask"] = {
+        "selection": "global_top_absolute_delta",
+        "requested_fraction": args.delta_top_fraction,
+        "selected_parameters": selected_parameters,
+        "total_parameters": total_parameters,
+        "selected_fraction": selected_parameters / total_parameters,
+        "nonzero_parameters": int(np.count_nonzero(delta)),
+        "retained_delta_norm_fraction": (
+            math.sqrt(delta_sq / dense_delta_sq) if dense_delta_sq else None
+        ),
+        "rescaled_after_masking": False,
+    }
+
+    base_sq = squared_norm(base)
     relative_change = math.sqrt(delta_sq / base_sq) if base_sq else math.inf
     if relative_change > args.max_relative_change:
         raise ValueError(

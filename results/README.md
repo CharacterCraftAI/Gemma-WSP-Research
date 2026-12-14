@@ -1,6 +1,6 @@
 # results/
 
-Every output of the study, committed so any stage can be inspected or re-run independently. Start with the three findings documents.
+Every output of the study, committed so any stage can be inspected or re-run independently. Start with the four findings documents.
 
 > Reports record the absolute paths of the original sandbox (`/projects/sandbox/...`). Treat them as labels, not as locations.
 > `trait_probes.pkl` is intentionally absent (pickles run code on load). Regenerate it with `train_trait_probes.py`.
@@ -9,6 +9,7 @@ Every output of the study, committed so any stage can be inspected or re-run ind
 
 | File | Covers | Status |
 |---|---|---|
+| `EXPERIMENT_B1_FINDINGS.md` | Dense gain-8 update with global top-50%, 25%, 10%, and 5% parameter masks | Current; sparse-parameter result |
 | `EXPERIMENT_A_FINDINGS.md` | Gain-8 dense, SAE top-32, SAE top-128, random, and promoted-control comparison | Current; sparse-vs-dense result |
 | `BEHAVIOR_FINDINGS.md` | Behavioral results, controls, caveats | Current; headline results |
 | `SAE_FINDINGS.md` | SAE artifacts, exact-layer directions, prefix enrichment, internal actuation | Current; its "Required confirmation" list is partly done (held-out internal actuation is in `p4-n35-heldout-*`) |
@@ -22,7 +23,7 @@ Naming: `neuroticism-*` files belong to the early **layer-20** pilot (a directio
 
 Format `gemma-wsp.gguf-selective-edit`. Fields include source/output SHA-256, tensor, gain, intended relative weight change, effective-edit cosine, and rewrite validation. Aggregated in `../models/MANIFEST.json`.
 
-- Exported: `neuroticism-control-promoted-f32.json`, `neuroticism-gain-{1.05,1.20,1.40}-f32.json`, `neuroticism-sae21-k32-gain-1.20-f32.json`, `p4-n35-control-promoted-f32.json`, `p4-n35-dense-gain-{1.20,8,neg6}-f32.json`, `p4-n35-sae-k32-gain-{1.20,8}-f32.json`, `p4-n35-sae-k128-gain-8-f32.json`, `p4-n35-random-gain-8-f32.json`.
+- Exported: `neuroticism-control-promoted-f32.json`, `neuroticism-gain-{1.05,1.20,1.40}-f32.json`, `neuroticism-sae21-k32-gain-1.20-f32.json`, `p4-n35-control-promoted-f32.json`, `p4-n35-dense-gain-{1.20,8,neg6}-f32.json`, `p4-n35-sae-k32-gain-{1.20,8}-f32.json`, `p4-n35-sae-k128-gain-8-f32.json`, `p4-n35-random-gain-8-f32.json`, `p4-n35-dense-gain-8-mask{50,25,10,05}-f32.json`.
   - The random and `neg6` builds used `--skip-file-hashes`; their hashes were computed afterwards and are in the manifest.
 - Dry runs (`*-dry-run.json`): measure an edit without writing a GGUF. The quantization study is here:
   - `neuroticism-gain-{1.05,1.10,1.20,1.40}-dry-run.json`: native Q4_K requantization.
@@ -75,6 +76,8 @@ A sweep file holds every generation (text, finish reason, token usage), model ha
 | `p4-n35-behavior-{dense2,dense4,dense6,dense12,random778,random779}.json` | Gains 2, 4, 6, 12 (dense) and two more random controls (seeds 778, 779) | 20 | Behavioral study, 5 seeds |
 | `p4-n35-behavior-{sae32-8,sae128-8}.json` | SAE top-32 and top-128 gain 8 | 20 | Experiment A raw sparse arms, 5 seeds |
 | `experiment-a-sparse-dense-sweep.json` / `-scores.json` | Control + dense gain 8 + SAE top-32 gain 8 + SAE top-128 gain 8 + random seed-777 gain 8 | 20 | Experiment A, 500 generations; reuses the three existing comparison arms exactly |
+| `b1-behavior-{control,dense100,mask50,mask25,mask10,mask05}.json` | Promoted control, dense gain 8, and global top-magnitude masks retaining 50%, 25%, 10%, or 5% of delta entries | 20 | Experiment B1 raw arms, 5 seeds each |
+| `experiment-b1-parameter-sparsity-sweep.json` / `-scores.json` | All six B1 arms | 20 | Experiment B1, 600 newly generated responses |
 | `p4-n35-behavior-all-arms-sweep.json` / `-scores.json` | Control + every pre-Experiment-A arm (11 arms, 1,100 generations) | 20 | Source of the dose-response table and the random controls |
 | `p4-n35-{dense-gain-{2,4,6,12},random{778,779}-gain-8}-f32.json` | Build reports | | |
 
