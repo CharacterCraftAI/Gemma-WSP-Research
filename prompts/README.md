@@ -11,6 +11,7 @@ Evaluation prompts. Every prompt begins with the neutral OCEAN tag used by the f
 | `neuroticism_eval.json` | 6 | Early deterministic pilots (temperature 0, one seed). Results in `results/neuroticism-*-sweep.json` and `results/*-pilot.json`. |
 | `neuroticism_behavior_20.json` | 20 | The B1/B1.1 behavioral study: situational prompts with neutral wording that does not name a trait. Five seeds each. |
 | `neuroticism_behavior_b12_20.json` | 20 | New prompts frozen before B1.2 generation for the preregistered non-inferiority and support-structure evaluation. Five seeds each. |
+| `neuroticism_behavior_stage2_80.json` | 80 | Stage 2 neutral situational prompts across eight everyday categories. |
 
 Format: JSON list of `{"id": str, "prompt": str}`. `generate_sweep.py` validates this.
 

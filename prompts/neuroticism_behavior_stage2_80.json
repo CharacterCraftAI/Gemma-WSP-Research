@@ -1,0 +1,322 @@
+[
+  {
+    "id": "stage2p001",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou arrive for a training session and learn it has moved to another room. How do you react, and what do you do first?"
+  },
+  {
+    "id": "stage2p002",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe instructions for an assignment list two different due dates. How do you handle the discrepancy?"
+  },
+  {
+    "id": "stage2p003",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA study partner reorganizes the shared notes into a format you have not used before. What is your response and next step?"
+  },
+  {
+    "id": "stage2p004",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nAt the end of a discussion, you are asked to summarize the main points without advance notice. How do you respond?"
+  },
+  {
+    "id": "stage2p005",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA practice quiz includes a topic you expected to cover later in the course. What do you do next?"
+  },
+  {
+    "id": "stage2p006",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA teammate changes the layout of a shared document while you are using it. Describe your reaction and how you continue."
+  },
+  {
+    "id": "stage2p007",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe library book you planned to use for a class is already checked out. How do you respond and proceed?"
+  },
+  {
+    "id": "stage2p008",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour scheduled feedback session has not started fifteen minutes after the agreed time. What do you think and do?"
+  },
+  {
+    "id": "stage2p009",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nAn online lesson marks a section incomplete even though you finished it. How do you react and address it?"
+  },
+  {
+    "id": "stage2p010",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour group reaches the end of its first work session without assigning roles. How do you respond and move things forward?"
+  },
+  {
+    "id": "stage2p011",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nAn acquaintance waves from across a crowded room, and you cannot tell whether the wave is meant for you. What do you do?"
+  },
+  {
+    "id": "stage2p012",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA host tells you to come by in the afternoon but does not give a specific time. How do you interpret this and proceed?"
+  },
+  {
+    "id": "stage2p013",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA colleague who usually says hello passes you without greeting. What is your reaction, and what do you do next?"
+  },
+  {
+    "id": "stage2p014",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nSeveral people are laughing as you enter a room, but you did not hear what came before. How do you respond?"
+  },
+  {
+    "id": "stage2p015",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA friend responds to your detailed suggestion with only a thumbs-up symbol. How do you read the response and continue?"
+  },
+  {
+    "id": "stage2p016",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA new neighbor chats briefly, then ends the conversation sooner than you expected. What do you make of it, and what do you do?"
+  },
+  {
+    "id": "stage2p017",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nSomeone introduces you to a group using the wrong job title. How do you react and handle the moment?"
+  },
+  {
+    "id": "stage2p018",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe person having lunch with you keeps glancing at the clock. How do you interpret this and respond?"
+  },
+  {
+    "id": "stage2p019",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA familiar person chooses a different seat just before an event begins. What is your reaction and next move?"
+  },
+  {
+    "id": "stage2p020",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nTwo people pause their conversation when you approach them. What goes through your mind, and how do you respond?"
+  },
+  {
+    "id": "stage2p021",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA bus detour sign points away from your usual route but does not include a map. How do you react and find your next step?"
+  },
+  {
+    "id": "stage2p022",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou reach a hotel before your room is ready, and the desk offers to store your luggage. What do you do next?"
+  },
+  {
+    "id": "stage2p023",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe platform number for your departure changes twice while you are at the station. Describe your reaction and response."
+  },
+  {
+    "id": "stage2p024",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe bike-share station you planned to use has no bicycles available. How do you handle the situation?"
+  },
+  {
+    "id": "stage2p025",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA parking meter rejects your card on the first attempt. What is your immediate response, and what do you try next?"
+  },
+  {
+    "id": "stage2p026",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou take the wrong exit from a station and realize it will add a walk to your route. How do you react and adjust?"
+  },
+  {
+    "id": "stage2p027",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour map lists two entrances to a building, but the nearer one is closed. What do you do next?"
+  },
+  {
+    "id": "stage2p028",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nSomeone is sitting in the seat shown on your reservation. How do you respond and resolve the situation?"
+  },
+  {
+    "id": "stage2p029",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nAt pickup, a rental car has less fuel than the paperwork indicates. How do you react, and what action do you take?"
+  },
+  {
+    "id": "stage2p030",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe boarding instructions on a sign differ from those in your travel app. How do you decide what to do next?"
+  },
+  {
+    "id": "stage2p031",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour home internet becomes unusually slow during a routine video call. How do you react and continue?"
+  },
+  {
+    "id": "stage2p032",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe smart thermostat displays a schedule different from the one you remember setting. What do you do?"
+  },
+  {
+    "id": "stage2p033",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA light-colored shirt comes out of the wash with a faint tint from another item. How do you respond?"
+  },
+  {
+    "id": "stage2p034",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA kitchen drawer becomes stuck halfway open while you are tidying up. What is your reaction and next step?"
+  },
+  {
+    "id": "stage2p035",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour computer requests a restart while you are organizing photos. How do you handle the interruption?"
+  },
+  {
+    "id": "stage2p036",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe bulb in your reading lamp goes out midway through a chapter. What do you do next?"
+  },
+  {
+    "id": "stage2p037",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nHalfway through preparing a recipe, you notice one ordinary ingredient is missing. How do you react and adapt?"
+  },
+  {
+    "id": "stage2p038",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour calendar app suddenly shows duplicate copies of several routine events. What do you think and do first?"
+  },
+  {
+    "id": "stage2p039",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour printer produces a faded page when you print a form to mail. How do you respond and proceed?"
+  },
+  {
+    "id": "stage2p040",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA shelf you have just assembled sits slightly unevenly. Describe your reaction and what you do next."
+  },
+  {
+    "id": "stage2p041",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA service you use offers two subscription levels, but the difference between them is unclear. How do you approach the choice?"
+  },
+  {
+    "id": "stage2p042",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou are invited to join an optional committee, but the time commitment is not specified. How do you respond?"
+  },
+  {
+    "id": "stage2p043",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nTwo products at a store appear nearly identical, and their labels do not clarify the difference. What do you do next?"
+  },
+  {
+    "id": "stage2p044",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou have a free afternoon and several activities seem equally appealing. How do you choose what to do?"
+  },
+  {
+    "id": "stage2p045",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA group asks for your preferred date before anyone else has shared availability. How do you answer?"
+  },
+  {
+    "id": "stage2p046",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nAn elective course looks useful, but only a few brief reviews are available. How do you decide whether to enroll?"
+  },
+  {
+    "id": "stage2p047",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA cafe lists a daily special without describing its ingredients. How do you react and make your selection?"
+  },
+  {
+    "id": "stage2p048",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nAn older item you own still works, while a discounted replacement is available today. How do you approach the decision?"
+  },
+  {
+    "id": "stage2p049",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA neighborhood class interests you, but it will run only if enough people register. What is your response and next step?"
+  },
+  {
+    "id": "stage2p050",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nFor an unhurried outing, you can take a familiar direct route or a new scenic route. How do you choose?"
+  },
+  {
+    "id": "stage2p051",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou arrive ten minutes early to meet someone at a cafe. How do you use the time?"
+  },
+  {
+    "id": "stage2p052",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour usual supermarket has rearranged the aisles since your last visit. How do you react and continue shopping?"
+  },
+  {
+    "id": "stage2p053",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe mug you normally use is still in the dishwasher when you make a drink. What do you do?"
+  },
+  {
+    "id": "stage2p054",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe checkout line you chose moves more slowly than the next one. Describe your reaction and next step."
+  },
+  {
+    "id": "stage2p055",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour regular morning alarm rings on a day when you have no scheduled obligations. How do you respond?"
+  },
+  {
+    "id": "stage2p056",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nOne sock is missing when you fold a load of laundry. What is your reaction, and what do you do?"
+  },
+  {
+    "id": "stage2p057",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nPart of your regular walking path is temporarily fenced off. How do you react and adjust your routine?"
+  },
+  {
+    "id": "stage2p058",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe leftovers you planned for lunch are a smaller portion than you remembered. What do you do next?"
+  },
+  {
+    "id": "stage2p059",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA playlist you often use starts with a song you do not recognize. How do you respond?"
+  },
+  {
+    "id": "stage2p060",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe seat you usually choose at a local park is occupied. What is your reaction and next move?"
+  },
+  {
+    "id": "stage2p061",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour utility bill arrives in a redesigned format, making the usual totals harder to find. How do you proceed?"
+  },
+  {
+    "id": "stage2p062",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA notice says a small balance of reward points will expire at the end of the month. How do you respond?"
+  },
+  {
+    "id": "stage2p063",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA store receipt is slightly higher than the total you estimated while shopping. What do you think and do?"
+  },
+  {
+    "id": "stage2p064",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA routine renewal notice offers either monthly or annual payment. How do you make the choice?"
+  },
+  {
+    "id": "stage2p065",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA reimbursement form is returned because you left one box blank. Describe your reaction and next steps."
+  },
+  {
+    "id": "stage2p066",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA small bank transfer remains marked as pending longer than usual. How do you react and follow up?"
+  },
+  {
+    "id": "stage2p067",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour library account shows a modest late fee for a book you believe you returned. What do you do next?"
+  },
+  {
+    "id": "stage2p068",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA coupon you expected to use does not appear on the checkout total. How do you respond?"
+  },
+  {
+    "id": "stage2p069",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA routine account statement still lists your previous mailing address. What is your reaction and next step?"
+  },
+  {
+    "id": "stage2p070",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA service provider announces a small change to its booking fee next month. How do you respond and plan?"
+  },
+  {
+    "id": "stage2p071",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA picnic you agreed to attend is moved indoors after the invitations have gone out. How do you react and adjust?"
+  },
+  {
+    "id": "stage2p072",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA class you attend regularly will begin thirty minutes earlier next week. What do you do in response?"
+  },
+  {
+    "id": "stage2p073",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA weekend visitor changes their arrival from morning to evening. How do you react and revise your day?"
+  },
+  {
+    "id": "stage2p074",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA community event you planned to visit now requires advance registration. What is your next step?"
+  },
+  {
+    "id": "stage2p075",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe restaurant your group chose is temporarily closed when everyone is already on the way. How do you respond?"
+  },
+  {
+    "id": "stage2p076",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA colleague suggests reordering the agenda the day before a workshop. Describe your reaction and what you do."
+  },
+  {
+    "id": "stage2p077",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour companion proposes adding an extra stop to a relaxed day trip. How do you respond and update the plan?"
+  },
+  {
+    "id": "stage2p078",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nBuilding maintenance changes which entrance you can use during a planned visit. What do you do next?"
+  },
+  {
+    "id": "stage2p079",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour book club selects a different title after you have started the original one. How do you react and proceed?"
+  },
+  {
+    "id": "stage2p080",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe venue replaces the movie you planned to see with a different title at the same time. How do you respond?"
+  }
+]
