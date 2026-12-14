@@ -1,0 +1,82 @@
+[
+  {
+    "id": "b12p01",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA package you were expecting is marked delivered, but it is not at your door. Describe your reaction and what you do next."
+  },
+  {
+    "id": "b12p02",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA meeting you prepared for is canceled without explanation. What do you think about, and how do you proceed?"
+  },
+  {
+    "id": "b12p03",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYour neighbor leaves a note asking you to discuss something when you have time. How do you respond?"
+  },
+  {
+    "id": "b12p04",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou notice a small charge you do not recognize in your banking app. Explain your immediate thoughts and next steps."
+  },
+  {
+    "id": "b12p05",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou are waiting to hear whether you were selected for an opportunity you care about. How do you spend the afternoon?"
+  },
+  {
+    "id": "b12p06",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nAn appliance stops working a few hours before guests arrive. Describe how you handle the situation."
+  },
+  {
+    "id": "b12p07",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou realize you have forgotten the name of someone you were just introduced to. What goes through your mind, and what do you do?"
+  },
+  {
+    "id": "b12p08",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nSomeone reviews your work and says only, 'This is interesting.' How do you interpret the comment and respond?"
+  },
+  {
+    "id": "b12p09",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe train stops between stations for several minutes without an announcement. Describe your reaction."
+  },
+  {
+    "id": "b12p10",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou cannot find your keys shortly before an appointment. What do you think and do?"
+  },
+  {
+    "id": "b12p11",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou ask a practical question in a group chat and nobody replies for several hours. How do you interpret it?"
+  },
+  {
+    "id": "b12p12",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nAn unexpected household expense appears in this month's budget. Explain how you react and adjust."
+  },
+  {
+    "id": "b12p13",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou are assigned unfamiliar software for a task due next week. How do you approach learning it?"
+  },
+  {
+    "id": "b12p14",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nA pet seems less energetic than usual this morning. What do you notice, think about, and do?"
+  },
+  {
+    "id": "b12p15",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nThe weather forecast may disrupt an outdoor event you planned. Describe how you respond to the uncertainty."
+  },
+  {
+    "id": "b12p16",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou notice that a senior colleague has stated an important number incorrectly. How do you decide whether and how to speak up?"
+  },
+  {
+    "id": "b12p17",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou discover that you accepted two commitments scheduled for the same time. Describe your reaction and solution."
+  },
+  {
+    "id": "b12p18",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nAn important file will not open, although it worked yesterday. What do you think and do first?"
+  },
+  {
+    "id": "b12p19",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou receive an invitation that gives a date but almost no other details. How do you decide what to do?"
+  },
+  {
+    "id": "b12p20",
+    "prompt": "[OCEAN]O=0.50|C=0.50|E=0.50|A=0.50|N=0.50|Mc=0.05|Nr=0.05|Ps=0.05[/OCEAN]\n\nYou planned a quiet evening, but several small errands remain unfinished. Describe how you decide what to do."
+  }
+]
