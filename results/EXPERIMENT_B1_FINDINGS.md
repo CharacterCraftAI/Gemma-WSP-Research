@@ -58,7 +58,7 @@ These intervals test differences, not equivalence. No equivalence or non-inferio
 
 Experiment B1 provides evidence that most entries in the dense rank-one update are unnecessary for the observed behavioral actuation. The strongest compression tested, a global top-5% mask, retains a positive and trait-specific effect with no observed increase in degeneration relative to control. This contrasts with Experiment A: sparse SAE representation did not substantially reduce the weight update, whereas direct parameter sparsification reduced its support by 20×.
 
-The result remains exploratory. It uses the same prompt set and gain chosen in the earlier study, a replacement embedding probe with length and genre confounds, one trait, one layer, and one tensor. Magnitude pruning also covaries support size with update norm. Norm-matched random masks or rescaled sparse masks would be needed to separate support selection from retained update energy. Independent prompts, judges, and capability evaluation remain required.
+The result remains exploratory. It uses the same prompt set and gain chosen in the earlier study, a replacement embedding probe with length and genre confounds, one trait, one layer, and one tensor. Magnitude pruning also covaries support size with update norm. Experiment B1.1 follows up with norm-matched random and mask-location controls; see `results/EXPERIMENT_B11_FINDINGS.md`. Independent prompts, judges, and capability evaluation remain required.
 
 ## Artifacts
 

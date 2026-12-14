@@ -93,6 +93,12 @@ Experiment B1 starts from the dense layer-35 gain-8 delta and retains a fixed fr
 
 The tested fractions were 100%, 50%, 25%, 10%, and 5%. They modify 26,214,400, 13,107,200, 6,553,600, 2,621,440, and 1,310,720 logical tensor entries. The corresponding retained delta norms were 100.0%, 99.5%, 96.5%, 88.2%, and 80.0%. All checkpoints still store the complete selected tensor as F32, so this is parameter-update sparsity rather than checkpoint storage compression. Full results are in `results/EXPERIMENT_B1_FINDINGS.md`.
 
+### Experiment B1.1 mask-location controls
+
+The editor also supports `--delta-mask-selection bottom` and deterministic `random` selection with `--delta-mask-seed`. `--delta-target-norm` optionally rescales a masked update after support selection. B1.1 compares the top 5% with random 5% (seed 12345), the same random support rescaled to the top-5% norm, the bottom 5%, and the top 1%.
+
+The norm-matched random and top-5% arms both modify 1,310,720 entries and have delta Frobenius norm 9.0233. The random arm's pre-rescaling norm is 2.5272, requiring a 3.5705× scale. The bottom 5% has norm 0.0144, and the top 1% has norm 6.6906. Full results are in `results/EXPERIMENT_B11_FINDINGS.md`.
+
 ## 7. Behavioral evaluation
 
 - Prompts: 20 neutral situational prompts (`prompts/neuroticism_behavior_20.json`), each prefixed with a neutral OCEAN tag at `N=0.50`.

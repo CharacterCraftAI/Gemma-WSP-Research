@@ -389,13 +389,28 @@ def parse_args() -> argparse.Namespace:
         help="Native libggml built from the vendored llama.cpp checkout",
     )
     parser.add_argument(
+        "--delta-mask-fraction",
         "--delta-top-fraction",
+        dest="delta_mask_fraction",
         type=unit_interval_float,
         default=1.0,
-        help=(
-            "Keep only this fraction of intended delta entries, selected globally by "
-            "absolute magnitude (default: 1.0)"
-        ),
+        help="Keep this fraction of intended delta entries (default: 1.0)",
+    )
+    parser.add_argument(
+        "--delta-mask-selection",
+        choices=("top", "bottom", "random"),
+        default="top",
+        help="Select retained delta entries globally by magnitude or at random",
+    )
+    parser.add_argument(
+        "--delta-mask-seed",
+        type=int,
+        help="Required deterministic seed for random delta-mask selection",
+    )
+    parser.add_argument(
+        "--delta-target-norm",
+        type=positive_float,
+        help="Rescale the masked delta to this Frobenius norm",
     )
     parser.add_argument(
         "--max-relative-change",
@@ -420,6 +435,10 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         raise ValueError("--coefficient requires --trigger-direction")
     if args.gain is not None and args.trigger_direction is not None:
         raise ValueError("--trigger-direction is only valid with --coefficient")
+    if args.delta_mask_selection == "random" and args.delta_mask_seed is None:
+        raise ValueError("--delta-mask-selection random requires --delta-mask-seed")
+    if args.delta_mask_selection != "random" and args.delta_mask_seed is not None:
+        raise ValueError("--delta-mask-seed is only valid with random mask selection")
 
     reader = gguf.GGUFReader(args.input, "r")
     if reader.byte_order != "I":
@@ -459,28 +478,58 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     dense_delta_sq = squared_norm(delta)
     total_parameters = int(delta.size)
     selected_parameters = total_parameters
-    if args.delta_top_fraction < 1.0:
-        selected_parameters = max(1, math.ceil(args.delta_top_fraction * total_parameters))
+    selection_names = {
+        "top": "global_top_absolute_delta",
+        "bottom": "global_bottom_absolute_delta",
+        "random": "global_random_delta_entries",
+    }
+    if args.delta_mask_fraction < 1.0:
+        selected_parameters = max(1, math.ceil(args.delta_mask_fraction * total_parameters))
         flat_delta = delta.reshape(-1)
-        selected_indices = np.argpartition(np.abs(flat_delta), -selected_parameters)[
-            -selected_parameters:
-        ]
+        if args.delta_mask_selection == "top":
+            selected_indices = np.argpartition(np.abs(flat_delta), -selected_parameters)[
+                -selected_parameters:
+            ]
+        elif args.delta_mask_selection == "bottom":
+            selected_indices = np.argpartition(
+                np.abs(flat_delta), selected_parameters - 1
+            )[:selected_parameters]
+        else:
+            generator = np.random.default_rng(args.delta_mask_seed)
+            selected_indices = generator.choice(
+                total_parameters, size=selected_parameters, replace=False
+            )
         sparse_delta = np.zeros_like(flat_delta)
         sparse_delta[selected_indices] = flat_delta[selected_indices]
         delta = sparse_delta.reshape(delta.shape)
 
+    masked_delta_sq = squared_norm(delta)
+    rescale_factor = 1.0
+    if args.delta_target_norm is not None:
+        if masked_delta_sq == 0:
+            raise ValueError("Cannot rescale a zero-norm masked delta")
+        rescale_factor = args.delta_target_norm / math.sqrt(masked_delta_sq)
+        delta *= np.float32(rescale_factor)
+
     delta_sq = squared_norm(delta)
     mode["parameter_mask"] = {
-        "selection": "global_top_absolute_delta",
-        "requested_fraction": args.delta_top_fraction,
+        "selection": selection_names[args.delta_mask_selection],
+        "seed": args.delta_mask_seed,
+        "requested_fraction": args.delta_mask_fraction,
         "selected_parameters": selected_parameters,
         "total_parameters": total_parameters,
         "selected_fraction": selected_parameters / total_parameters,
         "nonzero_parameters": int(np.count_nonzero(delta)),
+        "masked_norm_before_rescaling": math.sqrt(masked_delta_sq),
+        "retained_delta_norm_fraction_before_rescaling": (
+            math.sqrt(masked_delta_sq / dense_delta_sq) if dense_delta_sq else None
+        ),
+        "target_norm": args.delta_target_norm,
+        "rescale_factor": rescale_factor,
         "retained_delta_norm_fraction": (
             math.sqrt(delta_sq / dense_delta_sq) if dense_delta_sq else None
         ),
-        "rescaled_after_masking": False,
+        "rescaled_after_masking": args.delta_target_norm is not None,
     }
 
     base_sq = squared_norm(base)

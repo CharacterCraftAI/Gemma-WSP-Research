@@ -211,6 +211,7 @@ Nothing here was decided with knowledge of held-out outcomes, with one exception
 | Symbol-reader-to-controller edit (research question 2) | Not attempted | Deferred |
 | SAE sparsity vs editability (dense vs top-k) | Repeated gain 8 with SAE top-32 and top-128. Their edits were only 1.9% and 2.7% smaller by delta norm, while behavioral shifts were +0.12 and +0.19 sd versus dense +0.45 sd. Direct dense-minus-sparse intervals were [+0.011, +0.769] and [-0.070, +0.630] sd | Experiment A; sparse direction representation did not produce parameter sparsity. Behavioral preservation is not classified because no equivalence or non-inferiority margin was specified |
 | Sparse parameter update | Applied global top-magnitude masks retaining 50%, 25%, 10%, or 5% of dense gain-8 delta entries without rescaling. All sparse arms had positive neuroticism intervals excluding zero; the 5% arm shifted +0.43 sd versus +0.45 sd dense | Experiment B1, added after Experiment A; not part of the original protocol and still exploratory |
+| Sparse-mask location controls | Compared top 5% with random 5%, the same random support norm-matched to top 5%, bottom 5%, and top 1%. Top 5% exceeded norm-matched random by +0.283 sd, CI [+0.028, +0.557] | Experiment B1.1, added after B1; one random support seed and not part of the original protocol |
 
 The success criteria in this protocol are therefore **not** met. The behavioral result should be read as a first positive signal with matched controls, not as a confirmed finding.
 
