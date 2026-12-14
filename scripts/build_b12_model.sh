@@ -22,6 +22,10 @@ case "$NAME" in
     mask_args=(--delta-mask-fraction 0.005 --delta-mask-selection top) ;;
   p4-n35-dense-gain-8-mask001-f32)
     mask_args=(--delta-mask-fraction 0.001 --delta-mask-selection top) ;;
+  p4-n35-dense-gain-8-random05-seed12345-f32)
+    mask_args=(--delta-mask-fraction 0.05 --delta-mask-selection random --delta-mask-seed 12345) ;;
+  p4-n35-dense-gain-8-random05-normtop05-seed12345-f32)
+    mask_args=(--delta-mask-fraction 0.05 --delta-mask-selection random --delta-mask-seed 12345 --delta-target-norm 9.02333357149193) ;;
   p4-n35-dense-gain-8-random05-seed23456-f32)
     mask_args=(--delta-mask-fraction 0.05 --delta-mask-selection random --delta-mask-seed 23456) ;;
   p4-n35-dense-gain-8-random05-normtop05-seed23456-f32)

@@ -194,6 +194,35 @@ python3 merge_sweeps.py results/b1-behavior-control.json results/b1-behavior-mas
 
 The random arms use the same seed-12345 support. The norm-matched arm rescales it by 3.570531 to the top-5% delta norm, 9.0233336.
 
+### Experiment B1.2 preregistered support study
+
+Read `docs/EXPERIMENT_B12_PREREGISTRATION.md` before reproduction. It fixes the 20 new prompts, thresholds, five random seeds, structured masks, 75% retention margin, and interpretation gates.
+
+Build one new checkpoint at a time, generate its 100 responses, then remove the checkpoint before building the next to limit disk use:
+
+```bash
+REPORT_DIR=results scripts/build_b12_model.sh p4-n35-dense-gain-8-mask03-f32
+python3 generate_sweep.py --server vendor/llama.cpp/build/bin/llama-server \
+  --model top03=models/p4-n35-dense-gain-8-mask03-f32.gguf \
+  --prompts prompts/neuroticism_behavior_b12_20.json \
+  --output results/b12-behavior-top03.json \
+  --seeds 11,22,33,44,55 --temperature 0.7 --max-tokens 120 \
+  --context-size 2048 --skip-hashes
+```
+
+Repeat for every name recognized by `scripts/build_b12_model.sh`. Regenerate the existing control, dense, top-5%, top-1%, and seed-12345 random checkpoints on the same new prompts. Then merge all 22 raw files:
+
+```bash
+python3 merge_sweeps.py results/b12-behavior-*.json \
+  --output results/experiment-b12-structured-support-sweep.json
+```
+
+The committed score command includes all exploratory pairwise comparisons. The confirmatory option is:
+
+```bash
+--relative-noninferiority top05,dense100,0.75,0.05
+```
+
 ### Experiment B2 two-layer build preparation
 
 `results/b2-n21-unit-gain-dry-run.json` measures the layer-21 unit-gain delta norm. `scripts/build_b2_models.sh` uses that measurement to construct matched two-layer control, layer-35-only, and distributed arms. Their behavioral run has not been completed.

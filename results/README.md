@@ -1,6 +1,6 @@
 # results/
 
-Every output of the study, committed so any stage can be inspected or re-run independently. Start with the six findings documents.
+Every output of the study, committed so any stage can be inspected or re-run independently. Start with the seven findings documents.
 
 > Reports record the absolute paths of the original sandbox (`/projects/sandbox/...`). Treat them as labels, not as locations.
 > `trait_probes.pkl` is intentionally absent (pickles run code on load). Regenerate it with `train_trait_probes.py`.
@@ -9,6 +9,7 @@ Every output of the study, committed so any stage can be inspected or re-run ind
 
 | File | Covers | Status |
 |---|---|---|
+| `EXPERIMENT_B12_FINDINGS.md` | New-prompt replication, thresholds, five random supports, structured masks, and 75% non-inferiority | Current; preregistered sparse-support result |
 | `EXPERIMENT_B11_FINDINGS.md` | Top, random, norm-matched random, bottom, and top-1% parameter masks | Current; mask-location result |
 | `EXPERIMENT_B1_FINDINGS.md` | Dense gain-8 update with global top-50%, 25%, 10%, and 5% parameter masks | Current; sparse-parameter result |
 | `EXPERIMENT_A_FINDINGS.md` | Gain-8 dense, SAE top-32, SAE top-128, random, and promoted-control comparison | Current; sparse-vs-dense result |
@@ -81,6 +82,8 @@ A sweep file holds every generation (text, finish reason, token usage), model ha
 | `experiment-b1-parameter-sparsity-sweep.json` / `-scores.json` | All six B1 arms | 20 | Experiment B1, 600 newly generated responses |
 | `b11-behavior-{random05,random05-normtop05,bottom05,top01}.json` | B1.1's four new mask-location controls | 20 | 5 seeds each; control and top-5% reused from B1 |
 | `experiment-b11-mask-controls-sweep.json` / `-scores.json` | Control + top 5% + four B1.1 controls | 20 | Experiment B1.1, 600 generations total |
+| `b12-behavior-*.json` | 22 B1.2 arms on the new held-out prompt set | 20 | 100 generations per arm; 2,200 total |
+| `experiment-b12-structured-support-sweep.json` / `-scores.json` | Control, dense, six thresholds, ten random arms, and four structured masks | 20 | Experiment B1.2; includes preregistered non-inferiority result |
 | `p4-n35-behavior-all-arms-sweep.json` / `-scores.json` | Control + every pre-Experiment-A arm (11 arms, 1,100 generations) | 20 | Source of the dose-response table and the random controls |
 | `p4-n35-{dense-gain-{2,4,6,12},random{778,779}-gain-8}-f32.json` | Build reports | | |
 
@@ -97,3 +100,5 @@ The control arm is the same 100 generations in every file.
 ## Reading a score file
 
 `models.<arm>.standardized_shift_vs_control[trait]` is the mean per-prompt difference from control in units of the control's probe-score standard deviation. `bootstrap_ci95_over_prompts` resamples prompts. `paired_model_comparisons` is present when scoring used `--paired-comparison LEFT,RIGHT`; it reports the direct left-minus-right neuroticism difference and prompt-bootstrap interval over prompts with nondegenerate observations in both arms. This difference interval is not an equivalence or non-inferiority test. `neuroticism_specificity` is neuroticism shift minus the largest other-trait shift. `degeneration_rate` and `mean_words` are per arm. Excluded generations are those flagged degenerate (length cap, repetition, near-empty).
+
+`relative_noninferiority_comparisons` reports the three-arm prompt-paired contrast `(test - control) - retention × (reference - control)`. `noninferior_statistical_test` is true only when the one-sided percentile-bootstrap lower bound exceeds zero; experiment-specific assay-sensitivity and damage gates still apply.

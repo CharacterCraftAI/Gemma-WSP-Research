@@ -99,6 +99,12 @@ The editor also supports `--delta-mask-selection bottom` and deterministic `rand
 
 The norm-matched random and top-5% arms both modify 1,310,720 entries and have delta Frobenius norm 9.0233. The random arm's pre-rescaling norm is 2.5272, requiring a 3.5705× scale. The bottom 5% has norm 0.0144, and the top 1% has norm 6.6906. Full results are in `results/EXPERIMENT_B11_FINDINGS.md`.
 
+### Experiment B1.2 thresholds and structured supports
+
+B1.2 extends global thresholds through 3%, 2%, 0.5%, and 0.1%, replicates random-mask controls over five fixed support seeds, and adds four exact-size structured masks. Row and column masks rank marginal squared delta energy. Block masks rank non-overlapping 64×64 block energy. The Cartesian mask uses the top 20% of rows crossed with the top 25% of columns. Every structured arm modifies exactly 5% of entries. Build reports preserve region indices and overlap with global top 5%.
+
+The evaluation uses 20 new prompts frozen before generation. Its preregistered relative non-inferiority contrast is `(top5 - control) - 0.75 × (dense - control)`, paired over three-way-common prompts. The fifth percentile of 10,000 prompt bootstrap means is the one-sided 95% lower bound. Full design and results are in `docs/EXPERIMENT_B12_PREREGISTRATION.md` and `results/EXPERIMENT_B12_FINDINGS.md`.
+
 ## 7. Behavioral evaluation
 
 - Prompts: 20 neutral situational prompts (`prompts/neuroticism_behavior_20.json`), each prefixed with a neutral OCEAN tag at `N=0.50`.
