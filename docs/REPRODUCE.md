@@ -223,6 +223,23 @@ The committed score command includes all exploratory pairwise comparisons. The c
 --relative-noninferiority top05,dense100,0.75,0.05
 ```
 
+### Experiment B1.3 magnitude-preserving controls
+
+Read `docs/EXPERIMENT_B13_PREREGISTRATION.md`, including the pre-generation feasibility amendment. Build and run each feasible family/seed sequentially:
+
+```bash
+REPORT_DIR=results scripts/build_b13_model.sh \
+  p4-n35-dense-gain-8-top05-shuffle-signs-s71001-f32
+python3 generate_sweep.py --server vendor/llama.cpp/build/bin/llama-server \
+  --model shuffle_signs_s71001=models/p4-n35-dense-gain-8-top05-shuffle-signs-s71001-f32.gguf \
+  --prompts prompts/neuroticism_behavior_b12_20.json \
+  --output results/b13-behavior-shuffle-signs-s71001.json \
+  --seeds 11,22,33,44,55 --temperature 0.7 --max-tokens 120 \
+  --context-size 2048 --skip-hashes
+```
+
+Repeat for relocation, value shuffle, sign shuffle, and factor-stratified families at seeds 71001–71003, plus control, dense, and top 5%. Merge `results/b13-behavior-*.json` into `results/experiment-b13-magnitude-controls-sweep.json`. The row/column-degree-preserving rewiring arm cannot be built because the chain-graph support admits no legal double-edge swap.
+
 ### Experiment B2 two-layer build preparation
 
 `results/b2-n21-unit-gain-dry-run.json` measures the layer-21 unit-gain delta norm. `scripts/build_b2_models.sh` uses that measurement to construct matched two-layer control, layer-35-only, and distributed arms. Their behavioral run has not been completed.

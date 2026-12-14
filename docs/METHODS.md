@@ -105,6 +105,12 @@ B1.2 extends global thresholds through 3%, 2%, 0.5%, and 0.1%, replicates random
 
 The evaluation uses 20 new prompts frozen before generation. Its preregistered relative non-inferiority contrast is `(top5 - control) - 0.75 × (dense - control)`, paired over three-way-common prompts. The fifth percentile of 10,000 prompt bootstrap means is the one-sided 95% lower bound. Full design and results are in `docs/EXPERIMENT_B12_PREREGISTRATION.md` and `results/EXPERIMENT_B12_FINDINGS.md`.
 
+### Experiment B1.3 magnitude-preserving controls
+
+B1.3 preserves the exact top-5% magnitude multiset and norm while perturbing support location, value-to-coordinate pairing, signs, or fine locations inside row/column energy strata. Each feasible family uses construction seeds 71001–71003. The global top support is a Ferrers/chain bipartite graph, so no legal ordinary double-edge swap exists that preserves every row and column support degree; that preregistered arm was classified infeasible before generation.
+
+Bootstrap RNG streams are derived from the base seed and an analysis identity hash. Consequently, model and pairwise intervals no longer depend on model ordering or which other comparisons appear in the scoring command. Full design and results are in `docs/EXPERIMENT_B13_PREREGISTRATION.md` and `results/EXPERIMENT_B13_FINDINGS.md`.
+
 ## 7. Behavioral evaluation
 
 - Prompts: 20 neutral situational prompts (`prompts/neuroticism_behavior_20.json`), each prefixed with a neutral OCEAN tag at `N=0.50`.

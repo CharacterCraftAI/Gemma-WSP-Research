@@ -17,15 +17,15 @@ The only confirmatory hypothesis is the preregistered test that top 5% retains a
 
 | Support | Modified entries | Delta norm | Dense norm retained | Neuroticism shift | 95% CI | Rank | Specificity | Degeneration |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| dense | 26,214,400 | 11.2840 | 100.0% | +0.289 sd | [+0.046, +0.526] | 1/8 | +0.262 | 8% |
-| top 5% | 1,310,720 | 9.0233 | 80.0% | +0.223 sd | [+0.012, +0.440] | 1/8 | +0.275 | 5% |
-| top 3% | 786,432 | 8.2818 | 73.4% | +0.108 sd | [-0.105, +0.339] | 1/8 | +0.217 | 5% |
-| top 2% | 524,288 | 7.6863 | 68.1% | +0.003 sd | [-0.239, +0.251] | 2/8 | -0.033 | 11% |
-| top 1% | 262,144 | 6.6906 | 59.3% | +0.015 sd | [-0.268, +0.276] | 3/8 | -0.076 | 10% |
-| top 0.5% | 131,072 | 5.7581 | 51.0% | -0.139 sd | [-0.403, +0.131] | 7/8 | -0.365 | 12% |
-| top 0.1% | 26,215 | 3.9577 | 35.1% | -0.045 sd | [-0.258, +0.187] | 4/8 | -0.053 | 12% |
+| dense | 26,214,400 | 11.2840 | 100.0% | +0.289 sd | [+0.044, +0.525] | 1/8 | +0.262 | 8% |
+| top 5% | 1,310,720 | 9.0233 | 80.0% | +0.223 sd | [+0.009, +0.441] | 1/8 | +0.275 | 5% |
+| top 3% | 786,432 | 8.2818 | 73.4% | +0.108 sd | [-0.105, +0.335] | 1/8 | +0.217 | 5% |
+| top 2% | 524,288 | 7.6863 | 68.1% | +0.003 sd | [-0.235, +0.252] | 2/8 | -0.033 | 11% |
+| top 1% | 262,144 | 6.6906 | 59.3% | +0.015 sd | [-0.266, +0.282] | 3/8 | -0.076 | 10% |
+| top 0.5% | 131,072 | 5.7581 | 51.0% | -0.139 sd | [-0.404, +0.125] | 7/8 | -0.365 | 12% |
+| top 0.1% | 26,215 | 3.9577 | 35.1% | -0.045 sd | [-0.264, +0.190] | 4/8 | -0.053 | 12% |
 
-Only dense and top 5% have positive neuroticism intervals excluding zero. Top 3% has a smaller positive estimate, while top 2% and below are approximately null or negative. The direct top-5%-minus-top-3% interval includes zero: +0.115 sd, 95% CI [-0.075, +0.320]. Top 5% exceeds top 2% by +0.221 sd, CI [+0.020, +0.430].
+Only dense and top 5% have positive neuroticism intervals excluding zero. Top 3% has a smaller positive estimate, while top 2% and below are approximately null or negative. The direct top-5%-minus-top-3% interval includes zero: +0.115 sd, 95% CI [-0.076, +0.322]. Top 5% exceeds top 2% by +0.221 sd, CI [+0.015, +0.436].
 
 The exploratory transition is therefore between 2% and 5%, with 3% unresolved. The experiment does not identify a sharp minimum because adjacent support levels remain statistically uncertain.
 
@@ -33,11 +33,11 @@ The exploratory transition is therefore between 2% and 5%, with 3% unresolved. T
 
 On the 20 three-way-common prompts:
 
-- Dense versus control: +0.289 sd, paired bootstrap 95% CI [+0.054, +0.522].
+- Dense versus control: +0.289 sd, paired bootstrap 95% CI [+0.045, +0.524].
 - Top 5% versus control: +0.223 sd.
 - Point-estimate retention: 77.4% of dense.
 - Non-inferiority contrast, `top5 - 0.75 × dense`: +0.0069 sd.
-- One-sided 95% lower bootstrap bound: **-0.122 sd**.
+- One-sided 95% lower bootstrap bound: **-0.119 sd**.
 
 All preregistered interpretation gates passed: the dense assay-sensitivity interval excludes zero, all 20 prompts remain in the three-way analysis, and top-5% degeneration is 5% versus 7% in control. However, the lower bound is not above zero. **The experiment does not establish 75% non-inferiority.** The point estimate exceeds 75%, but its uncertainty is too large for the confirmatory claim.
 
@@ -67,11 +67,11 @@ Every structured arm modifies exactly 1,310,720 entries without rescaling. `Glob
 
 | Support | Definition | Delta norm | Global overlap | Neuroticism shift | 95% CI | Degeneration |
 |---|---|---:|---:|---:|---:|---:|
-| global top 5% | largest individual entries | 9.0233 | 100.0% | +0.223 sd | [+0.012, +0.440] | 5% |
-| row 5% | 128 complete output rows | 7.3102 | 42.2% | -0.020 sd | [-0.268, +0.223] | 4% |
-| column 5% | 512 complete input columns | 6.6157 | 32.0% | +0.122 sd | [-0.205, +0.446] | 11% |
-| block 5% | 320 complete 64×64 blocks | 3.8534 | 7.6% | -0.050 sd | [-0.249, +0.160] | 12% |
-| Cartesian 5% | top 20% rows × top 25% columns | 8.4857 | 70.1% | +0.142 sd | [-0.115, +0.399] | 13% |
+| global top 5% | largest individual entries | 9.0233 | 100.0% | +0.223 sd | [+0.009, +0.441] | 5% |
+| row 5% | 128 complete output rows | 7.3102 | 42.2% | -0.020 sd | [-0.276, +0.228] | 4% |
+| column 5% | 512 complete input columns | 6.6157 | 32.0% | +0.122 sd | [-0.200, +0.450] | 11% |
+| block 5% | 320 complete 64×64 blocks | 3.8534 | 7.6% | -0.050 sd | [-0.251, +0.153] | 12% |
+| Cartesian 5% | top 20% rows × top 25% columns | 8.4857 | 70.1% | +0.142 sd | [-0.108, +0.406] | 13% |
 
 No structured arm has an interval excluding zero. The Cartesian mask captures 70% of global top-5% coordinates and 94% of its update norm, and it has the largest structured point estimate. Complete rows and blocks do not preserve the effect despite substantial retained norm in the row arm.
 

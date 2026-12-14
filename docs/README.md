@@ -6,5 +6,7 @@
 | [REPRODUCE.md](REPRODUCE.md) | Stage-by-stage commands from setup to scored behavior, with expected values to check against. |
 | [PROTOCOL.md](PROTOCOL.md) | The original experiment protocol, with a deviations log at the end. |
 | [EXPERIMENT_B12_PREREGISTRATION.md](EXPERIMENT_B12_PREREGISTRATION.md) | B1.2's frozen masks, new prompts, 75% non-inferiority margin, assay-sensitivity gates, and multiplicity policy. |
+| [EXPERIMENT_B13_PREREGISTRATION.md](EXPERIMENT_B13_PREREGISTRATION.md) | B1.3's exact magnitude-preserving controls and the pre-outcome rewiring feasibility amendment. |
+| [EXPERIMENT_ROADMAP_PROGRESS.md](EXPERIMENT_ROADMAP_PROGRESS.md) | Current status and notes for the ordered post-B1.2 experiment roadmap. |
 
 Findings are in `results/` (`PILOT_FINDINGS.md`, `SAE_FINDINGS.md`, `BEHAVIOR_FINDINGS.md`), not here.

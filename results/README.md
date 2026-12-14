@@ -1,6 +1,6 @@
 # results/
 
-Every output of the study, committed so any stage can be inspected or re-run independently. Start with the seven findings documents.
+Every output of the study, committed so any stage can be inspected or re-run independently. Start with the eight findings documents.
 
 > Reports record the absolute paths of the original sandbox (`/projects/sandbox/...`). Treat them as labels, not as locations.
 > `trait_probes.pkl` is intentionally absent (pickles run code on load). Regenerate it with `train_trait_probes.py`.
@@ -9,6 +9,7 @@ Every output of the study, committed so any stage can be inspected or re-run ind
 
 | File | Covers | Status |
 |---|---|---|
+| `EXPERIMENT_B13_FINDINGS.md` | Exact-value relocation, fixed-support value/sign shuffles, and factor-stratified controls | Current; magnitude-preserving location result |
 | `EXPERIMENT_B12_FINDINGS.md` | New-prompt replication, thresholds, five random supports, structured masks, and 75% non-inferiority | Current; preregistered sparse-support result |
 | `EXPERIMENT_B11_FINDINGS.md` | Top, random, norm-matched random, bottom, and top-1% parameter masks | Current; mask-location result |
 | `EXPERIMENT_B1_FINDINGS.md` | Dense gain-8 update with global top-50%, 25%, 10%, and 5% parameter masks | Current; sparse-parameter result |
@@ -84,6 +85,8 @@ A sweep file holds every generation (text, finish reason, token usage), model ha
 | `experiment-b11-mask-controls-sweep.json` / `-scores.json` | Control + top 5% + four B1.1 controls | 20 | Experiment B1.1, 600 generations total |
 | `b12-behavior-*.json` | 22 B1.2 arms on the new held-out prompt set | 20 | 100 generations per arm; 2,200 total |
 | `experiment-b12-structured-support-sweep.json` / `-scores.json` | Control, dense, six thresholds, ten random arms, and four structured masks | 20 | Experiment B1.2; includes preregistered non-inferiority result |
+| `b13-behavior-*.json` | Control, dense, top 5%, and twelve exact magnitude-preserving controls | 20 | Experiment B1.3, 100 generations per arm |
+| `experiment-b13-magnitude-controls-sweep.json` / `-scores.json` | All 15 B1.3 arms | 20 | 1,500 generations; exploratory mechanism screen |
 | `p4-n35-behavior-all-arms-sweep.json` / `-scores.json` | Control + every pre-Experiment-A arm (11 arms, 1,100 generations) | 20 | Source of the dose-response table and the random controls |
 | `p4-n35-{dense-gain-{2,4,6,12},random{778,779}-gain-8}-f32.json` | Build reports | | |
 

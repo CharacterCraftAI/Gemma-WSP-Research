@@ -10,6 +10,7 @@ filter, and control standardization.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import pickle
 import re
@@ -79,7 +80,12 @@ def main() -> int:
 
     models = [m["label"] for m in sweep["models"]]
     prompts = sorted({r["prompt_id"] for r in rows})
-    rng = np.random.default_rng(args.seed)
+
+    def analysis_rng(*parts: str) -> np.random.Generator:
+        material = "|".join((str(args.seed), *parts)).encode("utf-8")
+        derived_seed = int.from_bytes(hashlib.sha256(material).digest()[:8], "little")
+        return np.random.default_rng(derived_seed)
+
     keep = [r for r in rows if not r["bad"]]
 
     # Probe scores are standardized by the spread among control outputs.
@@ -96,6 +102,12 @@ def main() -> int:
         return out
 
     report: dict = {
+        "analysis_config": {
+            "bootstrap_replicates": args.bootstrap,
+            "bootstrap_seed": args.seed,
+            "rng_derivation": "sha256(base_seed|analysis_identity)",
+            "length_adjusted_bootstrap_replicates": 2000,
+        },
         "n_generations": len(rows),
         "n_nondegenerate": len(keep),
         "degeneration_rate": {
@@ -113,7 +125,11 @@ def main() -> int:
             a, b = prompt_means(m, t), prompt_means(args.control, t)
             common = [p for p in prompts if p in a and p in b]
             diff = np.array([(a[p] - b[p]) / sd[t] for p in common])
-            boot = np.array([diff[rng.integers(0, len(diff), len(diff))].mean() for _ in range(args.bootstrap)])
+            trait_rng = analysis_rng("model", m, t, "shift")
+            boot = np.array([
+                diff[trait_rng.integers(0, len(diff), len(diff))].mean()
+                for _ in range(args.bootstrap)
+            ])
             shifts[t] = float(diff.mean())
             cis[t] = [float(x) for x in np.quantile(boot, [0.025, 0.975])]
         # Length-adjusted neuroticism effect: OLS on indicator + log words, pooled non-degenerate.
@@ -122,8 +138,9 @@ def main() -> int:
         y = np.array([r["neuroticism"] for r in sub])
         beta = np.linalg.lstsq(x, y, rcond=None)[0]
         resid_boot = []
+        length_rng = analysis_rng("model", m, "length_adjusted")
         for _ in range(2000):
-            pb = rng.choice(prompts, len(prompts))
+            pb = length_rng.choice(prompts, len(prompts))
             idx = [i for p in pb for i, r in enumerate(sub) if r["prompt_id"] == p]
             bb = np.linalg.lstsq(x[idx], y[idx], rcond=None)[0]
             resid_boot.append(bb[1])
@@ -158,8 +175,9 @@ def main() -> int:
         if not common:
             parser.error(f"no nondegenerate prompts shared by {left!r} and {right!r}")
         diff = np.array([(a[p] - b[p]) / sd[trait] for p in common])
+        comparison_rng = analysis_rng("paired", left, right, trait)
         boot = np.array([
-            diff[rng.integers(0, len(diff), len(diff))].mean()
+            diff[comparison_rng.integers(0, len(diff), len(diff))].mean()
             for _ in range(args.bootstrap)
         ])
         comparisons.append({
@@ -176,7 +194,6 @@ def main() -> int:
         report["paired_model_comparisons"] = comparisons
 
     noninferiority_comparisons = []
-    noninferiority_rng = np.random.default_rng(args.seed)
     for spec in args.relative_noninferiority:
         parts = spec.split(",")
         if len(parts) != 4 or any(not part for part in parts):
@@ -236,6 +253,15 @@ def main() -> int:
             / sd[trait]
             for prompt in common
         ])
+        noninferiority_rng = analysis_rng(
+            "relative_noninferiority",
+            test_model,
+            reference_model,
+            args.control,
+            trait,
+            str(retention),
+            str(alpha),
+        )
         draws = noninferiority_rng.integers(
             0, len(common), size=(args.bootstrap, len(common))
         )

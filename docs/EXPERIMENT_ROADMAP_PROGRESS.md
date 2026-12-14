@@ -4,8 +4,8 @@ This log tracks the ordered follow-up plan after B1.2. It is updated and pushed 
 
 | Order | Experiment | Status | Current artifact |
 |---:|---|---|---|
-| 1 | Magnitude-preserving location controls | Preregistered; four control families validated; degree-preserving rewiring infeasible | `EXPERIMENT_B13_PREREGISTRATION.md` |
-| 2 | Independent judges and larger held-out prompt set | Not started | — |
+| 1 | Magnitude-preserving location controls | Complete; four feasible families, 15 arms, 1,500 generations | `../results/EXPERIMENT_B13_FINDINGS.md` |
+| 2 | Independent judges and larger held-out prompt set | Design next | — |
 | 3 | Internal sparse-arm mechanism measurements | Not started | — |
 | 4 | Focused 3%/4%/5% threshold study | Not started | — |
 | 5 | Two-layer B2 | Calibration prepared; behavioral run not started | `../results/b2-n21-unit-gain-dry-run.json` |
@@ -22,3 +22,8 @@ This log tracks the ordered follow-up plan after B1.2. It is updated and pushed 
 
 - Implemented and dry-run validated random relocation, fixed-support value shuffle, fixed-support sign shuffle, and factor-stratified relocation. Each preserves the top-5% magnitude multiset and Frobenius norm as specified.
 - The row/column-degree-preserving rewiring arm is infeasible for this support: 13,107,200 proposed double-edge swaps produced zero legal swaps. The top support is a Ferrers/chain graph whose nested neighborhoods eliminate ordinary degree-preserving 2-switches. This was discovered and documented before behavioral generation.
+
+- Completed 15-arm B1.3 sweep with 1,500 generations. All four feasible control-family means were negative while original top 5% remained +0.223 control SD.
+- Random relocation and fixed-support value shuffling show that neither the exact value multiset nor support alone is sufficient. All three sign-shuffle comparisons favor original top 5% with intervals excluding zero. Factor-stratified relocation retains about 72.5% support overlap but also loses the effect.
+- Corrected `score_behavior.py` so each model, trait, pairwise comparison, length adjustment, and non-inferiority test receives a stable RNG stream derived from analysis identity. This removes confidence-interval dependence on model or CLI comparison ordering. B1.2 and B1.3 score reports were regenerated with the corrected method.
+- Next: preregister stage 2 with a larger new prompt set and fixed independent-judge rubric. No stage-2 outcomes have been generated.
