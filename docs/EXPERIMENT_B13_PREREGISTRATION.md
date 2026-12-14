@@ -46,6 +46,8 @@ Treat top-5% support as edges in a bipartite graph between 2,560 output rows and
 
 Preserves support size, every row degree, every column degree, exact signed-value multiset, Frobenius norm, and nonzero count. Changes fine coordinate pairing. Reports must include successful swaps and overlap with original top support.
 
+**Feasibility amendment, frozen before behavioral generation:** implementation attempted 13,107,200 candidate swaps for seed 71001 and found zero legal swaps. The global top support of an outer product is a Ferrers/chain bipartite graph with nested neighborhoods, so its row and column degree sequences leave no ordinary 2-switch freedom. This arm is classified as structurally infeasible and will not be replaced or included in behavioral generation. The failed feasibility check is reported as part of the result rather than silently omitted.
+
 ### 5. Factor-stratified relocation
 
 Rank rows and columns independently by dense-delta marginal squared energy and split each axis into ten equal-count rank strata. Record the original top-5% support count in every one of the 100 row-stratum × column-stratum cells. Uniformly sample the same number of coordinates from each cell, then randomly permute the exact source values onto the sampled support.
