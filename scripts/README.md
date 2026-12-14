@@ -6,6 +6,7 @@ Shell entry points. All source `common.sh`, which `cd`s to the repository root a
 |---|---|---|---|
 | `download_models.sh` | Downloads the pinned base GGUF and verifies SHA-256 | network, 6 GB | `models/gemma-4-e4b-it-P4-Q4_K_M.gguf` |
 | `download_saes.sh` | Downloads the three E4B SAE weight files at the pinned revision and verifies SHA-256 | network, 4 GB | `saes/gemma-4-e4b/*/sae_weights.safetensors` |
+| `download_judges.sh` | Downloads the pinned Qwen3-4B independent judge and verifies SHA-256 | network, 2.5 GB | `judges/Qwen3-4B-Q4_K_M.gguf` |
 | `setup_llama_cpp.sh` | Fetches llama.cpp (`LLAMA_CPP_REF`, default `master`), builds `llama-cli`, `llama-server`, and `p4_residual_extract` | cmake, C++ compiler | `vendor/llama.cpp/`, build dirs |
 | `verify_vendor.sh` | Compares key llama.cpp files with `vendor/LLAMA_CPP_PROVENANCE.json` | Stage above | stdout |
 | `build_models.sh [NAME]` | Rebuilds all 27 single-tensor checkpoints, including the B1 and B1.1 sparse-parameter arms, or one by output name; skips existing files | base GGUF, 5.4 GB each | `models/*.gguf`, `results/rebuild/*.json` |

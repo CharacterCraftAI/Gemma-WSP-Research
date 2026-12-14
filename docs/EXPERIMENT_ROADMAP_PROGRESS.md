@@ -5,7 +5,7 @@ This log tracks the ordered follow-up plan after B1.2. It is updated and pushed 
 | Order | Experiment | Status | Current artifact |
 |---:|---|---|---|
 | 1 | Magnitude-preserving location controls | Complete; four feasible families, 15 arms, 1,500 generations | `../results/EXPERIMENT_B13_FINDINGS.md` |
-| 2 | Independent judges and larger held-out prompt set | Preregistered; 80 prompts fixed; local judge setup next | `EXPERIMENT_STAGE2_PREREGISTRATION.md` |
+| 2 | Independent judges and larger held-out prompt set | Preregistered; 80 prompts fixed; local Qwen judge downloaded and smoke-tested | `EXPERIMENT_STAGE2_PREREGISTRATION.md` |
 | 3 | Internal sparse-arm mechanism measurements | Not started | — |
 | 4 | Focused 3%/4%/5% threshold study | Not started | — |
 | 5 | Two-layer B2 | Calibration prepared; behavioral run not started | `../results/b2-n21-unit-gain-dry-run.json` |
@@ -33,3 +33,5 @@ This log tracks the ordered follow-up plan after B1.2. It is updated and pushed 
 - Fixed 80 new prompts with three new generation seeds, seven arms, and 1,680 planned responses.
 - No hosted judge API credentials are available in the sandbox. Fixed the official Apache-2.0 Qwen3-4B Q4_K_M GGUF as a local independent-family judge, with revision and file recorded before download.
 - Fixed two Holm-controlled primary judge contrasts, MPNet as an independent embedding scorer, and a blinded packet for later human ratings.
+
+- Downloaded and hash-verified the pinned official Qwen3-4B Q4_K_M judge. A one-item blinded smoke test produced valid strict JSON, including a short observable-evidence explanation.

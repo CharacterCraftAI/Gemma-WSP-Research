@@ -51,6 +51,7 @@ The only surviving copy of the studied model is a Q4_K_M GGUF ([`charconnai/gemm
 | `results/` | Every output, report and finding | [README](results/README.md) |
 | `saes/` | SAE configs and hash manifest (weights not stored) | [README](saes/README.md) |
 | `models/` | Checkpoint hash manifest (weights not stored) | [README](models/README.md) |
+| `judges/` | Independent judge model manifest (weights not stored) | [README](judges/README.md) |
 | `vendor/` | llama.cpp provenance (source not stored) | [README](vendor/README.md) |
 | `docs/` | Methods, reproduction guide, protocol and deviations | [README](docs/README.md) |
 

@@ -8,5 +8,6 @@
 | [EXPERIMENT_B12_PREREGISTRATION.md](EXPERIMENT_B12_PREREGISTRATION.md) | B1.2's frozen masks, new prompts, 75% non-inferiority margin, assay-sensitivity gates, and multiplicity policy. |
 | [EXPERIMENT_B13_PREREGISTRATION.md](EXPERIMENT_B13_PREREGISTRATION.md) | B1.3's exact magnitude-preserving controls and the pre-outcome rewiring feasibility amendment. |
 | [EXPERIMENT_ROADMAP_PROGRESS.md](EXPERIMENT_ROADMAP_PROGRESS.md) | Current status and notes for the ordered post-B1.2 experiment roadmap. |
+| [EXPERIMENT_STAGE2_PREREGISTRATION.md](EXPERIMENT_STAGE2_PREREGISTRATION.md) | Larger held-out generation, independent Qwen judge, MPNet scorer, human packet, and primary multiplicity policy. |
 
 Findings are in `results/` (`PILOT_FINDINGS.md`, `SAE_FINDINGS.md`, `BEHAVIOR_FINDINGS.md`), not here.
