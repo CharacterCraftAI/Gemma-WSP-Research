@@ -176,6 +176,7 @@ def main() -> int:
         report["paired_model_comparisons"] = comparisons
 
     noninferiority_comparisons = []
+    noninferiority_rng = np.random.default_rng(args.seed)
     for spec in args.relative_noninferiority:
         parts = spec.split(",")
         if len(parts) != 4 or any(not part for part in parts):
@@ -235,7 +236,9 @@ def main() -> int:
             / sd[trait]
             for prompt in common
         ])
-        draws = rng.integers(0, len(common), size=(args.bootstrap, len(common)))
+        draws = noninferiority_rng.integers(
+            0, len(common), size=(args.bootstrap, len(common))
+        )
         contrast_boot = contrast[draws].mean(axis=1)
         reference_boot = reference_effect[draws].mean(axis=1)
         lower_bound = float(np.quantile(contrast_boot, alpha))
