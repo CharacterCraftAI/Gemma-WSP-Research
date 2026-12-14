@@ -87,6 +87,7 @@ A sweep file holds every generation (text, finish reason, token usage), model ha
 | `experiment-b12-structured-support-sweep.json` / `-scores.json` | Control, dense, six thresholds, ten random arms, and four structured masks | 20 | Experiment B1.2; includes preregistered non-inferiority result |
 | `b13-behavior-*.json` | Control, dense, top 5%, and twelve exact magnitude-preserving controls | 20 | Experiment B1.3, 100 generations per arm |
 | `experiment-b13-magnitude-controls-sweep.json` / `-scores.json` | All 15 B1.3 arms | 20 | 1,500 generations; exploratory mechanism screen |
+| `stage2-behavior-*.json` / `STAGE2_PROGRESS.json` | Larger independent-validation generation checkpoint | 80 | Six arms complete at 240 each; factor arm paused at 15/240; do not score until complete |
 | `p4-n35-behavior-all-arms-sweep.json` / `-scores.json` | Control + every pre-Experiment-A arm (11 arms, 1,100 generations) | 20 | Source of the dose-response table and the random controls |
 | `p4-n35-{dense-gain-{2,4,6,12},random{778,779}-gain-8}-f32.json` | Build reports | | |
 

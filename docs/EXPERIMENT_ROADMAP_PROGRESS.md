@@ -5,7 +5,7 @@ This log tracks the ordered follow-up plan after B1.2. It is updated and pushed 
 | Order | Experiment | Status | Current artifact |
 |---:|---|---|---|
 | 1 | Magnitude-preserving location controls | Complete; four feasible families, 15 arms, 1,500 generations | `../results/EXPERIMENT_B13_FINDINGS.md` |
-| 2 | Independent judges and larger held-out prompt set | Preregistered; 80 prompts fixed; local Qwen judge downloaded and smoke-tested | `EXPERIMENT_STAGE2_PREREGISTRATION.md` |
+| 2 | Independent judges and larger held-out prompt set | Paused checkpoint: 6/7 arms complete; factor arm 15/240 | `STAGE2_RESUME_CHECKPOINT.md` |
 | 3 | Internal sparse-arm mechanism measurements | Not started | — |
 | 4 | Focused 3%/4%/5% threshold study | Not started | — |
 | 5 | Two-layer B2 | Calibration prepared; behavioral run not started | `../results/b2-n21-unit-gain-dry-run.json` |
@@ -35,3 +35,5 @@ This log tracks the ordered follow-up plan after B1.2. It is updated and pushed 
 - Fixed two Holm-controlled primary judge contrasts, MPNet as an independent embedding scorer, and a blinded packet for later human ratings.
 
 - Downloaded and hash-verified the pinned official Qwen3-4B Q4_K_M judge. A one-item blinded smoke test produced valid strict JSON, including a short observable-evidence explanation.
+
+- Paused at user request after six complete 240-generation arms. The factor-stratified arm was interrupted at 15/240; its partial file and exact local checkpoint hash are preserved. No stage-2 behavioral scoring or judging has begun. Resume instructions are frozen in `STAGE2_RESUME_CHECKPOINT.md` and machine-readable state in `../results/STAGE2_PROGRESS.json`.
